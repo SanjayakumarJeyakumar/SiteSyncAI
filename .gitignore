@@ -1,0 +1,94 @@
+
+# ==========================================
+# SiteSync AI - Git Ignore
+# ==========================================
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# AI model checkpoints and weights
+# ==========================================
+
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+
+# Hugging Face downloaded model cache
+.cache/
+.cache/huggingface/
+huggingface_cache/
+
+# ==========================================
+# Datasets and large source imagery
+# ==========================================
+
+datasets/drone_images/
+datasets/site_images/
+datasets/bim_models/
+
+# ==========================================
+# Generated outputs
+# ==========================================
+
+storage/uploads/*
+storage/processed/*
+
+# Preserve directory structure
+!storage/uploads/.gitkeep
+!storage/processed/.gitkeep
+
+# ==========================================
+# Frontend dependencies and builds
+# ==========================================
+
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# Application logs and temporary files
+# ==========================================
+
+*.log
+temp/
+tmp/
