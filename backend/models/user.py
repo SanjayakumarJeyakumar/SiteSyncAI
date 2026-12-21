@@ -2,16 +2,17 @@
 import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
-from backend.models.project_file import ProjectFile
 from sqlalchemy import Boolean, DateTime, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database.base import Base
 
+
 if TYPE_CHECKING:
     from backend.models.project import Project
     from backend.models.project_member import ProjectMember
+    from backend.models.project_file import ProjectFile
 
 
 class User(Base):

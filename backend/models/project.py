@@ -2,7 +2,7 @@
 import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
-from backend.models.project_file import ProjectFile
+
 from sqlalchemy import DateTime, ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -12,6 +12,9 @@ from backend.database.base import Base
 if TYPE_CHECKING:
     from backend.models.user import User
     from backend.models.project_member import ProjectMember
+    from backend.models.project_file import ProjectFile
+
+
 
 
 class Project(Base):
@@ -72,4 +75,4 @@ class Project(Base):
     # Files belonging to this project.
     files: Mapped[list["ProjectFile"]] = relationship(
     back_populates="project",
-)
+    )

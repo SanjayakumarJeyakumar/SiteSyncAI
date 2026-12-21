@@ -3,11 +3,12 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from uuid import uuid4
 import asyncio
-
+from sqlalchemy import text
+from backend.database.connection import engine, close_database
 import torch
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
-
+from backend.api.routes.projects import router as projects_router
 from backend.services.construction_vision_pipeline import (
     ConstructionVisionPipeline,
 )
@@ -43,9 +44,24 @@ inference_lock = asyncio.Lock()
 async def lifespan(app: FastAPI):
     global pipeline
 
+    # Verify the actual runtime event loop.
+    loop = asyncio.get_running_loop()
+    print("Runtime event loop:", type(loop).__name__)
+
+    # Create storage directories.
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Verify PostgreSQL connection.
+    print("Connecting to PostgreSQL...")
+
+    async with engine.connect() as connection:
+        result = await connection.execute(text("SELECT 1"))
+        print("PostgreSQL connection:", result.scalar_one())
+
+    print("PostgreSQL connected successfully.")
+
+    # Initialize AI models.
     print("Initializing SiteSync AI...")
 
     pipeline = ConstructionVisionPipeline()
@@ -55,7 +71,12 @@ async def lifespan(app: FastAPI):
 
     yield
 
+    # Application shutdown.
     print("Shutting down SiteSync AI...")
+
+    await close_database()
+
+    print("PostgreSQL connection pool closed.")
 
 
 # --------------------------------------------------
@@ -69,7 +90,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-
+app.include_router(projects_router)
 # --------------------------------------------------
 # ROOT ENDPOINT
 # --------------------------------------------------
