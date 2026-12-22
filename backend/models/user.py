@@ -2,12 +2,13 @@
 import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
+
 from sqlalchemy import Boolean, DateTime, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database.base import Base
-
+from backend.models.user_session import UserSession
 
 if TYPE_CHECKING:
     from backend.models.project import Project
@@ -28,14 +29,12 @@ class User(Base):
         String(255),
         unique=True,
         nullable=False,
-       
     )
 
     email: Mapped[str] = mapped_column(
         String(320),
         unique=True,
         nullable=False,
-       
     )
 
     full_name: Mapped[str] = mapped_column(
@@ -51,6 +50,12 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True,
+        nullable=False,
+    )
+
+    email_verified: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
         nullable=False,
     )
 
@@ -80,5 +85,11 @@ class User(Base):
 
     # Files uploaded by this user.
     uploaded_files: Mapped[list["ProjectFile"]] = relationship(
-    back_populates="uploader",
-)
+        back_populates="uploader",
+    )
+
+    # Active and historical login sessions belonging to this user.
+    sessions: Mapped[list["UserSession"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )

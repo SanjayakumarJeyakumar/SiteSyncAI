@@ -1,12 +1,50 @@
 
 import uuid
-
+from typing import Literal
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.models.project import Project
 from backend.models.project_member import ProjectMember, ProjectRole
 from backend.schemas.project import ProjectCreate, ProjectUpdate
+
+
+
+async def get_project_role(
+    db: AsyncSession,
+    project_id: uuid.UUID,
+    user_id: uuid.UUID,
+) -> ProjectRole | Literal["owner"] | None:
+    """
+    Return the user's role in a project.
+
+    Ownership is stored in projects.owner_id.
+    Membership roles are stored in project_members.
+    """
+
+    project_statement = select(Project).where(
+        Project.id == project_id
+    )
+
+    project_result = await db.execute(project_statement)
+    project = project_result.scalar_one_or_none()
+
+    if project is None:
+        return None
+
+    if project.owner_id == user_id:
+        return "owner"
+
+    membership_statement = select(ProjectMember.role).where(
+        ProjectMember.project_id == project_id,
+        ProjectMember.user_id == user_id,
+    )
+
+    membership_result = await db.execute(membership_statement)
+
+    return membership_result.scalar_one_or_none()
+
+
 
 async def create_project(
     db: AsyncSession,

@@ -1,22 +1,23 @@
 
-from fastapi import APIRouter, Depends, status
-from sqlalchemy.ext.asyncio import AsyncSession
 import uuid
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from backend.api.dependencies import get_current_user
 from backend.database.connection import get_db
 from backend.models.user import User
-from backend.schemas.project import ProjectCreate, ProjectResponse
+from backend.schemas.project import (
+    ProjectCreate,
+    ProjectUpdate,
+    ProjectResponse,
+)
 from backend.services.project_service import (
     create_project,
     get_user_projects,
     get_project_by_id,
     update_project,
     delete_project,
-)
-from backend.schemas.project import (
-    ProjectCreate,
-    ProjectUpdate,
-    ProjectResponse,
 )
 
 router = APIRouter(
@@ -35,9 +36,7 @@ async def create_project_endpoint(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """
-    Create a project for the currently authenticated user.
-    """
+    """Create a project owned by the authenticated user."""
 
     project = await create_project(
         db=db,
@@ -57,9 +56,7 @@ async def get_user_projects_endpoint(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """
-    Retrieve projects owned by or shared with the current user.
-    """
+    """Retrieve projects owned by or shared with the current user."""
 
     projects = await get_user_projects(
         db=db,
@@ -79,9 +76,7 @@ async def get_project_by_id_endpoint(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """
-    Retrieve one project accessible to the current user.
-    """
+    """Retrieve one project accessible to the current user."""
 
     project = await get_project_by_id(
         db=db,
@@ -90,8 +85,6 @@ async def get_project_by_id_endpoint(
     )
 
     if project is None:
-        from fastapi import HTTPException
-
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Project not found.",
@@ -111,9 +104,7 @@ async def update_project_endpoint(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """
-    Update a project if the user is its owner or an admin.
-    """
+    """Update a project if the user is its owner or an admin."""
 
     try:
         project = await update_project(
@@ -126,7 +117,7 @@ async def update_project_endpoint(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(error),
-        )
+        ) from error
 
     if project is None:
         raise HTTPException(
@@ -146,9 +137,7 @@ async def delete_project_endpoint(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """
-    Delete a project only if the current user is its owner.
-    """
+    """Delete a project only if the current user is its owner."""
 
     deleted = await delete_project(
         db=db,
