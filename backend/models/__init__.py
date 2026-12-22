@@ -4,11 +4,12 @@ from backend.models.user_session import UserSession
 from backend.models.project import Project
 from backend.models.project_member import ProjectMember, ProjectRole
 from backend.models.project_file import ProjectFile, ProjectFileType
+from backend.models.inspection import Inspection
 from backend.models.project_invitation import (
     ProjectInvitation,
     InvitationStatus,
 )
-
+from backend.models.oauth_transaction import OAuthTransaction
 __all__ = [
     "User",
     "UserSession",
@@ -17,6 +18,8 @@ __all__ = [
     "ProjectRole",
     "ProjectFile",
     "ProjectFileType",
+    "Inspection",
     "ProjectInvitation",
     "InvitationStatus",
+    "OAuthTransaction",
 ]
