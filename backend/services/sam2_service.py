@@ -1,11 +1,15 @@
 
+import logging
 from pathlib import Path
+import time
 
 import numpy as np
 import torch
 
 from sam2.build_sam import build_sam2
 from sam2.sam2_image_predictor import SAM2ImagePredictor
+
+logger = logging.getLogger(__name__)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -37,19 +41,28 @@ class SAM2Service:
                 f"SAM 2.1 checkpoint not found: {CHECKPOINT_PATH}"
             )
 
-        print(f"Loading SAM 2.1 on {self.device}...")
+        start_time = time.perf_counter()
+        logger.info("Loading SAM 2.1 model on device=%s", self.device)
 
-        model = build_sam2(
-            MODEL_CONFIG,
-            str(CHECKPOINT_PATH),
-            device=self.device,
+        try:
+            model = build_sam2(
+                MODEL_CONFIG,
+                str(CHECKPOINT_PATH),
+                device=self.device,
+            )
+
+            model.eval()
+
+            self.predictor = SAM2ImagePredictor(model)
+        except Exception:
+            logger.exception("Failed to load SAM 2.1 model on device=%s", self.device)
+            raise
+
+        logger.info(
+            "SAM 2.1 model loaded on device=%s in %.2fs",
+            self.device,
+            time.perf_counter() - start_time,
         )
-
-        model.eval()
-
-        self.predictor = SAM2ImagePredictor(model)
-
-        print("SAM 2.1 loaded successfully.")
 
     @staticmethod
     def _validate_box(box, width, height):
@@ -84,7 +97,15 @@ class SAM2Service:
             raise ValueError("Input image is empty.")
 
         if not boxes:
-            raise ValueError("At least one bounding box is required.")
+            logger.info("Skipping SAM 2.1 segmentation: no detections provided.")
+            return []
+
+        start_time = time.perf_counter()
+        logger.info(
+            "Starting SAM 2.1 segmentation for %d box(es) (device=%s)",
+            len(boxes),
+            self.device,
+        )
 
         image_rgb = np.array(
             image.convert("RGB"),
@@ -99,38 +120,91 @@ class SAM2Service:
         results = []
 
         for item in boxes:
+            object_id = item.get("object_id")
+            label = item.get("label")
+            if not isinstance(label, str) or not label.strip():
+                logger.warning(
+                    "Skipping detection with missing or invalid label for object_id=%s",
+                    object_id,
+                )
+                continue
 
-            box = self._validate_box(
-                item["box"],
-                width,
-                height,
-            )
+            try:
+                box = self._validate_box(
+                    item["box"],
+                    width,
+                    height,
+                )
+            except (KeyError, TypeError, ValueError) as error:
+                logger.warning(
+                    "Skipping invalid bounding box for object_id=%s: %s",
+                    object_id,
+                    error,
+                )
+                continue
 
-            # Generate multiple candidate masks.
-            masks, scores, _ = self.predictor.predict(
-                box=box,
-                multimask_output=True,
-            )
+            try:
+                # Generate multiple candidate masks.
+                masks, scores, _ = self.predictor.predict(
+                    box=box,
+                    multimask_output=True,
+                )
+            except Exception:
+                logger.exception(
+                    "SAM 2.1 prediction failed for object_id=%s",
+                    object_id,
+                )
+                continue
 
             scores = np.asarray(scores, dtype=np.float32)
 
             if len(scores) == 0:
+                logger.warning(
+                    "SAM 2.1 returned no masks for object_id=%s",
+                    object_id,
+                )
                 continue
 
             # Select highest predicted-IoU candidate.
             best_index = int(np.argmax(scores))
 
-            mask = masks[best_index].astype(bool)
+            if masks is None or best_index >= len(masks):
+                logger.warning(
+                    "SAM 2.1 returned mismatched masks/scores for object_id=%s",
+                    object_id,
+                )
+                continue
 
-            results.append({
-                "label": item["label"],
+            mask = np.asarray(masks[best_index]).astype(bool)
+            if mask.shape != (height, width):
+                logger.warning(
+                    "Skipping mask with unexpected shape %s (expected %s) for object_id=%s",
+                    mask.shape,
+                    (height, width),
+                    object_id,
+                )
+                continue
+
+            entry = {
+                "label": label,
                 "box": item["box"],
                 "mask": mask,
                 "score": float(scores[best_index]),
                 "area_pixels": int(np.count_nonzero(mask)),
                 "selected_candidate": best_index,
                 "candidate_scores": scores.tolist(),
-            })
+            }
+            if object_id is not None:
+                entry["object_id"] = object_id
+
+            results.append(entry)
+
+        logger.info(
+            "Completed SAM 2.1 segmentation: input=%d segmented=%d duration=%.2fs",
+            len(boxes),
+            len(results),
+            time.perf_counter() - start_time,
+        )
 
         return results
 

@@ -1,73 +1,42 @@
 
-import cv2
-import numpy as np
-from pathlib import Path
 import argparse
+import json
+from pathlib import Path
 
-# Each object receives a different BGR colour.
-OBJECTS = [
-    ("Excavator", "object_001_mask.png", (255, 180, 0)),
-    ("Worker 1", "object_002_mask.png", (0, 255, 0)),
-    ("Worker 2", "object_003_mask.png", (0, 255, 255)),
-    ("Worker 3", "object_004_mask.png", (255, 0, 255)),
-]
+from backend.services.segmentation_overlay_service import (
+    DEFAULT_OVERLAY_ALPHA,
+    generate_segmentation_overlay,
+)
 
-ALPHA = 0.45
 
-def create_overlay(original_path, masks_dir, output_path):
+def create_overlay(
+    original_path: Path,
+    masks_dir: Path,
+    output_path: Path,
+    alpha: float = DEFAULT_OVERLAY_ALPHA,
+) -> dict:
+    results_json = masks_dir / "results.json"
+    if results_json.is_file():
+        data = json.loads(results_json.read_text(encoding="utf-8"))
+        objects = data.get("objects") or []
+    else:
+        objects = [
+            {"object_id": path.stem.removesuffix("_mask")}
+            for path in sorted(masks_dir.glob("*_mask.png"))
+        ]
 
-    # Load original image
-    original = cv2.imread(str(original_path))
-
-    if original is None:
-        raise FileNotFoundError(f"Original image not found: {original_path}")
-
-    result = original.copy()
-    height, width = original.shape[:2]
-
-    for label, mask_name, color in OBJECTS:
-
-        mask_path = masks_dir / mask_name
-
-        # Load individual SAM 2.1 mask
-        mask = cv2.imread(str(mask_path), cv2.IMREAD_GRAYSCALE)
-
-        if mask is None:
-            raise FileNotFoundError(f"Mask not found: {mask_path}")
-
-        # Verify dimensions
-        if mask.shape != (height, width):
-            raise ValueError(
-                f"Dimension mismatch for {label}: "
-                f"{mask.shape} vs {(height, width)}"
-            )
-
-        # Convert white pixels into foreground
-        binary_mask = mask > 127
-
-        # Apply transparent colour only to segmented pixels
-        result[binary_mask] = (
-            result[binary_mask] * (1 - ALPHA)
-            + np.array(color) * ALPHA
-        ).astype(np.uint8)
-
-        # Draw segmentation boundary
-        contours, _ = cv2.findContours(
-            binary_mask.astype(np.uint8),
-            cv2.RETR_EXTERNAL,
-            cv2.CHAIN_APPROX_SIMPLE
-        )
-
-        cv2.drawContours(result, contours, -1, color, 2)
-
-        print(f"Processed: {label}")
-
-    # Save combined overlay
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    cv2.imwrite(str(output_path), result)
-
-    print(f"\nOverlay saved successfully: {output_path}")
+    summary = generate_segmentation_overlay(
+        output_path=output_path,
+        objects=objects,
+        original_image_path=original_path,
+        masks_dir=masks_dir,
+        alpha=alpha,
+    )
+    print(
+        f"\nOverlay saved successfully: {output_path} "
+        f"(rendered={summary['rendered_count']}, skipped={summary['skipped_count']})"
+    )
+    return summary
 
 
 if __name__ == "__main__":
@@ -77,19 +46,26 @@ if __name__ == "__main__":
     parser.add_argument(
         "--image",
         required=True,
-        help="Path to original construction image"
+        help="Path to original construction image",
     )
 
     parser.add_argument(
         "--masks",
         default="storage/processed/pipeline",
-        help="Directory containing SAM masks"
+        help="Directory containing SAM masks",
     )
 
     parser.add_argument(
         "--output",
-        default="storage/processed/pipeline/colored_overlay.png",
-        help="Output image path"
+        default="storage/processed/pipeline/segmented_overlay.jpg",
+        help="Output image path",
+    )
+
+    parser.add_argument(
+        "--alpha",
+        type=float,
+        default=DEFAULT_OVERLAY_ALPHA,
+        help="Overlay blending alpha (0.0 to 1.0)",
     )
 
     args = parser.parse_args()
@@ -97,5 +73,6 @@ if __name__ == "__main__":
     create_overlay(
         Path(args.image),
         Path(args.masks),
-        Path(args.output)
+        Path(args.output),
+        alpha=args.alpha,
     )

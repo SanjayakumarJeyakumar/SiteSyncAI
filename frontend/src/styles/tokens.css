@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+:root {
+  /* Palette: Light-first architectural neutrals + muted spruce teal accent */
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-subtle: #f1f0eb;
+  --surface-raised: #fdfcfa;
+
+  --ink: #181a17;
+  --ink-secondary: #484c45;
+  --muted: #757970;
+  --muted-light: #9b9f96;
+
+  --border: #e4e2da;
+  --border-subtle: #eeece5;
+  --border-strong: #cdc9bf;
+
+  --accent: #1d594c;
+  --accent-hover: #15453b;
+  --accent-soft: #e9f2ef;
+  --accent-border: #c5dad3;
+
+  --danger: #a23b32;
+  --danger-hover: #872e27;
+  --danger-soft: #fcedeb;
+  --danger-border: #e8c5c0;
+
+  --warn: #8c5c14;
+  --warn-soft: #faf3e3;
+  --warn-border: #e8d5ad;
+
+  --info: #265980;
+  --info-soft: #ebf3f9;
+  --info-border: #c5d9e9;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(24, 26, 23, 0.04);
+  --shadow-sm: 0 2px 8px rgba(24, 26, 23, 0.06);
+  --shadow-md: 0 10px 30px rgba(24, 26, 23, 0.1);
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --topbar-h: 60px;
+
+  /* Transitions */
+  --ease: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

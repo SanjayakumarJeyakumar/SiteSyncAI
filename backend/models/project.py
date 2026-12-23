@@ -70,9 +70,13 @@ class Project(Base):
     # Project collaboration records.
     memberships: Mapped[list["ProjectMember"]] = relationship(
         back_populates="project",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
     )
 
     # Files belonging to this project.
     files: Mapped[list["ProjectFile"]] = relationship(
-    back_populates="project",
+        back_populates="project",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
     )

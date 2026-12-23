@@ -1,10 +1,14 @@
 
+import logging
 from pathlib import Path
+import time
 
 import torch
 from torchvision.ops import nms
 
 from groundingdino.util.inference import load_model, load_image, predict
+
+logger = logging.getLogger(__name__)
 
 
 class GroundingDINOService:
@@ -37,18 +41,27 @@ class GroundingDINOService:
         if not self.checkpoint_path.is_file():
             raise FileNotFoundError(self.checkpoint_path)
 
-        print(f"Loading GroundingDINO on {self.device}...")
+        start_time = time.perf_counter()
+        logger.info("Loading GroundingDINO model on device=%s", self.device)
 
-        self.model = load_model(
-            str(self.config_path),
-            str(self.checkpoint_path),
-            device=self.device,
+        try:
+            self.model = load_model(
+                str(self.config_path),
+                str(self.checkpoint_path),
+                device=self.device,
+            )
+
+            self.model = self.model.to(self.device)
+            self.model.eval()
+        except Exception:
+            logger.exception("Failed to load GroundingDINO model on device=%s", self.device)
+            raise
+
+        logger.info(
+            "GroundingDINO model loaded on device=%s in %.2fs",
+            self.device,
+            time.perf_counter() - start_time,
         )
-
-        self.model = self.model.to(self.device)
-        self.model.eval()
-
-        print("GroundingDINO loaded successfully.")
 
     def detect(
         self,
@@ -69,6 +82,14 @@ class GroundingDINOService:
 
         if not image_path.is_file():
             raise FileNotFoundError(image_path)
+
+        start_time = time.perf_counter()
+        logger.info(
+            "Starting GroundingDINO detection (device=%s, box_threshold=%.2f, text_threshold=%.2f)",
+            self.device,
+            box_threshold,
+            text_threshold,
+        )
 
         image_source, image = load_image(str(image_path))
 
@@ -164,6 +185,13 @@ class GroundingDINOService:
                     "y2": round(y2, 2),
                 },
             })
+
+        logger.info(
+            "Completed GroundingDINO detection: raw=%d kept=%d duration=%.2fs",
+            len(raw_detections),
+            len(detections),
+            time.perf_counter() - start_time,
+        )
 
         return {
             "image_width": width,
