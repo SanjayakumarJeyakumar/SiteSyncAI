@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 import logging
-from typing import Callable
+from typing import Awaitable, Callable
 from uuid import UUID
 
 from sqlalchemy import func, select, update
@@ -300,12 +300,20 @@ async def finalize_job_succeeded(
     worker_id: str,
     claimed_attempts: int,
     publish_artifacts_fn: Callable[[], Callable[[], None] | None],
+    verify_committed_fn: Callable[[], Awaitable[bool | None]] | None = None,
 ) -> bool:
     """Verify unexpired ownership using SQL ``func.now()``, publish, and commit SUCCEEDED.
 
     If ``publish_artifacts_fn()`` returns a rollback callable and the database
-    commit subsequently fails, that rollback callable is invoked best-effort so
-    any previously published outputs are restored.
+    commit subsequently fails:
+    - When ``verify_committed_fn`` is provided, it is called to check the
+      authoritative DB state on a fresh session:
+      - ``True``: commit actually succeeded; retain promoted artifacts and return ``True``.
+      - ``False``: commit did not succeed; invoke ``rollback_artifacts()`` and re-raise.
+      - ``None`` (verification unavailable): preserve promoted artifacts and metadata
+        for later startup reconciliation and re-raise.
+    - When ``verify_committed_fn`` is ``None``, ``rollback_artifacts()`` is invoked
+      best-effort and the exception is re-raised (legacy behavior).
     """
     stmt = (
         select(InferenceJob)
@@ -338,7 +346,41 @@ async def finalize_job_succeeded(
     try:
         await session.commit()
     except Exception:
-        await session.rollback()
+        try:
+            await session.rollback()
+        except Exception:
+            logger.exception("Rollback failed after commit error for job_id=%s", job_id)
+
+        if verify_committed_fn is not None:
+            try:
+                confirmed = await verify_committed_fn()
+            except Exception:
+                logger.exception(
+                    "Unable to verify commit outcome after commit error for job_id=%s",
+                    job_id,
+                )
+                confirmed = None
+
+            if confirmed is True:
+                logger.warning(
+                    "Commit acknowledgement failed for job_id=%s attempt=%d worker=%s, "
+                    "but fresh DB query confirmed SUCCEEDED; retaining promoted artifacts",
+                    job_id,
+                    claimed_attempts,
+                    worker_id,
+                )
+                return True
+
+            if confirmed is None:
+                logger.error(
+                    "Commit outcome unknown for job_id=%s attempt=%d worker=%s; "
+                    "preserving promoted artifacts and metadata for reconciliation",
+                    job_id,
+                    claimed_attempts,
+                    worker_id,
+                )
+                raise
+
         if rollback_artifacts is not None:
             try:
                 rollback_artifacts()

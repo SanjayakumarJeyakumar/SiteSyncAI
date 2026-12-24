@@ -911,8 +911,1753 @@ class TestWorkerCLI(unittest.TestCase):
     "Requires a dedicated TEST_DATABASE_URL PostgreSQL instance for live FOR UPDATE SKIP LOCKED verification.",
 )
 class TestPostgreSQLSkipLockedIntegration(unittest.IsolatedAsyncioTestCase):
+    async def _create_verified_test_engine(self):
+        from sqlalchemy import text
+        from sqlalchemy.engine import make_url
+        from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+        from sqlalchemy.pool import NullPool
+
+        raw_url = os.environ["TEST_DATABASE_URL"].strip()
+        parsed_url = make_url(raw_url)
+        if parsed_url.get_backend_name() != "postgresql":
+            self.fail("TEST_DATABASE_URL must use a PostgreSQL backend.")
+        if (parsed_url.database or "").strip().lower() == "sitesyncai":
+            self.fail("Refusing to run concurrency test against development database 'sitesyncai'.")
+
+        engine = create_async_engine(parsed_url, poolclass=NullPool)
+        try:
+            async with engine.connect() as check_conn:
+                current_db = (await check_conn.execute(text("SELECT current_database()"))).scalar_one()
+                if str(current_db).strip().lower() == "sitesyncai":
+                    self.fail("Connected database resolved to 'sitesyncai'; aborting immediately.")
+        except BaseException:
+            await engine.dispose()
+            raise
+
+        session_factory = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
+        return engine, session_factory
+
+    @staticmethod
+    def _build_test_ids():
+        return {
+            "run_tag": uuid4().hex[:12],
+            "user_id": uuid4(),
+            "project_id": uuid4(),
+            "image_1_id": uuid4(),
+            "image_2_id": uuid4(),
+            "job_1_id": uuid4(),
+            "job_2_id": uuid4(),
+        }
+
+    @staticmethod
+    async def _insert_two_queued_jobs(session_factory, ids):
+        from backend.models.project import Project
+        from backend.models.project_file import ProjectFile, ProjectFileType
+        from backend.models.user import User
+
+        run_tag = ids["run_tag"]
+        early_ts = datetime(2000, 1, 1, 0, 0, tzinfo=timezone.utc)
+
+        async with session_factory() as setup_session:
+            user = User(
+                id=ids["user_id"],
+                google_id=f"skip-locked-test-{run_tag}",
+                email=f"skip-locked-{run_tag}@example.test",
+                full_name="Skip Locked Test User",
+                is_active=True,
+                email_verified=True,
+            )
+            project = Project(
+                id=ids["project_id"],
+                project_name=f"skip-locked-test-{run_tag}",
+                owner_id=ids["user_id"],
+            )
+            img_1 = ProjectFile(
+                id=ids["image_1_id"],
+                project_id=ids["project_id"],
+                uploaded_by=ids["user_id"],
+                original_filename="test_1.jpg",
+                stored_filename=f"{ids['image_1_id']}.jpg",
+                file_type=ProjectFileType.SITE_IMAGE,
+                file_format="jpeg",
+                mime_type="image/jpeg",
+                storage_path=f"/nonexistent/{ids['image_1_id']}.jpg",
+                file_size=123,
+            )
+            img_2 = ProjectFile(
+                id=ids["image_2_id"],
+                project_id=ids["project_id"],
+                uploaded_by=ids["user_id"],
+                original_filename="test_2.jpg",
+                stored_filename=f"{ids['image_2_id']}.jpg",
+                file_type=ProjectFileType.SITE_IMAGE,
+                file_format="jpeg",
+                mime_type="image/jpeg",
+                storage_path=f"/nonexistent/{ids['image_2_id']}.jpg",
+                file_size=123,
+            )
+            job_1 = InferenceJob(
+                id=ids["job_1_id"],
+                project_id=ids["project_id"],
+                image_id=ids["image_1_id"],
+                status=InferenceJobStatus.QUEUED,
+                prompt_profile="general",
+                processing_version="pipeline_v1",
+                attempts=0,
+                max_attempts=3,
+                created_at=early_ts,
+            )
+            job_2 = InferenceJob(
+                id=ids["job_2_id"],
+                project_id=ids["project_id"],
+                image_id=ids["image_2_id"],
+                status=InferenceJobStatus.QUEUED,
+                prompt_profile="general",
+                processing_version="pipeline_v1",
+                attempts=0,
+                max_attempts=3,
+                created_at=early_ts + timedelta(seconds=1),
+            )
+            setup_session.add_all([user, project, img_1, img_2])
+            await setup_session.flush()
+            setup_session.add_all([job_1, job_2])
+            await setup_session.commit()
+
+    @staticmethod
+    async def _cleanup_test_records(session_factory, ids):
+        from sqlalchemy import delete
+
+        from backend.models.project import Project
+        from backend.models.project_file import ProjectFile
+        from backend.models.user import User
+
+        async with session_factory() as cleanup_session:
+            await cleanup_session.execute(
+                delete(InferenceJob).where(
+                    InferenceJob.id.in_([ids["job_1_id"], ids["job_2_id"]])
+                )
+            )
+            await cleanup_session.execute(
+                delete(ProjectFile).where(
+                    ProjectFile.id.in_([ids["image_1_id"], ids["image_2_id"]])
+                )
+            )
+            await cleanup_session.execute(
+                delete(Project).where(Project.id == ids["project_id"])
+            )
+            await cleanup_session.execute(
+                delete(User).where(User.id == ids["user_id"])
+            )
+            await cleanup_session.commit()
+
     async def test_concurrent_claims_do_not_double_claim(self):
-        self.assertTrue(bool(os.getenv("TEST_DATABASE_URL")))
+        from sqlalchemy import select, text
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        worker_a_id = f"test-worker-a-{ids['run_tag']}"
+        worker_b_id = f"test-worker-b-{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_two_queued_jobs(session_factory, ids)
+
+            barrier = asyncio.Barrier(2)
+
+            async def _claim_with_independent_session(worker_id: str):
+                async with session_factory() as claim_session:
+                    backend_pid = (
+                        await claim_session.execute(text("SELECT pg_backend_pid()"))
+                    ).scalar_one()
+                    # End the read transaction before synchronizing so claim_next_job
+                    # executes its own clean FOR UPDATE SKIP LOCKED transaction.
+                    await claim_session.rollback()
+                    await barrier.wait()
+                    claimed = await job_service.claim_next_job(
+                        claim_session,
+                        worker_id=worker_id,
+                        lease_seconds=120,
+                    )
+                    return backend_pid, claimed
+
+            (pid_a, claimed_a), (pid_b, claimed_b) = await asyncio.gather(
+                _claim_with_independent_session(worker_a_id),
+                _claim_with_independent_session(worker_b_id),
+            )
+
+            self.assertNotEqual(pid_a, pid_b, "Expected two distinct PostgreSQL backend connections.")
+            self.assertIsNotNone(claimed_a)
+            self.assertIsNotNone(claimed_b)
+            self.assertNotEqual(claimed_a.id, claimed_b.id)
+            self.assertEqual({claimed_a.id, claimed_b.id}, {ids["job_1_id"], ids["job_2_id"]})
+
+            async with session_factory() as verify_session:
+                rows = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(
+                            InferenceJob.id.in_([ids["job_1_id"], ids["job_2_id"]])
+                        )
+                    )
+                ).scalars().all()
+                by_id = {row.id: row for row in rows}
+                self.assertEqual(set(by_id.keys()), {ids["job_1_id"], ids["job_2_id"]})
+
+                expected_workers = {
+                    claimed_a.id: worker_a_id,
+                    claimed_b.id: worker_b_id,
+                }
+                for jid, expected_worker in expected_workers.items():
+                    row = by_id[jid]
+                    self.assertEqual(row.status, InferenceJobStatus.PROCESSING)
+                    self.assertEqual(row.attempts, 1)
+                    self.assertEqual(row.worker_id, expected_worker)
+                    self.assertIsNotNone(row.lease_expires_at)
+                    self.assertIsNotNone(row.heartbeat_at)
+                    self.assertIsNotNone(row.started_at)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_test_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+
+    async def test_claim_next_job_skips_locked_oldest_row(self):
+        from sqlalchemy import select, text
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        worker_b_id = f"test-skip-worker-{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_two_queued_jobs(session_factory, ids)
+
+            async with session_factory() as session_a:
+                try:
+                    pid_a = (
+                        await session_a.execute(text("SELECT pg_backend_pid()"))
+                    ).scalar_one()
+                    locked_id = (
+                        await session_a.execute(
+                            select(InferenceJob.id)
+                            .where(InferenceJob.id == ids["job_1_id"])
+                            .with_for_update()
+                        )
+                    ).scalar_one()
+                    self.assertEqual(locked_id, ids["job_1_id"])
+
+                    async with session_factory() as session_b:
+                        pid_b = (
+                            await session_b.execute(text("SELECT pg_backend_pid()"))
+                        ).scalar_one()
+                        await session_b.rollback()
+                        self.assertNotEqual(
+                            pid_a,
+                            pid_b,
+                            "Expected two distinct PostgreSQL backend connections.",
+                        )
+                        claimed = await asyncio.wait_for(
+                            job_service.claim_next_job(
+                                session_b,
+                                worker_id=worker_b_id,
+                                lease_seconds=120,
+                            ),
+                            timeout=5.0,
+                        )
+                finally:
+                    await session_a.rollback()
+
+            self.assertIsNotNone(claimed)
+            self.assertEqual(claimed.id, ids["job_2_id"])
+
+            async with session_factory() as verify_session:
+                rows = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(
+                            InferenceJob.id.in_([ids["job_1_id"], ids["job_2_id"]])
+                        )
+                    )
+                ).scalars().all()
+                by_id = {row.id: row for row in rows}
+                self.assertEqual(set(by_id.keys()), {ids["job_1_id"], ids["job_2_id"]})
+
+                job_1 = by_id[ids["job_1_id"]]
+                self.assertEqual(job_1.status, InferenceJobStatus.QUEUED)
+                self.assertEqual(job_1.attempts, 0)
+                self.assertIsNone(job_1.worker_id)
+
+                job_2 = by_id[ids["job_2_id"]]
+                self.assertEqual(job_2.status, InferenceJobStatus.PROCESSING)
+                self.assertEqual(job_2.attempts, 1)
+                self.assertEqual(job_2.worker_id, worker_b_id)
+                self.assertIsNotNone(job_2.lease_expires_at)
+                self.assertIsNotNone(job_2.heartbeat_at)
+                self.assertIsNotNone(job_2.started_at)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_test_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+
+@unittest.skipUnless(
+    os.getenv("TEST_DATABASE_URL"),
+    "Requires a dedicated TEST_DATABASE_URL PostgreSQL instance for live recovery and fencing verification.",
+)
+class TestPostgreSQLRecoveryAndFencingIntegration(TestPostgreSQLSkipLockedIntegration):
+    @staticmethod
+    async def _insert_single_job(
+        session_factory,
+        ids,
+        *,
+        status=InferenceJobStatus.QUEUED,
+        attempts=0,
+        max_attempts=3,
+        worker_id=None,
+        lease_offset_seconds=None,
+        heartbeat_offset_seconds=None,
+        created_at=None,
+    ):
+        from sqlalchemy import func, select
+
+        from backend.models.project import Project
+        from backend.models.project_file import ProjectFile, ProjectFileType
+        from backend.models.user import User
+
+        run_tag = ids["run_tag"]
+        ts = created_at or datetime(2000, 1, 2, 0, 0, tzinfo=timezone.utc)
+
+        async with session_factory() as session:
+            db_now = (await session.execute(select(func.now()))).scalar_one()
+            lease_ts = (
+                db_now + timedelta(seconds=lease_offset_seconds)
+                if lease_offset_seconds is not None
+                else None
+            )
+            hb_ts = (
+                db_now + timedelta(seconds=heartbeat_offset_seconds)
+                if heartbeat_offset_seconds is not None
+                else None
+            )
+            user = User(
+                id=ids["user_id"],
+                google_id=f"recovery-test-{run_tag}",
+                email=f"recovery-{run_tag}@example.test",
+                full_name="Recovery Test User",
+                is_active=True,
+                email_verified=True,
+            )
+            project = Project(
+                id=ids["project_id"],
+                project_name=f"recovery-test-{run_tag}",
+                owner_id=ids["user_id"],
+            )
+            img = ProjectFile(
+                id=ids["image_1_id"],
+                project_id=ids["project_id"],
+                uploaded_by=ids["user_id"],
+                original_filename="synthetic.jpg",
+                stored_filename=f"{ids['image_1_id']}.jpg",
+                file_type=ProjectFileType.SITE_IMAGE,
+                file_format="jpeg",
+                mime_type="image/jpeg",
+                storage_path=f"/nonexistent/{ids['image_1_id']}.jpg",
+                file_size=64,
+            )
+            session.add_all([user, project, img])
+            await session.flush()
+
+            job = InferenceJob(
+                id=ids["job_1_id"],
+                project_id=ids["project_id"],
+                image_id=ids["image_1_id"],
+                status=status,
+                prompt_profile="general",
+                processing_version="pipeline_v1",
+                attempts=attempts,
+                max_attempts=max_attempts,
+                worker_id=worker_id,
+                lease_expires_at=lease_ts,
+                heartbeat_at=hb_ts,
+                created_at=ts,
+            )
+            session.add(job)
+            await session.commit()
+
+    @staticmethod
+    async def _cleanup_single_job_records(session_factory, ids):
+        from sqlalchemy import delete
+
+        from backend.models.project import Project
+        from backend.models.project_file import ProjectFile
+        from backend.models.user import User
+
+        async with session_factory() as cleanup_session:
+            await cleanup_session.execute(
+                delete(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+            )
+            await cleanup_session.execute(
+                delete(ProjectFile).where(ProjectFile.id == ids["image_1_id"])
+            )
+            await cleanup_session.execute(
+                delete(Project).where(Project.id == ids["project_id"])
+            )
+            await cleanup_session.execute(
+                delete(User).where(User.id == ids["user_id"])
+            )
+            await cleanup_session.commit()
+
+    async def test_recover_stale_job_below_max_attempts_requeues(self):
+        from sqlalchemy import select
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.PROCESSING,
+                attempts=1,
+                max_attempts=3,
+                worker_id=f"worker-a-{ids['run_tag']}",
+                lease_offset_seconds=-60,
+                heartbeat_offset_seconds=-120,
+            )
+
+            async with session_factory() as rec_session:
+                summary = await job_service.recover_stale_jobs(rec_session, limit=50)
+            self.assertEqual(summary["requeued"], 1)
+            self.assertEqual(summary["failed"], 0)
+
+            async with session_factory() as verify_session:
+                row = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                    )
+                ).scalar_one()
+                self.assertEqual(row.status, InferenceJobStatus.QUEUED)
+                self.assertEqual(row.error_code, "LEASE_EXPIRED")
+                self.assertIsNone(row.worker_id)
+                self.assertIsNone(row.lease_expires_at)
+                self.assertIsNone(row.heartbeat_at)
+                self.assertEqual(row.attempts, 1)
+                self.assertIsNone(row.completed_at)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_recover_stale_job_at_max_attempts_fails_and_is_unclaimable(self):
+        from sqlalchemy import select
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.PROCESSING,
+                attempts=3,
+                max_attempts=3,
+                worker_id=f"worker-a-{ids['run_tag']}",
+                lease_offset_seconds=-60,
+                heartbeat_offset_seconds=-120,
+            )
+
+            async with session_factory() as rec_session:
+                summary = await job_service.recover_stale_jobs(rec_session, limit=50)
+            self.assertEqual(summary["requeued"], 0)
+            self.assertEqual(summary["failed"], 1)
+
+            async with session_factory() as verify_session:
+                row = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                    )
+                ).scalar_one()
+                self.assertEqual(row.status, InferenceJobStatus.FAILED)
+                self.assertEqual(row.error_code, "LEASE_EXPIRED_MAX_ATTEMPTS")
+                self.assertIsNotNone(row.completed_at)
+                self.assertIsNone(row.lease_expires_at)
+                self.assertEqual(row.attempts, 3)
+
+            async with session_factory() as claim_session:
+                claimed = await job_service.claim_next_job(
+                    claim_session,
+                    worker_id=f"worker-b-{ids['run_tag']}",
+                    lease_seconds=120,
+                )
+                self.assertIsNone(claimed)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_mark_job_failed_or_retry_persists_expected_transitions(self):
+        from sqlalchemy import select
+
+        cases = [
+            (1, 3, True, "PIPELINE_EXECUTION_ERROR", InferenceJobStatus.QUEUED),
+            (3, 3, True, "PIPELINE_EXECUTION_ERROR", InferenceJobStatus.FAILED),
+            (1, 3, False, "CORRUPT_OR_MISSING_IMAGE", InferenceJobStatus.FAILED),
+        ]
+
+        for attempts, max_attempts, retryable, error_code, expected_status in cases:
+            cleanup_allowed = False
+            engine = None
+            session_factory = None
+            ids = self._build_test_ids()
+            worker_id = f"worker-{ids['run_tag']}"
+            try:
+                engine, session_factory = await self._create_verified_test_engine()
+                cleanup_allowed = True
+
+                await self._insert_single_job(
+                    session_factory,
+                    ids,
+                    status=InferenceJobStatus.PROCESSING,
+                    attempts=attempts,
+                    max_attempts=max_attempts,
+                    worker_id=worker_id,
+                    lease_offset_seconds=120,
+                    heartbeat_offset_seconds=0,
+                )
+
+                async with session_factory() as s:
+                    result_status = await job_service.mark_job_failed_or_retry(
+                        s,
+                        job_id=ids["job_1_id"],
+                        worker_id=worker_id,
+                        claimed_attempts=attempts,
+                        error_code=error_code,
+                        retryable=retryable,
+                    )
+                self.assertEqual(result_status, expected_status)
+
+                async with session_factory() as verify_session:
+                    row = (
+                        await verify_session.execute(
+                            select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                        )
+                    ).scalar_one()
+                    self.assertEqual(row.status, expected_status)
+                    self.assertEqual(row.attempts, attempts)
+                    self.assertEqual(row.error_code, error_code)
+                    self.assertIsNone(row.lease_expires_at)
+                    if expected_status is InferenceJobStatus.QUEUED:
+                        self.assertIsNone(row.worker_id)
+                        self.assertIsNone(row.heartbeat_at)
+                        self.assertIsNone(row.completed_at)
+                    else:
+                        self.assertIsNotNone(row.completed_at)
+            finally:
+                try:
+                    if cleanup_allowed and session_factory is not None:
+                        await self._cleanup_single_job_records(session_factory, ids)
+                finally:
+                    if engine is not None:
+                        await engine.dispose()
+
+    async def test_worker_a_fenced_out_after_lease_expiry_and_worker_b_reclaim(self):
+        from sqlalchemy import func, select, update
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        worker_a = f"worker-a-{ids['run_tag']}"
+        worker_b = f"worker-b-{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.QUEUED,
+                attempts=0,
+                max_attempts=3,
+            )
+
+            async with session_factory() as s_a:
+                job_a = await job_service.claim_next_job(
+                    s_a, worker_id=worker_a, lease_seconds=120
+                )
+            self.assertIsNotNone(job_a)
+            self.assertEqual(job_a.id, ids["job_1_id"])
+            self.assertEqual(job_a.attempts, 1)
+            self.assertEqual(job_a.worker_id, worker_a)
+
+            # Force Worker A's lease to expire using PostgreSQL server time.
+            async with session_factory() as s_exp:
+                await s_exp.execute(
+                    update(InferenceJob)
+                    .where(InferenceJob.id == ids["job_1_id"])
+                    .values(lease_expires_at=func.now() - timedelta(seconds=60))
+                )
+                await s_exp.commit()
+
+            async with session_factory() as s_rec:
+                summary = await job_service.recover_stale_jobs(s_rec, limit=50)
+            self.assertEqual(summary["requeued"], 1)
+
+            async with session_factory() as s_b:
+                job_b = await job_service.claim_next_job(
+                    s_b, worker_id=worker_b, lease_seconds=120
+                )
+            self.assertIsNotNone(job_b)
+            self.assertEqual(job_b.id, ids["job_1_id"])
+            self.assertEqual(job_b.attempts, 2)
+            self.assertEqual(job_b.worker_id, worker_b)
+
+            # Stale Worker A attempts every mutating worker operation and must be rejected.
+            async with session_factory() as s_stale_renew:
+                renewed = await job_service.renew_job_lease(
+                    s_stale_renew,
+                    job_id=ids["job_1_id"],
+                    worker_id=worker_a,
+                    claimed_attempts=1,
+                    lease_seconds=120,
+                )
+            self.assertIsNone(renewed)
+
+            async with session_factory() as s_stale_fail:
+                failed_res = await job_service.mark_job_failed_or_retry(
+                    s_stale_fail,
+                    job_id=ids["job_1_id"],
+                    worker_id=worker_a,
+                    claimed_attempts=1,
+                    error_code="STALE_ERROR",
+                    retryable=False,
+                )
+            self.assertIsNone(failed_res)
+
+            a_publish_called = False
+
+            def _a_publish():
+                nonlocal a_publish_called
+                a_publish_called = True
+                return None
+
+            async with session_factory() as s_stale_fin:
+                a_finalized = await job_service.finalize_job_succeeded(
+                    s_stale_fin,
+                    job_id=ids["job_1_id"],
+                    worker_id=worker_a,
+                    claimed_attempts=1,
+                    publish_artifacts_fn=_a_publish,
+                )
+            self.assertFalse(a_finalized)
+            self.assertFalse(a_publish_called)
+
+            # Worker B retains ownership and can finalize successfully with a safe stub.
+            b_publish_called = False
+
+            def _b_publish():
+                nonlocal b_publish_called
+                b_publish_called = True
+                return None
+
+            async with session_factory() as s_b_fin:
+                b_finalized = await job_service.finalize_job_succeeded(
+                    s_b_fin,
+                    job_id=ids["job_1_id"],
+                    worker_id=worker_b,
+                    claimed_attempts=2,
+                    publish_artifacts_fn=_b_publish,
+                )
+            self.assertTrue(b_finalized)
+            self.assertTrue(b_publish_called)
+
+            async with session_factory() as verify_session:
+                row = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                    )
+                ).scalar_one()
+                self.assertEqual(row.status, InferenceJobStatus.SUCCEEDED)
+                self.assertEqual(row.attempts, 2)
+                self.assertEqual(row.worker_id, worker_b)
+                self.assertIsNone(row.lease_expires_at)
+                self.assertIsNotNone(row.completed_at)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_concurrent_recovery_skips_locked_stale_row(self):
+        from sqlalchemy import func, select, text, update
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_two_queued_jobs(session_factory, ids)
+            async with session_factory() as s_prep:
+                await s_prep.execute(
+                    update(InferenceJob)
+                    .where(InferenceJob.id.in_([ids["job_1_id"], ids["job_2_id"]]))
+                    .values(
+                        status=InferenceJobStatus.PROCESSING,
+                        attempts=1,
+                        worker_id=f"crashed-worker-{ids['run_tag']}",
+                        lease_expires_at=func.now() - timedelta(seconds=120),
+                        heartbeat_at=func.now() - timedelta(seconds=180),
+                    )
+                )
+                await s_prep.commit()
+
+            async with session_factory() as session_a:
+                try:
+                    pid_a = (
+                        await session_a.execute(text("SELECT pg_backend_pid()"))
+                    ).scalar_one()
+                    locked_id = (
+                        await session_a.execute(
+                            select(InferenceJob.id)
+                            .where(InferenceJob.id == ids["job_1_id"])
+                            .with_for_update()
+                        )
+                    ).scalar_one()
+                    self.assertEqual(locked_id, ids["job_1_id"])
+
+                    async with session_factory() as session_b:
+                        pid_b = (
+                            await session_b.execute(text("SELECT pg_backend_pid()"))
+                        ).scalar_one()
+                        await session_b.rollback()
+                        self.assertNotEqual(pid_a, pid_b)
+                        summary = await asyncio.wait_for(
+                            job_service.recover_stale_jobs(session_b, limit=50),
+                            timeout=5.0,
+                        )
+                finally:
+                    await session_a.rollback()
+
+            self.assertEqual(summary["requeued"], 1)
+            self.assertEqual(summary["failed"], 0)
+
+            async with session_factory() as verify_session:
+                rows = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(
+                            InferenceJob.id.in_([ids["job_1_id"], ids["job_2_id"]])
+                        )
+                    )
+                ).scalars().all()
+                by_id = {row.id: row for row in rows}
+
+                job_1 = by_id[ids["job_1_id"]]
+                self.assertEqual(job_1.status, InferenceJobStatus.PROCESSING)
+                self.assertEqual(job_1.attempts, 1)
+
+                job_2 = by_id[ids["job_2_id"]]
+                self.assertEqual(job_2.status, InferenceJobStatus.QUEUED)
+                self.assertEqual(job_2.attempts, 1)
+                self.assertEqual(job_2.error_code, "LEASE_EXPIRED")
+                self.assertIsNone(job_2.worker_id)
+                self.assertIsNone(job_2.lease_expires_at)
+                self.assertIsNone(job_2.heartbeat_at)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_test_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+
+@unittest.skipUnless(
+    os.getenv("TEST_DATABASE_URL"),
+    "Requires a dedicated TEST_DATABASE_URL PostgreSQL instance for live crash recovery and reconciliation verification.",
+)
+class TestPostgreSQLCrashRecoveryAndReconciliationIntegration(unittest.IsolatedAsyncioTestCase):
+    async def _create_verified_test_engine(self):
+        return await TestPostgreSQLSkipLockedIntegration._create_verified_test_engine(self)
+
+    @staticmethod
+    def _build_test_ids():
+        return TestPostgreSQLSkipLockedIntegration._build_test_ids()
+
+    @staticmethod
+    async def _insert_single_job(session_factory, ids, **kwargs):
+        return await TestPostgreSQLRecoveryAndFencingIntegration._insert_single_job(
+            session_factory, ids, **kwargs
+        )
+
+    @staticmethod
+    async def _insert_two_queued_jobs(session_factory, ids):
+        return await TestPostgreSQLSkipLockedIntegration._insert_two_queued_jobs(
+            session_factory, ids
+        )
+
+    @staticmethod
+    async def _cleanup_single_job_records(session_factory, ids):
+        return await TestPostgreSQLRecoveryAndFencingIntegration._cleanup_single_job_records(
+            session_factory, ids
+        )
+
+    @staticmethod
+    async def _cleanup_test_records(session_factory, ids):
+        return await TestPostgreSQLSkipLockedIntegration._cleanup_test_records(
+            session_factory, ids
+        )
+
+    @staticmethod
+    def _write_backup_entry(processed_dir: Path, stem: str, job_id, attempt: int, content: str):
+        backup_root = processed_dir / ".backup"
+        backup_root.mkdir(parents=True, exist_ok=True)
+        backup_name = f"{stem}__{job_id}__attempt{attempt}__deadbeef"
+        backup_dir = backup_root / backup_name
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        (backup_dir / "results.json").write_text(content, encoding="utf-8")
+        meta_path = backup_root / f"{backup_name}.meta.json"
+        meta_path.write_text(
+            json.dumps(
+                {
+                    "stem": stem,
+                    "job_id": str(job_id),
+                    "attempt": attempt,
+                    "processing_version": "pipeline_v1",
+                }
+            ),
+            encoding="utf-8",
+        )
+        return backup_dir, meta_path
+
+    @staticmethod
+    def _write_staging_entry(processed_dir: Path, stem: str, job_id, attempt: int, content: str = "partial"):
+        staging_root = processed_dir / ".staging"
+        staging_root.mkdir(parents=True, exist_ok=True)
+        staging_dir = staging_root / f"{stem}__{job_id}__attempt{attempt}"
+        staging_dir.mkdir(parents=True, exist_ok=True)
+        (staging_dir / "results.json").write_text(content, encoding="utf-8")
+        return staging_dir
+
+    async def test_crash_during_inference_requeues_and_removes_staging_only(self):
+        from sqlalchemy import select
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        stem = f"crash_a_{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.PROCESSING,
+                attempts=1,
+                max_attempts=3,
+                worker_id=f"dead-worker-{ids['run_tag']}",
+                lease_offset_seconds=-120,
+                heartbeat_offset_seconds=-180,
+            )
+
+            with tempfile.TemporaryDirectory() as tmp:
+                processed_dir = Path(tmp) / "processed"
+                processed_dir.mkdir()
+                staging_dir = self._write_staging_entry(processed_dir, stem, ids["job_1_id"], 1)
+                final_dir = processed_dir / stem
+                final_dir.mkdir()
+                (final_dir / "results.json").write_text('{"sentinel": "committed_v0"}', encoding="utf-8")
+                unrelated_dir = processed_dir / f"unrelated_{ids['run_tag']}"
+                unrelated_dir.mkdir()
+                (unrelated_dir / "keep.txt").write_text("keep", encoding="utf-8")
+
+                async with session_factory() as rec_session:
+                    rec_summary = await job_service.recover_stale_jobs(rec_session, limit=50)
+                self.assertEqual(rec_summary["requeued"], 1)
+                self.assertEqual(rec_summary["failed"], 0)
+
+                fs_summary_1 = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(fs_summary_1["staging_removed"], 1)
+                self.assertFalse(staging_dir.exists())
+                self.assertEqual(
+                    (final_dir / "results.json").read_text(encoding="utf-8"),
+                    '{"sentinel": "committed_v0"}',
+                )
+                self.assertTrue((unrelated_dir / "keep.txt").is_file())
+
+                fs_summary_2 = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(
+                    fs_summary_2,
+                    {"backups_restored": 0, "backups_pruned": 0, "staging_removed": 0},
+                )
+
+            async with session_factory() as verify_session:
+                row = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                    )
+                ).scalar_one()
+                self.assertEqual(row.status, InferenceJobStatus.QUEUED)
+                self.assertEqual(row.error_code, "LEASE_EXPIRED")
+                self.assertIsNone(row.worker_id)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_crash_during_promotion_restores_backup_when_final_dir_missing(self):
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        stem = f"crash_b1_{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.PROCESSING,
+                attempts=1,
+                max_attempts=3,
+                worker_id=f"dead-worker-{ids['run_tag']}",
+                lease_offset_seconds=-120,
+                heartbeat_offset_seconds=-180,
+            )
+
+            with tempfile.TemporaryDirectory() as tmp:
+                processed_dir = Path(tmp) / "processed"
+                processed_dir.mkdir()
+                backup_content = '{"sentinel": "backup_b1"}'
+                backup_dir, meta_path = self._write_backup_entry(
+                    processed_dir, stem, ids["job_1_id"], 1, backup_content
+                )
+                final_dir = processed_dir / stem
+                self.assertFalse(final_dir.exists())
+
+                summary = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(summary["backups_restored"], 1)
+                self.assertFalse(backup_dir.exists())
+                self.assertFalse(meta_path.exists())
+                self.assertTrue(final_dir.is_dir())
+                self.assertEqual(
+                    (final_dir / "results.json").read_text(encoding="utf-8"),
+                    backup_content,
+                )
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_crash_during_promotion_replaces_uncommitted_final_dir_with_backup(self):
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        stem = f"crash_b2_{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.PROCESSING,
+                attempts=1,
+                max_attempts=3,
+                worker_id=f"dead-worker-{ids['run_tag']}",
+                lease_offset_seconds=-120,
+                heartbeat_offset_seconds=-180,
+            )
+
+            with tempfile.TemporaryDirectory() as tmp:
+                processed_dir = Path(tmp) / "processed"
+                processed_dir.mkdir()
+                backup_content = '{"sentinel": "backup_b2_valid"}'
+                backup_dir, meta_path = self._write_backup_entry(
+                    processed_dir, stem, ids["job_1_id"], 1, backup_content
+                )
+                final_dir = processed_dir / stem
+                final_dir.mkdir()
+                (final_dir / "results.json").write_text('{"sentinel": "uncommitted"}', encoding="utf-8")
+                (final_dir / ".job_manifest.json").write_text(
+                    json.dumps(
+                        {
+                            "job_id": str(ids["job_1_id"]),
+                            "attempt": 1,
+                            "processing_version": "pipeline_v1",
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+
+                summary = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(summary["backups_restored"], 1)
+                self.assertFalse(backup_dir.exists())
+                self.assertFalse(meta_path.exists())
+                self.assertFalse((final_dir / ".job_manifest.json").exists())
+                self.assertEqual(
+                    (final_dir / "results.json").read_text(encoding="utf-8"),
+                    backup_content,
+                )
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_crash_after_db_commit_prunes_backup_and_preserves_final_dir(self):
+        from sqlalchemy import select
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        stem = f"crash_c_{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.SUCCEEDED,
+                attempts=1,
+                max_attempts=3,
+                worker_id=None,
+                lease_offset_seconds=None,
+                heartbeat_offset_seconds=None,
+            )
+
+            with tempfile.TemporaryDirectory() as tmp:
+                processed_dir = Path(tmp) / "processed"
+                processed_dir.mkdir()
+                backup_dir, meta_path = self._write_backup_entry(
+                    processed_dir, stem, ids["job_1_id"], 1, '{"sentinel": "old_backup"}'
+                )
+                final_dir = processed_dir / stem
+                final_dir.mkdir()
+                final_content = '{"sentinel": "new_committed"}'
+                (final_dir / "results.json").write_text(final_content, encoding="utf-8")
+
+                summary_1 = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(summary_1["backups_pruned"], 1)
+                self.assertFalse(backup_dir.exists())
+                self.assertFalse(meta_path.exists())
+                self.assertEqual(
+                    (final_dir / "results.json").read_text(encoding="utf-8"),
+                    final_content,
+                )
+
+                summary_2 = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(
+                    summary_2,
+                    {"backups_restored": 0, "backups_pruned": 0, "staging_removed": 0},
+                )
+                self.assertEqual(
+                    (final_dir / "results.json").read_text(encoding="utf-8"),
+                    final_content,
+                )
+
+            async with session_factory() as verify_session:
+                row = (
+                    await verify_session.execute(
+                        select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                    )
+                ).scalar_one()
+                self.assertEqual(row.status, InferenceJobStatus.SUCCEEDED)
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_active_lease_protects_staging_and_backup_from_reconciliation(self):
+        from sqlalchemy import func, update
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        stem_active = f"active_{ids['run_tag']}"
+        stem_expired = f"expired_{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_two_queued_jobs(session_factory, ids)
+            async with session_factory() as s_prep:
+                await s_prep.execute(
+                    update(InferenceJob)
+                    .where(InferenceJob.id == ids["job_1_id"])
+                    .values(
+                        status=InferenceJobStatus.PROCESSING,
+                        attempts=1,
+                        worker_id=f"live-worker-{ids['run_tag']}",
+                        lease_expires_at=func.now() + timedelta(seconds=300),
+                        heartbeat_at=func.now(),
+                    )
+                )
+                await s_prep.execute(
+                    update(InferenceJob)
+                    .where(InferenceJob.id == ids["job_2_id"])
+                    .values(
+                        status=InferenceJobStatus.PROCESSING,
+                        attempts=1,
+                        worker_id=f"dead-worker-{ids['run_tag']}",
+                        lease_expires_at=func.now() - timedelta(seconds=120),
+                        heartbeat_at=func.now() - timedelta(seconds=180),
+                    )
+                )
+                await s_prep.commit()
+
+            with tempfile.TemporaryDirectory() as tmp:
+                processed_dir = Path(tmp) / "processed"
+                processed_dir.mkdir()
+
+                active_staging = self._write_staging_entry(processed_dir, stem_active, ids["job_1_id"], 1)
+                active_backup, active_meta = self._write_backup_entry(
+                    processed_dir, stem_active, ids["job_1_id"], 1, '{"sentinel": "active_backup"}'
+                )
+
+                expired_staging = self._write_staging_entry(processed_dir, stem_expired, ids["job_2_id"], 1)
+                expired_backup, expired_meta = self._write_backup_entry(
+                    processed_dir, stem_expired, ids["job_2_id"], 1, '{"sentinel": "expired_backup"}'
+                )
+
+                summary = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(summary["staging_removed"], 1)
+                self.assertEqual(summary["backups_restored"], 1)
+
+                self.assertTrue(active_staging.is_dir())
+                self.assertTrue(active_backup.is_dir())
+                self.assertTrue(active_meta.is_file())
+
+                self.assertFalse(expired_staging.exists())
+                self.assertFalse(expired_backup.exists())
+                self.assertFalse(expired_meta.exists())
+                self.assertEqual(
+                    (processed_dir / stem_expired / "results.json").read_text(encoding="utf-8"),
+                    '{"sentinel": "expired_backup"}',
+                )
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_test_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_reconciliation_idempotency_across_repeated_runs(self):
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        stem = f"idem_{ids['run_tag']}"
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            await self._insert_single_job(
+                session_factory,
+                ids,
+                status=InferenceJobStatus.PROCESSING,
+                attempts=1,
+                max_attempts=3,
+                worker_id=f"dead-worker-{ids['run_tag']}",
+                lease_offset_seconds=-120,
+                heartbeat_offset_seconds=-180,
+            )
+
+            with tempfile.TemporaryDirectory() as tmp:
+                processed_dir = Path(tmp) / "processed"
+                processed_dir.mkdir()
+                self._write_staging_entry(processed_dir, stem, ids["job_1_id"], 1)
+                self._write_backup_entry(
+                    processed_dir, stem, ids["job_1_id"], 1, '{"sentinel": "restored"}'
+                )
+
+                first = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                second = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                third = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+
+                self.assertEqual(
+                    first,
+                    {"backups_restored": 1, "backups_pruned": 0, "staging_removed": 1},
+                )
+                self.assertEqual(
+                    second,
+                    {"backups_restored": 0, "backups_pruned": 0, "staging_removed": 0},
+                )
+                self.assertEqual(third, second)
+                self.assertEqual(
+                    (processed_dir / stem / "results.json").read_text(encoding="utf-8"),
+                    '{"sentinel": "restored"}',
+                )
+        finally:
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+    async def test_real_subprocess_termination_recovery_and_reconciliation(self):
+        import subprocess
+        import sys
+        import textwrap
+
+        from sqlalchemy import func, select, update
+
+        cleanup_allowed = False
+        engine = None
+        session_factory = None
+        ids = self._build_test_ids()
+        stem = f"subproc_{ids['run_tag']}"
+        proc = None
+
+        try:
+            engine, session_factory = await self._create_verified_test_engine()
+            cleanup_allowed = True
+
+            with tempfile.TemporaryDirectory() as tmp:
+                processed_dir = Path(tmp) / "processed"
+                processed_dir.mkdir()
+
+                child_script = textwrap.dedent(
+                    """
+                    import asyncio, json, os, sys, time
+                    from pathlib import Path
+                    from uuid import UUID
+                    from sqlalchemy import text
+                    from sqlalchemy.engine import make_url
+                    from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+                    from sqlalchemy.pool import NullPool
+
+                    if sys.platform == "win32":
+                        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+                    async def main():
+                        url = make_url(os.environ["TEST_DATABASE_URL"].strip())
+                        engine = create_async_engine(url, poolclass=NullPool)
+                        try:
+                            async with engine.connect() as conn:
+                                db_name = (await conn.execute(text("SELECT current_database()"))).scalar_one()
+                                if str(db_name).strip().lower() != "sitesyncai_concurrency_test":
+                                    raise RuntimeError(f"Unexpected DB: {db_name}")
+
+                            sf = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
+                            from backend.models.inference_job import InferenceJob, InferenceJobStatus
+                            from backend.models.project import Project
+                            from backend.models.project_file import ProjectFile, ProjectFileType
+                            from backend.models.user import User
+
+                            ids = {k: (UUID(v) if k.endswith("_id") else v) for k, v in json.loads(sys.argv[1]).items()}
+                            processed = Path(sys.argv[2])
+                            stem = sys.argv[3]
+
+                            async with sf() as s:
+                                s.add_all([
+                                    User(
+                                        id=ids["user_id"],
+                                        google_id=f"subproc-{ids['run_tag']}",
+                                        email=f"subproc-{ids['run_tag']}@example.test",
+                                        full_name="Subprocess Test User",
+                                        is_active=True,
+                                        email_verified=True,
+                                    ),
+                                    Project(
+                                        id=ids["project_id"],
+                                        project_name=f"subproc-{ids['run_tag']}",
+                                        owner_id=ids["user_id"],
+                                    ),
+                                    ProjectFile(
+                                        id=ids["image_1_id"],
+                                        project_id=ids["project_id"],
+                                        uploaded_by=ids["user_id"],
+                                        original_filename="subproc.jpg",
+                                        stored_filename=f"{ids['image_1_id']}.jpg",
+                                        file_type=ProjectFileType.SITE_IMAGE,
+                                        file_format="jpeg",
+                                        mime_type="image/jpeg",
+                                        storage_path=f"/nonexistent/{ids['image_1_id']}.jpg",
+                                        file_size=64,
+                                    ),
+                                ])
+                                await s.flush()
+                                s.add(
+                                    InferenceJob(
+                                        id=ids["job_1_id"],
+                                        project_id=ids["project_id"],
+                                        image_id=ids["image_1_id"],
+                                        status=InferenceJobStatus.PROCESSING,
+                                        prompt_profile="general",
+                                        processing_version="pipeline_v1",
+                                        attempts=1,
+                                        max_attempts=3,
+                                        worker_id=f"subproc-worker-{ids['run_tag']}",
+                                    )
+                                )
+                                await s.commit()
+
+                            backup_root = processed / ".backup"
+                            backup_root.mkdir(parents=True, exist_ok=True)
+                            bname = f"{stem}__{ids['job_1_id']}__attempt1__cafebabe"
+                            bdir = backup_root / bname
+                            bdir.mkdir(parents=True, exist_ok=True)
+                            (bdir / "results.json").write_text('{"sentinel": "pre_crash_backup"}', encoding="utf-8")
+                            (backup_root / f"{bname}.meta.json").write_text(
+                                json.dumps({
+                                    "stem": stem,
+                                    "job_id": str(ids["job_1_id"]),
+                                    "attempt": 1,
+                                    "processing_version": "pipeline_v1",
+                                }),
+                                encoding="utf-8",
+                            )
+                            sdir = processed / ".staging" / f"{stem}__{ids['job_1_id']}__attempt1"
+                            sdir.mkdir(parents=True, exist_ok=True)
+                            (sdir / "results.json").write_text("partial", encoding="utf-8")
+                            fdir = processed / stem
+                            fdir.mkdir(parents=True, exist_ok=True)
+                            (fdir / "results.json").write_text('{"sentinel": "uncommitted_child"}', encoding="utf-8")
+                            (fdir / ".job_manifest.json").write_text(
+                                json.dumps({
+                                    "job_id": str(ids["job_1_id"]),
+                                    "attempt": 1,
+                                    "processing_version": "pipeline_v1",
+                                }),
+                                encoding="utf-8",
+                            )
+
+                            print("READY_FOR_TERMINATION", flush=True)
+                            time.sleep(60)
+                        finally:
+                            await engine.dispose()
+
+                    asyncio.run(main())
+                    """
+                )
+
+                serialized_ids = json.dumps(
+                    {k: str(v) for k, v in ids.items()}
+                )
+                proc = subprocess.Popen(
+                    [sys.executable, "-c", child_script, serialized_ids, str(processed_dir), stem],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                )
+
+                ready_line = proc.stdout.readline().strip()
+                self.assertEqual(ready_line, "READY_FOR_TERMINATION")
+
+                proc.terminate()
+                exit_code = proc.wait(timeout=10)
+                self.assertIsNotNone(exit_code)
+
+                # Confirm incomplete state before recovery.
+                async with session_factory() as pre_session:
+                    row = (
+                        await pre_session.execute(
+                            select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                        )
+                    ).scalar_one()
+                    self.assertEqual(row.status, InferenceJobStatus.PROCESSING)
+
+                # Expire the terminated child's lease using PostgreSQL server time.
+                async with session_factory() as exp_session:
+                    await exp_session.execute(
+                        update(InferenceJob)
+                        .where(InferenceJob.id == ids["job_1_id"])
+                        .values(
+                            lease_expires_at=func.now() - timedelta(seconds=60),
+                            heartbeat_at=func.now() - timedelta(seconds=120),
+                        )
+                    )
+                    await exp_session.commit()
+
+                async with session_factory() as rec_session:
+                    rec_summary = await job_service.recover_stale_jobs(rec_session, limit=50)
+                self.assertEqual(rec_summary["requeued"], 1)
+
+                fs_summary = await worker_module.reconcile_filesystem_artifacts(
+                    session_factory, processed_dir
+                )
+                self.assertEqual(
+                    fs_summary,
+                    {"backups_restored": 1, "backups_pruned": 0, "staging_removed": 1},
+                )
+                self.assertEqual(
+                    (processed_dir / stem / "results.json").read_text(encoding="utf-8"),
+                    '{"sentinel": "pre_crash_backup"}',
+                )
+                self.assertFalse((processed_dir / stem / ".job_manifest.json").exists())
+
+                async with session_factory() as post_session:
+                    row = (
+                        await post_session.execute(
+                            select(InferenceJob).where(InferenceJob.id == ids["job_1_id"])
+                        )
+                    ).scalar_one()
+                    self.assertEqual(row.status, InferenceJobStatus.QUEUED)
+                    self.assertEqual(row.error_code, "LEASE_EXPIRED")
+        finally:
+            if proc is not None and proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+            try:
+                if cleanup_allowed and session_factory is not None:
+                    await self._cleanup_single_job_records(session_factory, ids)
+            finally:
+                if engine is not None:
+                    await engine.dispose()
+
+
+class TestPhase255CReconciliationHardening(unittest.IsolatedAsyncioTestCase):
+    def test_resolve_contained_final_dir_rejects_unsafe_stems(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "processed"
+            root.mkdir()
+            unsafe_stems = [
+                "",
+                "   ",
+                ".",
+                "..",
+                "../escape",
+                "..\\escape",
+                "nested/dir",
+                "nested\\dir",
+                "/abs/path",
+                "\\abs\\path",
+                "C:\\Windows\\System32",
+                "C:relative",
+                "\\\\server\\share\\dir",
+                "bad\x00stem",
+                " leading_space",
+                "trailing_space ",
+                None,
+                123,
+            ]
+            for stem in unsafe_stems:
+                self.assertIsNone(
+                    worker_module._resolve_contained_final_dir(root, stem),
+                    f"Expected unsafe stem {stem!r} to be rejected",
+                )
+
+            valid = worker_module._resolve_contained_final_dir(root, "site_image_001")
+            self.assertEqual(valid, root.resolve() / "site_image_001")
+
+    async def test_reconciliation_rejects_unsafe_metadata_stem_and_preserves_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            processed_dir = Path(tmp) / "processed"
+            backup_root = processed_dir / ".backup"
+            backup_root.mkdir(parents=True)
+            job_id = uuid4()
+            bname = f"escape__{job_id}__attempt1__deadbeef"
+            bdir = backup_root / bname
+            bdir.mkdir()
+            (bdir / "results.json").write_text("{}", encoding="utf-8")
+            meta_path = backup_root / f"{bname}.meta.json"
+            meta_path.write_text(
+                json.dumps({"stem": "../outside", "job_id": str(job_id), "attempt": 1}),
+                encoding="utf-8",
+            )
+
+            summary = await worker_module.reconcile_filesystem_artifacts(
+                _DummySessionFactory(), processed_dir
+            )
+            self.assertEqual(summary["backups_restored"], 0)
+            self.assertEqual(summary["backups_pruned"], 0)
+            self.assertTrue(bdir.is_dir())
+            self.assertTrue(meta_path.is_file())
+
+    async def test_reconciliation_skips_symlinked_staging_entry_without_deleting_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            processed_dir = Path(tmp) / "processed"
+            staging_root = processed_dir / ".staging"
+            staging_root.mkdir(parents=True)
+            job_id = uuid4()
+            entry = staging_root / f"img__{job_id}__attempt1"
+            entry.mkdir()
+            sentinel = entry / "keep.txt"
+            sentinel.write_text("must survive", encoding="utf-8")
+
+            orig_is_symlink = Path.is_symlink
+
+            def fake_is_symlink(self_path):
+                if self_path.resolve() == entry.resolve():
+                    return True
+                return orig_is_symlink(self_path)
+
+            with patch.object(Path, "is_symlink", fake_is_symlink):
+                summary = await worker_module.reconcile_filesystem_artifacts(
+                    _DummySessionFactory(), processed_dir
+                )
+
+            self.assertEqual(summary["staging_removed"], 0)
+            self.assertTrue(sentinel.is_file())
+
+    async def test_orphan_backup_preserved_when_final_dir_missing_or_unmanifested(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            processed_dir = Path(tmp) / "processed"
+            backup_root = processed_dir / ".backup"
+            backup_root.mkdir(parents=True)
+            job_id = uuid4()
+            bdir = backup_root / f"orphan__{job_id}__attempt1__deadbeef"
+            bdir.mkdir()
+            (bdir / "results.json").write_text('{"keep": true}', encoding="utf-8")
+
+            job = InferenceJob(
+                id=job_id,
+                project_id=uuid4(),
+                image_id=uuid4(),
+                status=InferenceJobStatus.SUCCEEDED,
+                prompt_profile="general",
+                processing_version="pipeline_v1",
+                attempts=1,
+                max_attempts=3,
+            )
+
+            with (
+                patch.object(worker_module, "get_database_now", AsyncMock(return_value=datetime.now(timezone.utc))),
+                patch.object(worker_module, "get_inference_job", AsyncMock(return_value=job)),
+            ):
+                # Final dir missing -> orphan backup MUST be preserved.
+                s1 = await worker_module.reconcile_filesystem_artifacts(_DummySessionFactory(), processed_dir)
+                self.assertEqual(s1["backups_pruned"], 0)
+                self.assertTrue(bdir.is_dir())
+
+                # Final dir exists with valid manifest + SUCCEEDED -> orphan backup pruned.
+                fdir = processed_dir / "orphan"
+                fdir.mkdir()
+                (fdir / ".job_manifest.json").write_text(
+                    json.dumps({"job_id": str(job_id), "attempt": 1}),
+                    encoding="utf-8",
+                )
+                s2 = await worker_module.reconcile_filesystem_artifacts(_DummySessionFactory(), processed_dir)
+                self.assertEqual(s2["backups_pruned"], 1)
+                self.assertFalse(bdir.exists())
+
+    def test_reconciliation_lock_releases_after_exception(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            processed_dir = Path(tmp) / "processed"
+            with self.assertRaises(RuntimeError):
+                with worker_module._reconciliation_lock(processed_dir) as acquired:
+                    self.assertTrue(acquired)
+                    raise RuntimeError("boom")
+            with worker_module._reconciliation_lock(processed_dir) as acquired_again:
+                self.assertTrue(acquired_again)
+            # Lock file itself is intentionally never deleted on release.
+            self.assertTrue((processed_dir / ".reconcile.lock").is_file())
+
+    async def test_cross_process_reconciliation_lock_contention_and_termination_recovery(self):
+        import subprocess
+        import sys
+        import textwrap
+
+        with tempfile.TemporaryDirectory() as tmp:
+            processed_dir = Path(tmp) / "processed"
+            processed_dir.mkdir()
+            child_code = textwrap.dedent(
+                """
+                import sys, time
+                from pathlib import Path
+                from backend.worker.inference_worker import _reconciliation_lock
+
+                processed_dir = Path(sys.argv[1])
+                with _reconciliation_lock(processed_dir) as acquired:
+                    if not acquired:
+                        print("LOCK_FAILED", flush=True)
+                        sys.exit(2)
+                    print("LOCK_HELD", flush=True)
+                    time.sleep(60)
+                """
+            )
+            proc = subprocess.Popen(
+                [sys.executable, "-c", child_code, str(processed_dir)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            try:
+                self.assertEqual(proc.stdout.readline().strip(), "LOCK_HELD")
+                contended = await worker_module.reconcile_filesystem_artifacts(
+                    _DummySessionFactory(), processed_dir
+                )
+                self.assertEqual(contended["skipped_locked"], 1)
+            finally:
+                if sys.platform == "win32":
+                    subprocess.run(
+                        ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        check=False,
+                    )
+                else:
+                    proc.terminate()
+                proc.wait(timeout=10)
+                if proc.stdout is not None:
+                    proc.stdout.close()
+                if proc.stderr is not None:
+                    proc.stderr.close()
+
+            after_exit = await worker_module.reconcile_filesystem_artifacts(
+                _DummySessionFactory(), processed_dir
+            )
+            self.assertEqual(after_exit.get("skipped_locked", 0), 0)
+
+    async def test_finalize_job_succeeded_ambiguous_commit_outcomes(self):
+        job_id = uuid4()
+
+        def _make_job():
+            return InferenceJob(
+                id=job_id,
+                project_id=uuid4(),
+                image_id=uuid4(),
+                status=InferenceJobStatus.PROCESSING,
+                prompt_profile="general",
+                processing_version="pipeline_v1",
+                attempts=1,
+                max_attempts=3,
+                worker_id="worker-1",
+                lease_expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+            )
+
+        for verify_result, expect_return, expect_rollback, expect_raise in [
+            (True, True, False, False),
+            (False, None, True, True),
+            (None, None, False, True),
+        ]:
+            session = AsyncMock()
+            exec_res = MagicMock()
+            exec_res.scalar_one_or_none.return_value = _make_job()
+            session.execute = AsyncMock(return_value=exec_res)
+            session.commit = AsyncMock(side_effect=RuntimeError("lost commit ack"))
+            session.rollback = AsyncMock()
+
+            rollback_called = False
+
+            def _publish():
+                def _rb():
+                    nonlocal rollback_called
+                    rollback_called = True
+                return _rb
+
+            async def _verify():
+                return verify_result
+
+            with patch.object(job_service, "get_database_now", AsyncMock(return_value=datetime.now(timezone.utc))):
+                if expect_raise:
+                    with self.assertRaises(RuntimeError):
+                        await job_service.finalize_job_succeeded(
+                            session,
+                            job_id=job_id,
+                            worker_id="worker-1",
+                            claimed_attempts=1,
+                            publish_artifacts_fn=_publish,
+                            verify_committed_fn=_verify,
+                        )
+                else:
+                    result = await job_service.finalize_job_succeeded(
+                        session,
+                        job_id=job_id,
+                        worker_id="worker-1",
+                        claimed_attempts=1,
+                        publish_artifacts_fn=_publish,
+                        verify_committed_fn=_verify,
+                    )
+                    self.assertEqual(result, expect_return)
+
+            self.assertEqual(rollback_called, expect_rollback)
+
+
+class _DummySessionFactory:
+    def __call__(self):
+        return self
+
+    async def __aenter__(self):
+        return AsyncMock()
+
+    async def __aexit__(self, exc_type, exc, tb):
+        return False
 
 
 if __name__ == "__main__":

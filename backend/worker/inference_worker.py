@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 from collections.abc import Callable
+import contextlib
 from dataclasses import dataclass, field
 from datetime import datetime
 import json
@@ -395,120 +396,303 @@ def _is_active_lease(job: InferenceJob | None, expected_attempt: int, db_now: da
     return lease > db_now
 
 
+def _resolve_contained_final_dir(processed_root: Path, stem: str) -> Path | None:
+    """Validate a metadata ``stem`` as a single child directory name under ``processed_root``.
+
+    Rejects empty strings, ``.``/``..``, POSIX/Windows path separators, drive-letter
+    prefixes, and any resolved path whose parent is not strictly ``processed_root``.
+    """
+    if not isinstance(stem, str):
+        return None
+    if not stem or stem != stem.strip():
+        return None
+    if stem in {".", ".."}:
+        return None
+    if "/" in stem or "\\" in stem or "\x00" in stem:
+        return None
+    # Reject Windows drive-letter prefixes (e.g. "C:foo" or "C:") even on POSIX.
+    if len(stem) >= 2 and stem[1] == ":" and stem[0].isalpha():
+        return None
+
+    root_resolved = processed_root.resolve()
+    candidate = root_resolved / stem
+    if candidate.is_symlink():
+        return None
+    resolved = candidate.resolve()
+    if resolved == root_resolved or resolved.parent != root_resolved:
+        return None
+    try:
+        resolved.relative_to(root_resolved)
+    except ValueError:
+        return None
+    return resolved
+
+
+def _is_safe_real_dir(path: Path, root: Path) -> bool:
+    """Return True if ``path`` is a real (non-symlink) directory contained in ``root``.
+
+    Note: Userspace checks reduce risk against unexpected symlinks and traversal
+    but cannot completely eliminate OS-level TOCTOU races.
+    """
+    try:
+        if path.is_symlink() or not path.is_dir():
+            return False
+        root_resolved = root.resolve()
+        path_resolved = path.resolve()
+        if path_resolved == root_resolved:
+            return False
+        path_resolved.relative_to(root_resolved)
+        return True
+    except OSError:
+        return False
+    except ValueError:
+        return False
+
+
+def _has_valid_committed_manifest(final_dir: Path, job_id: UUID, attempt: int) -> bool:
+    """Check whether ``final_dir/.job_manifest.json`` is a real file matching ``(job_id, attempt)``."""
+    manifest_path = final_dir / ".job_manifest.json"
+    try:
+        if manifest_path.is_symlink() or not manifest_path.is_file():
+            return False
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        return (
+            isinstance(manifest, dict)
+            and manifest.get("job_id") == str(job_id)
+            and int(manifest.get("attempt", -1)) == attempt
+        )
+    except Exception:
+        return False
+
+
+@contextlib.contextmanager
+def _reconciliation_lock(processed_dir: Path):
+    """Non-blocking cross-process OS-level lock for startup artifact reconciliation.
+
+    Uses ``msvcrt.locking`` on Windows and ``fcntl.flock`` on POSIX. The lock file
+    is intentionally never unlinked on release so concurrent waiters always lock
+    the same inode/file; the OS automatically releases the lock on process exit.
+    """
+    processed_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = processed_dir / ".reconcile.lock"
+    fh = None
+    acquired = False
+    try:
+        fh = open(lock_path, "a+b")
+        # Ensure at least 1 byte exists for msvcrt.locking on Windows.
+        fh.seek(0, os.SEEK_END)
+        if fh.tell() == 0:
+            fh.write(b"\x00")
+            fh.flush()
+        fh.seek(0)
+
+        if sys.platform == "win32":
+            import msvcrt
+
+            try:
+                msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+                acquired = True
+            except OSError:
+                acquired = False
+        else:
+            import fcntl
+
+            try:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                acquired = True
+            except OSError:
+                acquired = False
+
+        yield acquired
+    finally:
+        if fh is not None:
+            if acquired:
+                try:
+                    fh.seek(0)
+                    if sys.platform == "win32":
+                        import msvcrt
+
+                        msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+                    else:
+                        import fcntl
+
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                except OSError:
+                    logger.warning("Failed to release reconciliation lock: %s", lock_path)
+            try:
+                fh.close()
+            except OSError:
+                pass
+
+
 async def reconcile_filesystem_artifacts(
     session_factory,
     processed_dir: Path,
 ) -> dict[str, int]:
     """Reconcile orphaned `.backup` and `.staging` directories on worker startup.
 
-    Idempotent: preserves active jobs and committed outputs, restores backups
-    for uncommitted promotions, and deletes only verified abandoned artifacts.
+    Idempotent: acquires a non-blocking cross-process OS lock, preserves active
+    jobs and committed outputs, rejects unsafe paths/symlinks, restores backups
+    for uncommitted promotions, and preserves orphan backups when final artifact
+    integrity cannot be confirmed against PostgreSQL.
     """
-    summary = {"backups_restored": 0, "backups_pruned": 0, "staging_removed": 0}
-    backup_root = (processed_dir / ".backup").resolve()
-    staging_root = (processed_dir / ".staging").resolve()
+    summary = {
+        "backups_restored": 0,
+        "backups_pruned": 0,
+        "staging_removed": 0,
+    }
+    processed_root = processed_dir.resolve()
+    backup_root = processed_root / ".backup"
+    staging_root = processed_root / ".staging"
 
-    # 1. Reconcile tracked backups (.meta.json or matching backup directory name).
-    if backup_root.is_dir():
-        meta_files = sorted(backup_root.glob("*.meta.json"))
-        seen_backup_dirs: set[str] = set()
+    with _reconciliation_lock(processed_root) as acquired:
+        if not acquired:
+            logger.info("Reconciliation lock held by another process; skipping reconciliation.")
+            return {**summary, "skipped_locked": 1}
 
-        for meta_path in meta_files:
-            backup_dir_name = meta_path.name[: -len(".meta.json")]
-            seen_backup_dirs.add(backup_dir_name)
-            backup_dir = backup_root / backup_dir_name
+        # 1. Reconcile tracked backups (.meta.json or matching backup directory name).
+        if not backup_root.is_symlink() and backup_root.is_dir():
+            meta_files = sorted(backup_root.glob("*.meta.json"))
+            seen_backup_dirs: set[str] = set()
 
-            try:
-                meta = json.loads(meta_path.read_text(encoding="utf-8"))
-                stem = str(meta["stem"])
-                job_id = UUID(str(meta["job_id"]))
-                attempt = int(meta["attempt"])
-            except Exception:
-                logger.warning("Skipping unrecognized backup metadata: %s", meta_path)
-                continue
+            for meta_path in meta_files:
+                if meta_path.is_symlink():
+                    logger.warning("Skipping symlinked backup metadata: %s", meta_path)
+                    continue
+                backup_dir_name = meta_path.name[: -len(".meta.json")]
+                seen_backup_dirs.add(backup_dir_name)
+                backup_dir = backup_root / backup_dir_name
 
-            async with session_factory() as session:
-                db_now = await get_database_now(session)
-                job = await get_inference_job(session, job_id)
-
-            if _is_active_lease(job, attempt, db_now):
-                continue
-
-            final_dir = (processed_dir / stem).resolve()
-
-            if job is not None and job.status == InferenceJobStatus.SUCCEEDED:
-                # Commit succeeded before cleanup_backup() ran.
-                if backup_dir.exists():
-                    shutil.rmtree(backup_dir, ignore_errors=True)
-                meta_path.unlink(missing_ok=True)
-                summary["backups_pruned"] += 1
-                continue
-
-            # Job did not commit SUCCEEDED for this promotion; restore backup if safe.
-            if not backup_dir.is_dir():
-                meta_path.unlink(missing_ok=True)
-                summary["backups_pruned"] += 1
-                continue
-
-            if not final_dir.exists():
-                shutil.move(str(backup_dir), str(final_dir))
-                meta_path.unlink(missing_ok=True)
-                summary["backups_restored"] += 1
-                continue
-
-            manifest_path = final_dir / ".job_manifest.json"
-            is_uncommitted_match = False
-            if manifest_path.is_file():
                 try:
-                    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-                    is_uncommitted_match = (
-                        manifest.get("job_id") == str(job_id)
-                        and int(manifest.get("attempt", -1)) == attempt
-                    )
+                    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                    stem = meta["stem"]
+                    job_id = UUID(str(meta["job_id"]))
+                    attempt = int(meta["attempt"])
                 except Exception:
-                    is_uncommitted_match = False
+                    logger.warning("Skipping unrecognized backup metadata: %s", meta_path)
+                    continue
 
-            if is_uncommitted_match:
-                shutil.rmtree(final_dir, ignore_errors=True)
-                shutil.move(str(backup_dir), str(final_dir))
-                meta_path.unlink(missing_ok=True)
-                summary["backups_restored"] += 1
-            else:
-                shutil.rmtree(backup_dir, ignore_errors=True)
-                meta_path.unlink(missing_ok=True)
-                summary["backups_pruned"] += 1
+                final_dir = _resolve_contained_final_dir(processed_root, stem)
+                if final_dir is None:
+                    logger.warning(
+                        "Rejecting unsafe metadata stem %r in %s; preserving entry",
+                        stem,
+                        meta_path,
+                    )
+                    continue
 
-        # Clean up any leftover parsed backup directories without a .meta.json
-        for entry in sorted(backup_root.iterdir()):
-            if not entry.is_dir() or entry.name in seen_backup_dirs:
-                continue
-            match = _BACKUP_DIR_RE.match(entry.name)
-            if not match:
-                continue
-            _, raw_job_id, raw_attempt, _ = match.groups()
-            async with session_factory() as session:
-                db_now = await get_database_now(session)
-                job = await get_inference_job(session, UUID(raw_job_id))
-            if not _is_active_lease(job, int(raw_attempt), db_now):
-                shutil.rmtree(entry, ignore_errors=True)
-                summary["backups_pruned"] += 1
+                if backup_dir.is_symlink():
+                    logger.warning(
+                        "Skipping symlinked backup directory %s; preserving entry",
+                        backup_dir,
+                    )
+                    continue
 
-    # 2. Clean up abandoned staging directories (never touch active attempts).
-    if staging_root.is_dir():
-        for entry in sorted(staging_root.iterdir()):
-            if not entry.is_dir():
-                continue
-            match = _STAGING_DIR_RE.match(entry.name)
-            if not match:
-                continue
-            _, raw_job_id, raw_attempt = match.groups()
-            async with session_factory() as session:
-                db_now = await get_database_now(session)
-                job = await get_inference_job(session, UUID(raw_job_id))
-            if _is_active_lease(job, int(raw_attempt), db_now):
-                continue
-            shutil.rmtree(entry, ignore_errors=True)
-            summary["staging_removed"] += 1
+                async with session_factory() as session:
+                    db_now = await get_database_now(session)
+                    job = await get_inference_job(session, job_id)
+
+                if _is_active_lease(job, attempt, db_now):
+                    continue
+
+                if job is not None and job.status == InferenceJobStatus.SUCCEEDED:
+                    # Commit succeeded before cleanup_backup() ran.
+                    if _is_safe_real_dir(backup_dir, backup_root):
+                        shutil.rmtree(backup_dir, ignore_errors=True)
+                    meta_path.unlink(missing_ok=True)
+                    summary["backups_pruned"] += 1
+                    continue
+
+                # Job did not commit SUCCEEDED for this promotion; restore backup if safe.
+                if not _is_safe_real_dir(backup_dir, backup_root):
+                    if not backup_dir.exists() and not backup_dir.is_symlink():
+                        meta_path.unlink(missing_ok=True)
+                        summary["backups_pruned"] += 1
+                    continue
+
+                if not final_dir.exists() and not final_dir.is_symlink():
+                    shutil.move(str(backup_dir), str(final_dir))
+                    meta_path.unlink(missing_ok=True)
+                    summary["backups_restored"] += 1
+                    continue
+
+                if _is_safe_real_dir(final_dir, processed_root) and _has_valid_committed_manifest(
+                    final_dir, job_id, attempt
+                ):
+                    shutil.rmtree(final_dir, ignore_errors=True)
+                    shutil.move(str(backup_dir), str(final_dir))
+                    meta_path.unlink(missing_ok=True)
+                    summary["backups_restored"] += 1
+                else:
+                    shutil.rmtree(backup_dir, ignore_errors=True)
+                    meta_path.unlink(missing_ok=True)
+                    summary["backups_pruned"] += 1
+
+            # Conservative cleanup for orphan backup dirs without a .meta.json:
+            # only prune if final_dir is a safe real dir with a valid manifest AND
+            # PostgreSQL confirms SUCCEEDED for the matching job/attempt.
+            for entry in sorted(backup_root.iterdir()):
+                if entry.name in seen_backup_dirs:
+                    continue
+                if entry.is_symlink():
+                    logger.warning("Skipping symlinked orphan backup entry: %s", entry)
+                    continue
+                if not entry.is_dir():
+                    continue
+                match = _BACKUP_DIR_RE.match(entry.name)
+                if not match:
+                    continue
+                raw_stem, raw_job_id, raw_attempt, _ = match.groups()
+                final_dir = _resolve_contained_final_dir(processed_root, raw_stem)
+                if final_dir is None:
+                    logger.warning(
+                        "Preserving orphan backup %s: unsafe stem %r",
+                        entry,
+                        raw_stem,
+                    )
+                    continue
+                job_id = UUID(raw_job_id)
+                attempt = int(raw_attempt)
+                async with session_factory() as session:
+                    db_now = await get_database_now(session)
+                    job = await get_inference_job(session, job_id)
+                if _is_active_lease(job, attempt, db_now):
+                    continue
+                if (
+                    job is not None
+                    and job.status == InferenceJobStatus.SUCCEEDED
+                    and _is_safe_real_dir(final_dir, processed_root)
+                    and _has_valid_committed_manifest(final_dir, job_id, attempt)
+                    and _is_safe_real_dir(entry, backup_root)
+                ):
+                    shutil.rmtree(entry, ignore_errors=True)
+                    summary["backups_pruned"] += 1
+                else:
+                    logger.warning(
+                        "Preserving orphan backup %s: committed final directory could not be verified",
+                        entry,
+                    )
+
+        # 2. Clean up abandoned staging directories (never touch active attempts or symlinks).
+        if not staging_root.is_symlink() and staging_root.is_dir():
+            for entry in sorted(staging_root.iterdir()):
+                if entry.is_symlink():
+                    logger.warning("Skipping symlinked staging entry: %s", entry)
+                    continue
+                if not entry.is_dir():
+                    continue
+                match = _STAGING_DIR_RE.match(entry.name)
+                if not match:
+                    continue
+                _, raw_job_id, raw_attempt = match.groups()
+                async with session_factory() as session:
+                    db_now = await get_database_now(session)
+                    job = await get_inference_job(session, UUID(raw_job_id))
+                if _is_active_lease(job, int(raw_attempt), db_now):
+                    continue
+                if _is_safe_real_dir(entry, staging_root):
+                    shutil.rmtree(entry, ignore_errors=True)
+                    summary["staging_removed"] += 1
 
     if any(summary.values()):
         logger.info("Reconciled filesystem artifacts: %s", summary)
@@ -820,14 +1004,42 @@ class GPUInferenceWorker:
                 cleanup_backup_fn = cleanup_fn
                 return restore_fn
 
+            async def _verify_committed() -> bool | None:
+                try:
+                    async with self.session_factory() as verify_session:
+                        refreshed = await get_inference_job(verify_session, job.id)
+                    if refreshed is None:
+                        return False
+                    return (
+                        refreshed.status == InferenceJobStatus.SUCCEEDED
+                        and refreshed.worker_id == self.config.worker_id
+                        and refreshed.attempts == claimed_attempts
+                    )
+                except Exception:
+                    return None
+
             async with self.session_factory() as session:
-                finalized = await finalize_job_succeeded(
-                    session,
-                    job_id=job.id,
-                    worker_id=self.config.worker_id,
-                    claimed_attempts=claimed_attempts,
-                    publish_artifacts_fn=_publish,
-                )
+                finalize_kwargs = {
+                    "job_id": job.id,
+                    "worker_id": self.config.worker_id,
+                    "claimed_attempts": claimed_attempts,
+                    "publish_artifacts_fn": _publish,
+                }
+                import inspect
+
+                try:
+                    target_fn = finalize_job_succeeded
+                    if hasattr(target_fn, "side_effect") and callable(target_fn.side_effect):
+                        target_fn = target_fn.side_effect
+                    sig = inspect.signature(target_fn)
+                    if "verify_committed_fn" in sig.parameters or any(
+                        p.kind == inspect.Parameter.VAR_KEYWORD
+                        for p in sig.parameters.values()
+                    ):
+                        finalize_kwargs["verify_committed_fn"] = _verify_committed
+                except (TypeError, ValueError):
+                    finalize_kwargs["verify_committed_fn"] = _verify_committed
+                finalized = await finalize_job_succeeded(session, **finalize_kwargs)
 
             if not finalized:
                 return "OWNERSHIP_LOST"
