@@ -1,0 +1,250 @@
+{
+  "enabled": {
+    "label": "enabled",
+    "timings": {
+      "init_seconds": 1.724,
+      "doc_a_page_1.png": 43.058,
+      "doc_b_page_1.png": 56.797,
+      "doc_c_page_1.png": 38.286,
+      "doc_c_page_2.png": 51.842
+    },
+    "total_regions": 165,
+    "hdr_7col": [
+      1,
+      4
+    ],
+    "items": [
+      6,
+      16
+    ],
+    "fields": {
+      "item": [
+        6,
+        16
+      ],
+      "description": [
+        6,
+        16
+      ],
+      "grade": [
+        5,
+        16
+      ],
+      "unit": [
+        6,
+        16
+      ],
+      "quantity": [
+        6,
+        16
+      ],
+      "rate": [
+        3,
+        16
+      ],
+      "amount": [
+        3,
+        16
+      ]
+    },
+    "summary": [
+      4,
+      4
+    ],
+    "flagged_items": 3,
+    "pages": [
+      {
+        "doc": "DOC_A",
+        "page": 1,
+        "regions": 45,
+        "mean_conf": 0.99904,
+        "h_min_med_max": [
+          40.0,
+          51.0,
+          127.0
+        ],
+        "hdr_tokens": 6,
+        "hdr_y_range_px": 25.0,
+        "hdr_dy_left_to_right_px": 16.5,
+        "ols_slope_px_per_px": 0.010155,
+        "ols_intercept_b": 363.38,
+        "parser_header_cols": 0
+      },
+      {
+        "doc": "DOC_B",
+        "page": 1,
+        "regions": 54,
+        "mean_conf": 0.99817,
+        "h_min_med_max": [
+          40.0,
+          50.0,
+          116.0
+        ],
+        "hdr_tokens": 7,
+        "hdr_y_range_px": 32.5,
+        "hdr_dy_left_to_right_px": 26.0,
+        "ols_slope_px_per_px": 0.013022,
+        "ols_intercept_b": 358.55,
+        "parser_header_cols": 0
+      },
+      {
+        "doc": "DOC_C",
+        "page": 1,
+        "regions": 29,
+        "mean_conf": 0.99696,
+        "h_min_med_max": [
+          42.0,
+          49.0,
+          68.0
+        ],
+        "hdr_tokens": 7,
+        "hdr_y_range_px": 32.0,
+        "hdr_dy_left_to_right_px": 32.0,
+        "ols_slope_px_per_px": 0.014056,
+        "ols_intercept_b": 276.19,
+        "parser_header_cols": 5
+      },
+      {
+        "doc": "DOC_C",
+        "page": 2,
+        "regions": 37,
+        "mean_conf": 0.99809,
+        "h_min_med_max": [
+          41.0,
+          51.0,
+          81.0
+        ],
+        "hdr_tokens": 7,
+        "hdr_y_range_px": 16.0,
+        "hdr_dy_left_to_right_px": 12.0,
+        "ols_slope_px_per_px": 0.005953,
+        "ols_intercept_b": 305.37,
+        "parser_header_cols": 7
+      }
+    ]
+  },
+  "disabled": {
+    "label": "disabled",
+    "timings": {
+      "init_seconds": 1.8,
+      "doc_a_page_1.png": 44.886,
+      "doc_b_page_1.png": 66.592,
+      "doc_c_page_1.png": 42.292,
+      "doc_c_page_2.png": 39.44
+    },
+    "total_regions": 166,
+    "hdr_7col": [
+      3,
+      4
+    ],
+    "items": [
+      11,
+      16
+    ],
+    "fields": {
+      "item": [
+        11,
+        16
+      ],
+      "description": [
+        11,
+        16
+      ],
+      "grade": [
+        10,
+        16
+      ],
+      "unit": [
+        11,
+        16
+      ],
+      "quantity": [
+        11,
+        16
+      ],
+      "rate": [
+        11,
+        16
+      ],
+      "amount": [
+        11,
+        16
+      ]
+    },
+    "summary": [
+      4,
+      4
+    ],
+    "flagged_items": 0,
+    "pages": [
+      {
+        "doc": "DOC_A",
+        "page": 1,
+        "regions": 45,
+        "mean_conf": 0.99907,
+        "h_min_med_max": [
+          38.0,
+          44.0,
+          78.0
+        ],
+        "hdr_tokens": 6,
+        "hdr_y_range_px": 4.0,
+        "hdr_dy_left_to_right_px": -0.5,
+        "ols_slope_px_per_px": -7e-05,
+        "ols_intercept_b": 478.52,
+        "parser_header_cols": 0
+      },
+      {
+        "doc": "DOC_B",
+        "page": 1,
+        "regions": 54,
+        "mean_conf": 0.99925,
+        "h_min_med_max": [
+          34.0,
+          42.0,
+          73.0
+        ],
+        "hdr_tokens": 7,
+        "hdr_y_range_px": 2.0,
+        "hdr_dy_left_to_right_px": 0.0,
+        "ols_slope_px_per_px": 0.000101,
+        "ols_intercept_b": 479.15,
+        "parser_header_cols": 7
+      },
+      {
+        "doc": "DOC_C",
+        "page": 1,
+        "regions": 30,
+        "mean_conf": 0.99595,
+        "h_min_med_max": [
+          40.0,
+          45.0,
+          76.0
+        ],
+        "hdr_tokens": 7,
+        "hdr_y_range_px": 1.5,
+        "hdr_dy_left_to_right_px": 1.0,
+        "ols_slope_px_per_px": 0.000161,
+        "ols_intercept_b": 445.36,
+        "parser_header_cols": 7
+      },
+      {
+        "doc": "DOC_C",
+        "page": 2,
+        "regions": 37,
+        "mean_conf": 0.99622,
+        "h_min_med_max": [
+          37.0,
+          44.0,
+          76.0
+        ],
+        "hdr_tokens": 7,
+        "hdr_y_range_px": 2.0,
+        "hdr_dy_left_to_right_px": 1.5,
+        "ols_slope_px_per_px": 0.000536,
+        "ols_intercept_b": 445.15,
+        "parser_header_cols": 7
+      }
+    ]
+  }
+}

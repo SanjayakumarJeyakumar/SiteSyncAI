@@ -1,0 +1,68 @@
+{
+  "document_id": "DOC_A",
+  "pdf": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\generalization\\doc_a_different_layout.pdf",
+  "rendered_pages": [
+    {
+      "page_number": 1,
+      "image": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\generalization\\rendered\\doc_a_page_1.png"
+    }
+  ],
+  "items": [
+    {
+      "page_number": 1,
+      "item": "01.01",
+      "description": "Excavation in hard soil",
+      "grade": "IS 3764",
+      "unit": "cum",
+      "quantity": "340.5",
+      "rate": "420.00",
+      "amount": "143010.00"
+    },
+    {
+      "page_number": 1,
+      "item": "01.02",
+      "description": "Coarse aggregate 20mm",
+      "grade": "IS 383",
+      "unit": "cum",
+      "quantity": "95",
+      "rate": "1850.50",
+      "amount": "175797.50"
+    },
+    {
+      "page_number": 1,
+      "item": "01.03",
+      "description": "OPC 53 grade cement bags",
+      "grade": "IS 12269",
+      "unit": "bag",
+      "quantity": "1200",
+      "rate": "390.00",
+      "amount": "468000.00"
+    },
+    {
+      "page_number": 1,
+      "item": "01.04",
+      "description": "River sand fine aggregate",
+      "grade": "Zone II",
+      "unit": "cum",
+      "quantity": "110.25",
+      "rate": "2100.00",
+      "amount": "231525.00"
+    },
+    {
+      "page_number": 1,
+      "item": "01.05",
+      "description": "TMT bars cutting & bending",
+      "grade": "Fe550D",
+      "unit": "kg",
+      "quantity": "4250",
+      "rate": "72.40",
+      "amount": "307700.00"
+    }
+  ],
+  "summary": {
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  }
+}

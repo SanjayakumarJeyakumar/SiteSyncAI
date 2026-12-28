@@ -1,0 +1,68 @@
+{
+  "document_id": "DOC_B",
+  "pdf": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\generalization\\doc_b_complex_descriptions.pdf",
+  "rendered_pages": [
+    {
+      "page_number": 1,
+      "image": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\generalization\\rendered\\doc_b_page_1.png"
+    }
+  ],
+  "items": [
+    {
+      "page_number": 1,
+      "item": "02.01",
+      "description": "Pumping and placing ready-mix concrete for raft foundation including mechanical vibration and curing",
+      "grade": "M35",
+      "unit": "m3",
+      "quantity": "210.00",
+      "rate": "7950.00",
+      "amount": "1669500.00"
+    },
+    {
+      "page_number": 1,
+      "item": "02.02",
+      "description": "Temporary perimeter site fencing with galvanized mesh panels and lockable gate",
+      "grade": null,
+      "unit": "m",
+      "quantity": "185.00",
+      "rate": "640.00",
+      "amount": "118400.00"
+    },
+    {
+      "page_number": 1,
+      "item": "02.03",
+      "description": "Supply and fixing structural steel hollow section trusses with primer coat two layers",
+      "grade": "Fe410W",
+      "unit": "kg",
+      "quantity": "6200.00",
+      "rate": "94.50",
+      "amount": "585900.00"
+    },
+    {
+      "page_number": 1,
+      "item": "02.04",
+      "description": "General dewatering of foundation trench using submersible pumps during monsoon",
+      "grade": null,
+      "unit": "day",
+      "quantity": "30.00",
+      "rate": "4500.00",
+      "amount": "135000.00"
+    },
+    {
+      "page_number": 1,
+      "item": "02.05",
+      "description": "Crystalline integral waterproofing admixture mixed directly at batching plant prior to dispatch",
+      "grade": "IS 2645",
+      "unit": "kg",
+      "quantity": "480.00",
+      "rate": "210.00",
+      "amount": "100800.00"
+    }
+  ],
+  "summary": {
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  }
+}
