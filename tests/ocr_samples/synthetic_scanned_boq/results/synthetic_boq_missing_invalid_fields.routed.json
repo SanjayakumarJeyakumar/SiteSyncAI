@@ -1,0 +1,457 @@
+{
+  "document": {
+    "document_id": "43c31784-9d35-47b0-8e3a-69d06153a58c",
+    "filename": "synthetic_boq_missing_invalid_fields.pdf",
+    "page_count": 1,
+    "document_type": "BOQ",
+    "extraction_engine": "paddleocr",
+    "extraction_status": "SUCCESS",
+    "duration_seconds": 41.124
+  },
+  "classification": {
+    "page_count": 1,
+    "route": "paddleocr",
+    "pages": [
+      {
+        "page_number": 1,
+        "char_count": 0,
+        "image_coverage": 0.9999,
+        "classification": "scanned"
+      }
+    ]
+  },
+  "items": [
+    {
+      "item": "1.1",
+      "description": "Excavation in soil (missing quantity test)",
+      "grade": "IS 1200",
+      "unit": "Cum",
+      "quantity": null,
+      "rate": "450.00",
+      "amount": "54000.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.1",
+          "bbox": [
+            135.0,
+            704.0,
+            205.0,
+            758.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:11",
+          "row_index": 6
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "Excavation in soil (missing quantity test)",
+          "bbox": [
+            300.0,
+            711.0,
+            745.0,
+            755.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:12",
+          "row_index": 6
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "IS 1200",
+          "bbox": [
+            1076.0,
+            705.0,
+            1217.0,
+            756.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:13",
+          "row_index": 6
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Cum",
+          "bbox": [
+            1323.0,
+            703.0,
+            1422.0,
+            760.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:14",
+          "row_index": 6
+        },
+        "quantity": null,
+        "rate": {
+          "source_page": 1,
+          "source_text": "450.00",
+          "bbox": [
+            1895.0,
+            706.0,
+            2023.0,
+            756.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:15",
+          "row_index": 6
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "54000.00",
+          "bbox": [
+            2168.0,
+            708.0,
+            2334.0,
+            753.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:16",
+          "row_index": 6
+        }
+      }
+    },
+    {
+      "item": "1.2",
+      "description": "PCC bedding (missing rate test)",
+      "grade": "M15",
+      "unit": "Cum",
+      "quantity": "20.00",
+      "rate": null,
+      "amount": "104000.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.2",
+          "bbox": [
+            135.0,
+            854.0,
+            207.0,
+            907.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:18",
+          "row_index": 8
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "PCC bedding (missing rate test)",
+          "bbox": [
+            299.0,
+            856.0,
+            836.0,
+            906.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:19",
+          "row_index": 8
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "M15",
+          "bbox": [
+            1074.0,
+            855.0,
+            1163.0,
+            906.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:20",
+          "row_index": 8
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Cum",
+          "bbox": [
+            1322.0,
+            851.0,
+            1422.0,
+            912.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:21",
+          "row_index": 8
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "20.00",
+          "bbox": [
+            1623.0,
+            854.0,
+            1732.0,
+            907.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:22",
+          "row_index": 8
+        },
+        "rate": null,
+        "amount": {
+          "source_page": 1,
+          "source_text": "104000.00",
+          "bbox": [
+            2150.0,
+            858.0,
+            2333.0,
+            903.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:23",
+          "row_index": 8
+        }
+      }
+    },
+    {
+      "item": "1.3",
+      "description": "RCC slab casting (invalid numeric rate test)",
+      "grade": "M25",
+      "unit": "Cum",
+      "quantity": "10.00",
+      "rate": null,
+      "amount": "78500.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.3",
+          "bbox": [
+            135.0,
+            955.0,
+            207.0,
+            1008.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:24",
+          "row_index": 9
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "RCC slab casting (invalid numeric rate test)",
+          "bbox": [
+            300.0,
+            960.0,
+            869.0,
+            1004.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:25",
+          "row_index": 9
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "M25",
+          "bbox": [
+            1074.0,
+            956.0,
+            1162.0,
+            1006.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:26",
+          "row_index": 9
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Cum",
+          "bbox": [
+            1324.0,
+            955.0,
+            1420.0,
+            1010.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:27",
+          "row_index": 9
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "10.00",
+          "bbox": [
+            1623.0,
+            954.0,
+            1732.0,
+            1008.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:28",
+          "row_index": 9
+        },
+        "rate": {
+          "source_page": 1,
+          "source_text": "TBD",
+          "bbox": [
+            1932.0,
+            954.0,
+            2024.0,
+            1007.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:29",
+          "row_index": 9
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "78500.00",
+          "bbox": [
+            2167.0,
+            959.0,
+            2333.0,
+            1004.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:30",
+          "row_index": 9
+        }
+      }
+    },
+    {
+      "item": "1.4",
+      "description": "Shuttering and centering (valid control row)",
+      "grade": "IS 14687",
+      "unit": "Sqm",
+      "quantity": "100.00",
+      "rate": "320.00",
+      "amount": "32000.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.4",
+          "bbox": [
+            135.0,
+            1106.0,
+            208.0,
+            1158.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:32",
+          "row_index": 11
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "Shuttering and centering (valid control row)",
+          "bbox": [
+            301.0,
+            1112.0,
+            814.0,
+            1152.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:33",
+          "row_index": 11
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "IS 14687",
+          "bbox": [
+            1076.0,
+            1107.0,
+            1239.0,
+            1155.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:34",
+          "row_index": 11
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Sqm",
+          "bbox": [
+            1322.0,
+            1102.0,
+            1419.0,
+            1165.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:35",
+          "row_index": 11
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "100.00",
+          "bbox": [
+            1606.0,
+            1108.0,
+            1731.0,
+            1156.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:36",
+          "row_index": 11
+        },
+        "rate": {
+          "source_page": 1,
+          "source_text": "320.00",
+          "bbox": [
+            1895.0,
+            1107.0,
+            2023.0,
+            1156.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:37",
+          "row_index": 11
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "32000.00",
+          "bbox": [
+            2167.0,
+            1109.0,
+            2333.0,
+            1153.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:38",
+          "row_index": 11
+        }
+      }
+    }
+  ],
+  "summary": {
+    "items_sum": "268500.00",
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  },
+  "validation": {
+    "quantity_rate_check": [
+      {
+        "item": "1.1",
+        "calculated_amount": null,
+        "extracted_amount": "54000.00",
+        "difference": null,
+        "valid": null,
+        "needs_review": true
+      },
+      {
+        "item": "1.2",
+        "calculated_amount": null,
+        "extracted_amount": "104000.00",
+        "difference": null,
+        "valid": null,
+        "needs_review": true
+      },
+      {
+        "item": "1.3",
+        "calculated_amount": null,
+        "extracted_amount": "78500.00",
+        "difference": null,
+        "valid": null,
+        "needs_review": true
+      },
+      {
+        "item": "1.4",
+        "calculated_amount": "32000.00",
+        "extracted_amount": "32000.00",
+        "difference": "0.00",
+        "valid": true,
+        "needs_review": false
+      }
+    ],
+    "subtotal_check": null,
+    "gst_check": null,
+    "grand_total_check": null,
+    "warnings": []
+  },
+  "error": null
+}

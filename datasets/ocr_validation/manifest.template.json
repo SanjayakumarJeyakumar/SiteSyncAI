@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "documents": [
+    {
+      "document_id": "EXAMPLE-SCAN-001",
+      "filename": "example_redacted_boq.pdf",
+      "sha256": null,
+      "document_origin": "genuine_scan",
+      "document_type": "BOQ",
+      "source": "REQUIRED: describe authorized source",
+      "permission_status": "pending",
+      "sanitization_status": "unsanitized",
+      "sanitization_notes": "Redact client names, addresses, signatures, bank details, and contract IDs.",
+      "page_count": 1,
+      "scan_quality": "moderate",
+      "estimated_skew_deg": null,
+      "ground_truth_status": "none",
+      "annotation_file": "annotations/EXAMPLE-SCAN-001.json",
+      "split": "unassigned"
+    }
+  ]
+}

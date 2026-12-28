@@ -1,0 +1,109 @@
+{
+  "false_positive_checks": {
+    "clean_boq": {
+      "estimated_angle_deg": 0.0,
+      "weighted_mad_deg": 0.0,
+      "line_count": 354,
+      "applied": false,
+      "reason": "below_threshold",
+      "status": "ok"
+    },
+    "low_quality_boq": {
+      "estimated_angle_deg": 0.0,
+      "weighted_mad_deg": 0.167,
+      "line_count": 434,
+      "applied": false,
+      "reason": "below_threshold",
+      "status": "ok"
+    },
+    "missing_invalid_boq": {
+      "estimated_angle_deg": 0.0,
+      "weighted_mad_deg": 0.0,
+      "line_count": 258,
+      "applied": false,
+      "reason": "below_threshold",
+      "status": "ok"
+    },
+    "tableless_spec_page": {
+      "estimated_angle_deg": 0.0,
+      "weighted_mad_deg": 0.237,
+      "line_count": 664,
+      "applied": false,
+      "reason": "below_threshold",
+      "status": "ok"
+    },
+    "multi_orientation_page": {
+      "estimated_angle_deg": -0.692,
+      "weighted_mad_deg": 0.692,
+      "line_count": 186,
+      "applied": true,
+      "reason": "corrected",
+      "status": "ok"
+    }
+  },
+  "angle_sweep": [
+    {
+      "actual_ccw_deg": 2.0,
+      "expected_image_slope_deg": -2.0,
+      "estimated_angle_deg": -1.998,
+      "estimation_error_deg": 0.002,
+      "weighted_mad_deg": 0.028,
+      "applied": true,
+      "residual_skew_deg": 0.0,
+      "header_y_spread_px": 3.5,
+      "original_shape": [
+        3594,
+        2601
+      ],
+      "output_shape": [
+        3594,
+        2601
+      ],
+      "coord_in_bounds": true,
+      "deskew_s": 0.7801,
+      "ocr_s": 42.882,
+      "region_count": 58,
+      "avg_conf": 0.9988,
+      "header_detected": true,
+      "items_got": 5,
+      "items_exp": 5,
+      "fields_exact": 35,
+      "fields_total": 35,
+      "subtotal_valid": true,
+      "gst_valid": true,
+      "grand_total_valid": true
+    },
+    {
+      "actual_ccw_deg": -2.0,
+      "expected_image_slope_deg": 2.0,
+      "estimated_angle_deg": 1.998,
+      "estimation_error_deg": -0.002,
+      "weighted_mad_deg": 0.242,
+      "applied": true,
+      "residual_skew_deg": 0.0,
+      "header_y_spread_px": 3.5,
+      "original_shape": [
+        3594,
+        2601
+      ],
+      "output_shape": [
+        3594,
+        2601
+      ],
+      "coord_in_bounds": true,
+      "deskew_s": 0.8517,
+      "ocr_s": 49.143,
+      "region_count": 58,
+      "avg_conf": 0.9988,
+      "header_detected": true,
+      "items_got": 5,
+      "items_exp": 5,
+      "fields_exact": 35,
+      "fields_total": 35,
+      "subtotal_valid": true,
+      "gst_valid": true,
+      "grand_total_valid": true
+    }
+  ],
+  "ocr_init_s": 2.52
+}

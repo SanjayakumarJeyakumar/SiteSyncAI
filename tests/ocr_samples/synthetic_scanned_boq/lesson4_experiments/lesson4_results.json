@@ -1,0 +1,979 @@
+{
+  "ocr_init_s": 1.917,
+  "experiments": {
+    "clean": {
+      "A_original": {
+        "preprocess": {
+          "mode": "A_original",
+          "deskew": null,
+          "preprocess_s": 0.0
+        },
+        "ocr_s": 39.206,
+        "region_count": 58,
+        "avg_conf": 0.9986,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 2.5,
+          "median_h_px": 51.0,
+          "slope": -0.0004,
+          "angle_deg": -0.023
+        },
+        "orig_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -0.031,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "B_grayscale": {
+        "preprocess": {
+          "mode": "B_grayscale",
+          "deskew": null,
+          "preprocess_s": 0.0045
+        },
+        "ocr_s": 46.974,
+        "region_count": 58,
+        "avg_conf": 0.999,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 4.0,
+          "median_h_px": 53.0,
+          "slope": -6e-05,
+          "angle_deg": -0.004
+        },
+        "orig_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -0.014,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "C_adaptive_threshold": {
+        "preprocess": {
+          "mode": "C_adaptive_threshold",
+          "deskew": null,
+          "preprocess_s": 0.0711
+        },
+        "ocr_s": 48.651,
+        "region_count": 58,
+        "avg_conf": 0.9978,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 3.5,
+          "median_h_px": 44.0,
+          "slope": -0.00035,
+          "angle_deg": -0.02
+        },
+        "orig_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -0.014,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "D_deskew": {
+        "preprocess": {
+          "mode": "D_deskew",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 354,
+            "estimated_angle_deg": 0.0,
+            "threshold_deg": 0.5,
+            "applied": false
+          },
+          "preprocess_s": 0.6462
+        },
+        "ocr_s": 42.705,
+        "region_count": 58,
+        "avg_conf": 0.9986,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 2.5,
+          "median_h_px": 51.0,
+          "slope": -0.0004,
+          "angle_deg": -0.023
+        },
+        "orig_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -0.031,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "E_deskew_threshold": {
+        "preprocess": {
+          "mode": "E_deskew_threshold",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 354,
+            "estimated_angle_deg": 0.0,
+            "threshold_deg": 0.5,
+            "applied": false
+          },
+          "preprocess_s": 0.6989
+        },
+        "ocr_s": 43.42,
+        "region_count": 58,
+        "avg_conf": 0.9978,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 3.5,
+          "median_h_px": 44.0,
+          "slope": -0.00035,
+          "angle_deg": -0.02
+        },
+        "orig_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -0.014,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      }
+    },
+    "skewed": {
+      "A_original": {
+        "preprocess": {
+          "mode": "A_original",
+          "deskew": null,
+          "preprocess_s": 0.0
+        },
+        "ocr_s": 64.781,
+        "region_count": 58,
+        "avg_conf": 0.9976,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 127.5,
+          "median_h_px": 65.0,
+          "slope": -0.06173,
+          "angle_deg": -3.532
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -3.541,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "B_grayscale": {
+        "preprocess": {
+          "mode": "B_grayscale",
+          "deskew": null,
+          "preprocess_s": 0.0048
+        },
+        "ocr_s": 59.777,
+        "region_count": 58,
+        "avg_conf": 0.9981,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 128.0,
+          "median_h_px": 64.0,
+          "slope": -0.06162,
+          "angle_deg": -3.526
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -3.541,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "C_adaptive_threshold": {
+        "preprocess": {
+          "mode": "C_adaptive_threshold",
+          "deskew": null,
+          "preprocess_s": 0.1216
+        },
+        "ocr_s": 68.808,
+        "region_count": 58,
+        "avg_conf": 0.9987,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 126.5,
+          "median_h_px": 52.0,
+          "slope": -0.06138,
+          "angle_deg": -3.512
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": -3.5,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "D_deskew": {
+        "preprocess": {
+          "mode": "D_deskew",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 457,
+            "estimated_angle_deg": -3.516,
+            "threshold_deg": 0.5,
+            "applied": true
+          },
+          "preprocess_s": 1.1875
+        },
+        "ocr_s": 58.816,
+        "region_count": 58,
+        "avg_conf": 0.9982,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 3.5,
+          "median_h_px": 54.0,
+          "slope": 0.00055,
+          "angle_deg": 0.032
+        },
+        "orig_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": 0.046,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      },
+      "E_deskew_threshold": {
+        "preprocess": {
+          "mode": "E_deskew_threshold",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 457,
+            "estimated_angle_deg": -3.516,
+            "threshold_deg": 0.5,
+            "applied": true
+          },
+          "preprocess_s": 1.1057
+        },
+        "ocr_s": 58.555,
+        "region_count": 58,
+        "avg_conf": 0.9988,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 3.5,
+          "median_h_px": 45.0,
+          "slope": 0.00016,
+          "angle_deg": 0.009
+        },
+        "orig_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 5,
+          "items_exp": 5,
+          "fields_exact": 35,
+          "fields_total": 35,
+          "estimated_angle_deg": 0.016,
+          "header_detected": true,
+          "subtotal_valid": true,
+          "gst_valid": true,
+          "grand_total_valid": true,
+          "needs_review": [],
+          "warnings": []
+        }
+      }
+    },
+    "low_quality": {
+      "A_original": {
+        "preprocess": {
+          "mode": "A_original",
+          "deskew": null,
+          "preprocess_s": 0.0
+        },
+        "ocr_s": 50.52,
+        "region_count": 56,
+        "avg_conf": 0.8259,
+        "header_geometry": {
+          "count": 5,
+          "y_spread_px": 3.0,
+          "median_h_px": 45.0,
+          "slope": -0.00025,
+          "angle_deg": -0.014
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "estimated_angle_deg": null,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1: no BOQ table header detected."
+          ]
+        }
+      },
+      "B_grayscale": {
+        "preprocess": {
+          "mode": "B_grayscale",
+          "deskew": null,
+          "preprocess_s": 0.0039
+        },
+        "ocr_s": 46.076,
+        "region_count": 56,
+        "avg_conf": 0.7832,
+        "header_geometry": {
+          "count": 5,
+          "y_spread_px": 1.5,
+          "median_h_px": 51.0,
+          "slope": -0.00057,
+          "angle_deg": -0.033
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1 region 32: blank text skipped.",
+            "Page 1 region 34: blank text skipped.",
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "estimated_angle_deg": null,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1 region 32: blank text skipped.",
+            "Page 1 region 34: blank text skipped.",
+            "Page 1: no BOQ table header detected."
+          ]
+        }
+      },
+      "C_adaptive_threshold": {
+        "preprocess": {
+          "mode": "C_adaptive_threshold",
+          "deskew": null,
+          "preprocess_s": 0.0706
+        },
+        "ocr_s": 43.98,
+        "region_count": 58,
+        "avg_conf": 0.6056,
+        "header_geometry": {
+          "count": 0,
+          "y_spread_px": null,
+          "median_h_px": null,
+          "slope": null,
+          "angle_deg": null
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1 region 6: blank text skipped.",
+            "Page 1 region 7: blank text skipped.",
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "estimated_angle_deg": null,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1 region 6: blank text skipped.",
+            "Page 1 region 7: blank text skipped.",
+            "Page 1: no BOQ table header detected."
+          ]
+        }
+      },
+      "D_deskew": {
+        "preprocess": {
+          "mode": "D_deskew",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 434,
+            "estimated_angle_deg": 0.0,
+            "threshold_deg": 0.5,
+            "applied": false
+          },
+          "preprocess_s": 0.6595
+        },
+        "ocr_s": 55.753,
+        "region_count": 56,
+        "avg_conf": 0.8259,
+        "header_geometry": {
+          "count": 5,
+          "y_spread_px": 3.0,
+          "median_h_px": 45.0,
+          "slope": -0.00025,
+          "angle_deg": -0.014
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "estimated_angle_deg": null,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1: no BOQ table header detected."
+          ]
+        }
+      },
+      "E_deskew_threshold": {
+        "preprocess": {
+          "mode": "E_deskew_threshold",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 434,
+            "estimated_angle_deg": 0.0,
+            "threshold_deg": 0.5,
+            "applied": false
+          },
+          "preprocess_s": 1.0094
+        },
+        "ocr_s": 50.605,
+        "region_count": 58,
+        "avg_conf": 0.6056,
+        "header_geometry": {
+          "count": 0,
+          "y_spread_px": null,
+          "median_h_px": null,
+          "slope": null,
+          "angle_deg": null
+        },
+        "orig_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1 region 6: blank text skipped.",
+            "Page 1 region 7: blank text skipped.",
+            "Page 1: no BOQ table header detected."
+          ]
+        },
+        "slope_aware_parser": {
+          "items_got": 0,
+          "items_exp": 5,
+          "fields_exact": 0,
+          "fields_total": 35,
+          "estimated_angle_deg": null,
+          "header_detected": false,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [],
+          "warnings": [
+            "Page 1 region 6: blank text skipped.",
+            "Page 1 region 7: blank text skipped.",
+            "Page 1: no BOQ table header detected."
+          ]
+        }
+      }
+    },
+    "missing_invalid": {
+      "A_original": {
+        "preprocess": {
+          "mode": "A_original",
+          "deskew": null,
+          "preprocess_s": 0.0
+        },
+        "ocr_s": 38.968,
+        "region_count": 40,
+        "avg_conf": 0.9978,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 405.0,
+          "median_h_px": 49.0,
+          "slope": -0.08198,
+          "angle_deg": -4.686
+        },
+        "orig_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "estimated_angle_deg": -0.096,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        }
+      },
+      "B_grayscale": {
+        "preprocess": {
+          "mode": "B_grayscale",
+          "deskew": null,
+          "preprocess_s": 0.0028
+        },
+        "ocr_s": 40.177,
+        "region_count": 40,
+        "avg_conf": 0.9979,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 404.0,
+          "median_h_px": 49.0,
+          "slope": -0.08184,
+          "angle_deg": -4.679
+        },
+        "orig_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "estimated_angle_deg": -0.048,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        }
+      },
+      "C_adaptive_threshold": {
+        "preprocess": {
+          "mode": "C_adaptive_threshold",
+          "deskew": null,
+          "preprocess_s": 0.0589
+        },
+        "ocr_s": 36.31,
+        "region_count": 40,
+        "avg_conf": 0.9964,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 405.0,
+          "median_h_px": 43.0,
+          "slope": -0.08164,
+          "angle_deg": -4.668
+        },
+        "orig_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "estimated_angle_deg": -0.03,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        }
+      },
+      "D_deskew": {
+        "preprocess": {
+          "mode": "D_deskew",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 258,
+            "estimated_angle_deg": 0.0,
+            "threshold_deg": 0.5,
+            "applied": false
+          },
+          "preprocess_s": 0.4667
+        },
+        "ocr_s": 39.084,
+        "region_count": 40,
+        "avg_conf": 0.9978,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 405.0,
+          "median_h_px": 49.0,
+          "slope": -0.08198,
+          "angle_deg": -4.686
+        },
+        "orig_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "estimated_angle_deg": -0.096,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        }
+      },
+      "E_deskew_threshold": {
+        "preprocess": {
+          "mode": "E_deskew_threshold",
+          "deskew": {
+            "method": "hough_horizontal",
+            "line_count": 258,
+            "estimated_angle_deg": 0.0,
+            "threshold_deg": 0.5,
+            "applied": false
+          },
+          "preprocess_s": 0.5076
+        },
+        "ocr_s": 40.904,
+        "region_count": 40,
+        "avg_conf": 0.9964,
+        "header_geometry": {
+          "count": 7,
+          "y_spread_px": 405.0,
+          "median_h_px": 43.0,
+          "slope": -0.08164,
+          "angle_deg": -4.668
+        },
+        "orig_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        },
+        "slope_aware_parser": {
+          "items_got": 4,
+          "items_exp": 4,
+          "fields_exact": 28,
+          "fields_total": 28,
+          "estimated_angle_deg": -0.03,
+          "header_detected": true,
+          "subtotal_valid": null,
+          "gst_valid": null,
+          "grand_total_valid": null,
+          "needs_review": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ],
+          "warnings": []
+        }
+      }
+    }
+  }
+}

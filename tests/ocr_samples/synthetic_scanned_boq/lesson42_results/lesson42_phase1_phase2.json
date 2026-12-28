@@ -1,0 +1,346 @@
+{
+  "phase1_angle_spread": {
+    "threshold_deg": 0.45,
+    "cases": {
+      "clean_boq": {
+        "estimated_angle_deg": 0.0,
+        "weighted_mad_deg": 0.0,
+        "max_weighted_mad_deg": 0.45,
+        "applied": false,
+        "reason": "below_threshold",
+        "line_count": 354
+      },
+      "low_quality_boq": {
+        "estimated_angle_deg": 0.0,
+        "weighted_mad_deg": 0.167,
+        "max_weighted_mad_deg": 0.45,
+        "applied": false,
+        "reason": "below_threshold",
+        "line_count": 434
+      },
+      "missing_invalid_boq": {
+        "estimated_angle_deg": 0.0,
+        "weighted_mad_deg": 0.0,
+        "max_weighted_mad_deg": 0.45,
+        "applied": false,
+        "reason": "below_threshold",
+        "line_count": 258
+      },
+      "tableless_spec_page": {
+        "estimated_angle_deg": 0.0,
+        "weighted_mad_deg": 0.237,
+        "max_weighted_mad_deg": 0.45,
+        "applied": false,
+        "reason": "below_threshold",
+        "line_count": 664
+      },
+      "multi_orientation_page": {
+        "estimated_angle_deg": -0.692,
+        "weighted_mad_deg": 0.692,
+        "max_weighted_mad_deg": 0.45,
+        "applied": false,
+        "reason": "high_angle_spread",
+        "line_count": 186
+      },
+      "skewed_+1.0deg": {
+        "estimated_angle_deg": -1.012,
+        "weighted_mad_deg": 0.167,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 359
+      },
+      "skewed_-1.0deg": {
+        "estimated_angle_deg": 0.986,
+        "weighted_mad_deg": 0.037,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 340
+      },
+      "skewed_+2.0deg": {
+        "estimated_angle_deg": -1.998,
+        "weighted_mad_deg": 0.028,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 363
+      },
+      "skewed_-2.0deg": {
+        "estimated_angle_deg": 1.998,
+        "weighted_mad_deg": 0.242,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 387
+      },
+      "skewed_+3.5deg": {
+        "estimated_angle_deg": -3.494,
+        "weighted_mad_deg": 0.025,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 427
+      },
+      "skewed_-3.5deg": {
+        "estimated_angle_deg": 3.497,
+        "weighted_mad_deg": 0.079,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 422
+      },
+      "skewed_+5.0deg": {
+        "estimated_angle_deg": -4.991,
+        "weighted_mad_deg": 0.155,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 430
+      },
+      "skewed_-5.0deg": {
+        "estimated_angle_deg": 4.991,
+        "weighted_mad_deg": 0.129,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 451
+      },
+      "skewed_+8.0deg": {
+        "estimated_angle_deg": -7.991,
+        "weighted_mad_deg": 0.178,
+        "max_weighted_mad_deg": 0.45,
+        "applied": true,
+        "reason": "corrected",
+        "line_count": 462
+      }
+    }
+  },
+  "phase2_coordinates": [
+    {
+      "actual_ccw_deg": 1.0,
+      "estimated_angle_deg": -1.012,
+      "weighted_mad_deg": 0.167,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3552,
+        2541
+      ],
+      "corrected_shape": [
+        3597,
+        2604
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 9.6e-05,
+      "mean_roundtrip_error_px": 5.9e-05,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_+1.0.png",
+      "deskew_s": 0.7876,
+      "ocr_s": 41.328
+    },
+    {
+      "actual_ccw_deg": -1.0,
+      "estimated_angle_deg": 0.986,
+      "weighted_mad_deg": 0.037,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3552,
+        2541
+      ],
+      "corrected_shape": [
+        3596,
+        2602
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 0.00042,
+      "mean_roundtrip_error_px": 0.000244,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_-1.0.png",
+      "deskew_s": 0.7016,
+      "ocr_s": 50.596
+    },
+    {
+      "actual_ccw_deg": 2.0,
+      "estimated_angle_deg": -1.998,
+      "weighted_mad_deg": 0.028,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3594,
+        2601
+      ],
+      "corrected_shape": [
+        3683,
+        2725
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 0.000224,
+      "mean_roundtrip_error_px": 0.000148,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_+2.0.png",
+      "deskew_s": 0.9576,
+      "ocr_s": 51.778
+    },
+    {
+      "actual_ccw_deg": -2.0,
+      "estimated_angle_deg": 1.998,
+      "weighted_mad_deg": 0.242,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3594,
+        2601
+      ],
+      "corrected_shape": [
+        3683,
+        2725
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 0.000222,
+      "mean_roundtrip_error_px": 0.000141,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_-2.0.png",
+      "deskew_s": 0.8034,
+      "ocr_s": 49.814
+    },
+    {
+      "actual_ccw_deg": 3.5,
+      "estimated_angle_deg": -3.494,
+      "weighted_mad_deg": 0.025,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3654,
+        2690
+      ],
+      "corrected_shape": [
+        3812,
+        2908
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 0.001174,
+      "mean_roundtrip_error_px": 0.000696,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_+3.5.png",
+      "deskew_s": 1.0582,
+      "ocr_s": 58.262
+    },
+    {
+      "actual_ccw_deg": -3.5,
+      "estimated_angle_deg": 3.497,
+      "weighted_mad_deg": 0.079,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3654,
+        2690
+      ],
+      "corrected_shape": [
+        3812,
+        2908
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 4.8e-05,
+      "mean_roundtrip_error_px": 3.1e-05,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_-3.5.png",
+      "deskew_s": 1.8757,
+      "ocr_s": 71.123
+    },
+    {
+      "actual_ccw_deg": 5.0,
+      "estimated_angle_deg": -4.991,
+      "weighted_mad_deg": 0.155,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3712,
+        2777
+      ],
+      "corrected_shape": [
+        3940,
+        3090
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 0.002513,
+      "mean_roundtrip_error_px": 0.001491,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_+5.0.png",
+      "deskew_s": 1.2018,
+      "ocr_s": 79.153
+    },
+    {
+      "actual_ccw_deg": -5.0,
+      "estimated_angle_deg": 4.991,
+      "weighted_mad_deg": 0.129,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3712,
+        2777
+      ],
+      "corrected_shape": [
+        3940,
+        3090
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 0.002555,
+      "mean_roundtrip_error_px": 0.001529,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_-5.0.png",
+      "deskew_s": 1.5301,
+      "ocr_s": 61.515
+    },
+    {
+      "actual_ccw_deg": 8.0,
+      "estimated_angle_deg": -7.991,
+      "weighted_mad_deg": 0.178,
+      "applied": true,
+      "reason": "corrected",
+      "original_shape": [
+        3820,
+        2945
+      ],
+      "corrected_shape": [
+        4193,
+        3448
+      ],
+      "polygon_source": "rec_polys",
+      "total_regions": 58,
+      "valid_mapped_regions": 58,
+      "out_of_bounds_regions": 0,
+      "polygon_ordering_failures": 0,
+      "max_roundtrip_error_px": 0.000837,
+      "mean_roundtrip_error_px": 0.00047,
+      "overlay_path": "C:\\Internship learning\\SiteSyncAI\\tests\\ocr_samples\\synthetic_scanned_boq\\lesson42_results\\overlays\\overlay_rot_+8.0.png",
+      "deskew_s": 0.9302,
+      "ocr_s": 57.905
+    }
+  ]
+}

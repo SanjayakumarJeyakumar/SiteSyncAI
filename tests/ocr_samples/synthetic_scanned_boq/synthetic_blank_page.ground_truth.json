@@ -1,0 +1,6 @@
+{
+  "is_synthetic": true,
+  "fixture_label": "synthetic_blank_page",
+  "expected_route": "EMPTY_DOCUMENT",
+  "expected_item_count": 0
+}

@@ -1,0 +1,922 @@
+{
+  "document_type": "BOQ",
+  "source_file": "synthetic_boq_clean.pdf",
+  "page_count": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "item_count": 5,
+      "column_count": 7,
+      "warning_count": 0
+    }
+  ],
+  "item_count": 5,
+  "items": [
+    {
+      "page_number": 1,
+      "row_index": 6,
+      "item": "1.1",
+      "description": "Excavation in hard soil for foundation trenches",
+      "grade": "IS 1200",
+      "unit": "Cum",
+      "quantity": "120.00",
+      "rate": "450.00",
+      "amount": "54000.00",
+      "calculated_amount": "54000.00",
+      "amount_difference": "0.00",
+      "amount_valid": true,
+      "average_ocr_confidence": 0.998049,
+      "heuristic_flags": [
+        "wrapped_continuation"
+      ],
+      "needs_review": false,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 11,
+            "page_number": 1,
+            "text": "1.1",
+            "confidence": 0.999559,
+            "bbox": [
+              135.0,
+              704.0,
+              205.0,
+              758.0
+            ],
+            "row_index": 6,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 12,
+            "page_number": 1,
+            "text": "Excavation in hard soil for",
+            "confidence": 0.999894,
+            "bbox": [
+              301.0,
+              711.0,
+              735.0,
+              751.0
+            ],
+            "row_index": 6,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 18,
+            "page_number": 1,
+            "text": "foundation trenches",
+            "confidence": 0.999989,
+            "bbox": [
+              301.0,
+              766.0,
+              635.0,
+              803.0
+            ],
+            "row_index": 6,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 13,
+            "page_number": 1,
+            "text": "IS 1200",
+            "confidence": 0.984973,
+            "bbox": [
+              1076.0,
+              705.0,
+              1217.0,
+              756.0
+            ],
+            "row_index": 6,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 14,
+            "page_number": 1,
+            "text": "Cum",
+            "confidence": 0.999987,
+            "bbox": [
+              1323.0,
+              703.0,
+              1422.0,
+              760.0
+            ],
+            "row_index": 6,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 15,
+            "page_number": 1,
+            "text": "120.00",
+            "confidence": 0.999998,
+            "bbox": [
+              1606.0,
+              707.0,
+              1731.0,
+              756.0
+            ],
+            "row_index": 6,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [
+          {
+            "region_id": 16,
+            "page_number": 1,
+            "text": "450.00",
+            "confidence": 0.999999,
+            "bbox": [
+              1895.0,
+              706.0,
+              2023.0,
+              756.0
+            ],
+            "row_index": 6,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 17,
+            "page_number": 1,
+            "text": "54000.00",
+            "confidence": 0.999997,
+            "bbox": [
+              2167.0,
+              706.0,
+              2333.0,
+              754.0
+            ],
+            "row_index": 6,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    },
+    {
+      "page_number": 1,
+      "row_index": 8,
+      "item": "1.2",
+      "description": "Plain Cement Concrete bedding below footings",
+      "grade": "M15",
+      "unit": "Cum",
+      "quantity": "25.50",
+      "rate": "5200.00",
+      "amount": "132600.00",
+      "calculated_amount": "132600.00",
+      "amount_difference": "0.00",
+      "amount_valid": true,
+      "average_ocr_confidence": 0.999601,
+      "heuristic_flags": [
+        "wrapped_continuation"
+      ],
+      "needs_review": false,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 19,
+            "page_number": 1,
+            "text": "1.2",
+            "confidence": 0.999889,
+            "bbox": [
+              135.0,
+              854.0,
+              207.0,
+              907.0
+            ],
+            "row_index": 8,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 20,
+            "page_number": 1,
+            "text": "Plain Cement Concrete bedding",
+            "confidence": 0.996954,
+            "bbox": [
+              300.0,
+              858.0,
+              836.0,
+              905.0
+            ],
+            "row_index": 8,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 26,
+            "page_number": 1,
+            "text": "below footings",
+            "confidence": 0.999988,
+            "bbox": [
+              298.0,
+              912.0,
+              547.0,
+              958.0
+            ],
+            "row_index": 8,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 21,
+            "page_number": 1,
+            "text": "M15",
+            "confidence": 0.999986,
+            "bbox": [
+              1074.0,
+              855.0,
+              1163.0,
+              906.0
+            ],
+            "row_index": 8,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 22,
+            "page_number": 1,
+            "text": "Cum",
+            "confidence": 0.999993,
+            "bbox": [
+              1322.0,
+              851.0,
+              1422.0,
+              912.0
+            ],
+            "row_index": 8,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 23,
+            "page_number": 1,
+            "text": "25.50",
+            "confidence": 0.999999,
+            "bbox": [
+              1624.0,
+              854.0,
+              1732.0,
+              907.0
+            ],
+            "row_index": 8,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [
+          {
+            "region_id": 24,
+            "page_number": 1,
+            "text": "5200.00",
+            "confidence": 0.999998,
+            "bbox": [
+              1876.0,
+              857.0,
+              2021.0,
+              904.0
+            ],
+            "row_index": 8,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 25,
+            "page_number": 1,
+            "text": "132600.00",
+            "confidence": 0.999998,
+            "bbox": [
+              2151.0,
+              859.0,
+              2332.0,
+              901.0
+            ],
+            "row_index": 8,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    },
+    {
+      "page_number": 1,
+      "row_index": 10,
+      "item": "1.3",
+      "description": "Reinforced Cement Concrete for columns and beams",
+      "grade": "M25",
+      "unit": "Cum",
+      "quantity": "48.00",
+      "rate": "7850.00",
+      "amount": "376800.00",
+      "calculated_amount": "376800.00",
+      "amount_difference": "0.00",
+      "amount_valid": true,
+      "average_ocr_confidence": 0.999988,
+      "heuristic_flags": [
+        "wrapped_continuation"
+      ],
+      "needs_review": false,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 27,
+            "page_number": 1,
+            "text": "1.3",
+            "confidence": 0.999968,
+            "bbox": [
+              135.0,
+              1005.0,
+              207.0,
+              1058.0
+            ],
+            "row_index": 10,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 28,
+            "page_number": 1,
+            "text": "Reinforced Cement Concrete for",
+            "confidence": 0.999986,
+            "bbox": [
+              301.0,
+              1012.0,
+              848.0,
+              1052.0
+            ],
+            "row_index": 10,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 34,
+            "page_number": 1,
+            "text": "columns and beams",
+            "confidence": 0.999981,
+            "bbox": [
+              301.0,
+              1066.0,
+              642.0,
+              1104.0
+            ],
+            "row_index": 10,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 29,
+            "page_number": 1,
+            "text": "M25",
+            "confidence": 0.999987,
+            "bbox": [
+              1073.0,
+              1006.0,
+              1162.0,
+              1056.0
+            ],
+            "row_index": 10,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 30,
+            "page_number": 1,
+            "text": "Cum",
+            "confidence": 0.999989,
+            "bbox": [
+              1324.0,
+              1005.0,
+              1421.0,
+              1059.0
+            ],
+            "row_index": 10,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 31,
+            "page_number": 1,
+            "text": "48.00",
+            "confidence": 0.999998,
+            "bbox": [
+              1624.0,
+              1005.0,
+              1732.0,
+              1057.0
+            ],
+            "row_index": 10,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [
+          {
+            "region_id": 32,
+            "page_number": 1,
+            "text": "7850.00",
+            "confidence": 0.999999,
+            "bbox": [
+              1875.0,
+              1008.0,
+              2021.0,
+              1054.0
+            ],
+            "row_index": 10,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 33,
+            "page_number": 1,
+            "text": "376800.00",
+            "confidence": 0.999998,
+            "bbox": [
+              2148.0,
+              1010.0,
+              2332.0,
+              1052.0
+            ],
+            "row_index": 10,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    },
+    {
+      "page_number": 1,
+      "row_index": 12,
+      "item": "1.4",
+      "description": "TMT reinforcement steel bars including bending and binding",
+      "grade": "Fe500D",
+      "unit": "MT",
+      "quantity": "6.25",
+      "rate": "64000.00",
+      "amount": "400000.00",
+      "calculated_amount": "400000.00",
+      "amount_difference": "0.00",
+      "amount_valid": true,
+      "average_ocr_confidence": 0.999954,
+      "heuristic_flags": [
+        "wrapped_continuation"
+      ],
+      "needs_review": false,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 35,
+            "page_number": 1,
+            "text": "1.4",
+            "confidence": 0.999973,
+            "bbox": [
+              133.0,
+              1153.0,
+              207.0,
+              1206.0
+            ],
+            "row_index": 12,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 36,
+            "page_number": 1,
+            "text": "TMT reinforcement steel bars",
+            "confidence": 0.999821,
+            "bbox": [
+              300.0,
+              1161.0,
+              796.0,
+              1201.0
+            ],
+            "row_index": 12,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 42,
+            "page_number": 1,
+            "text": "including bending and binding",
+            "confidence": 0.999985,
+            "bbox": [
+              300.0,
+              1215.0,
+              800.0,
+              1256.0
+            ],
+            "row_index": 12,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 37,
+            "page_number": 1,
+            "text": "Fe500D",
+            "confidence": 0.999981,
+            "bbox": [
+              1076.0,
+              1155.0,
+              1219.0,
+              1202.0
+            ],
+            "row_index": 12,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 38,
+            "page_number": 1,
+            "text": "MT",
+            "confidence": 0.999887,
+            "bbox": [
+              1323.0,
+              1156.0,
+              1395.0,
+              1205.0
+            ],
+            "row_index": 12,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 39,
+            "page_number": 1,
+            "text": "6.25",
+            "confidence": 0.999999,
+            "bbox": [
+              1642.0,
+              1153.0,
+              1734.0,
+              1207.0
+            ],
+            "row_index": 12,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [
+          {
+            "region_id": 40,
+            "page_number": 1,
+            "text": "64000.00",
+            "confidence": 0.999998,
+            "bbox": [
+              1855.0,
+              1158.0,
+              2020.0,
+              1203.0
+            ],
+            "row_index": 12,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 41,
+            "page_number": 1,
+            "text": "400000.00",
+            "confidence": 0.99999,
+            "bbox": [
+              2149.0,
+              1159.0,
+              2332.0,
+              1201.0
+            ],
+            "row_index": 12,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    },
+    {
+      "page_number": 1,
+      "row_index": 14,
+      "item": "1.5",
+      "description": "Brick masonry in cement mortar 1:6 for superstructure walls",
+      "grade": "Class A",
+      "unit": "Cum",
+      "quantity": "30.00",
+      "rate": "6100.00",
+      "amount": "183000.00",
+      "calculated_amount": "183000.00",
+      "amount_difference": "0.00",
+      "amount_valid": true,
+      "average_ocr_confidence": 0.999931,
+      "heuristic_flags": [
+        "wrapped_continuation"
+      ],
+      "needs_review": false,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 43,
+            "page_number": 1,
+            "text": "1.5",
+            "confidence": 0.999958,
+            "bbox": [
+              135.0,
+              1305.0,
+              207.0,
+              1358.0
+            ],
+            "row_index": 14,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 44,
+            "page_number": 1,
+            "text": "Brick masonry in cement mortar 1:6",
+            "confidence": 0.999736,
+            "bbox": [
+              302.0,
+              1312.0,
+              897.0,
+              1353.0
+            ],
+            "row_index": 14,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 50,
+            "page_number": 1,
+            "text": "for superstructure walls",
+            "confidence": 0.999954,
+            "bbox": [
+              298.0,
+              1364.0,
+              694.0,
+              1407.0
+            ],
+            "row_index": 14,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 45,
+            "page_number": 1,
+            "text": "Class A",
+            "confidence": 0.999816,
+            "bbox": [
+              1078.0,
+              1308.0,
+              1218.0,
+              1355.0
+            ],
+            "row_index": 14,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 46,
+            "page_number": 1,
+            "text": "Cum",
+            "confidence": 0.999988,
+            "bbox": [
+              1324.0,
+              1305.0,
+              1420.0,
+              1359.0
+            ],
+            "row_index": 14,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 47,
+            "page_number": 1,
+            "text": "30.00",
+            "confidence": 0.999999,
+            "bbox": [
+              1623.0,
+              1305.0,
+              1732.0,
+              1358.0
+            ],
+            "row_index": 14,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [
+          {
+            "region_id": 48,
+            "page_number": 1,
+            "text": "6100.00",
+            "confidence": 0.999997,
+            "bbox": [
+              1876.0,
+              1308.0,
+              2021.0,
+              1354.0
+            ],
+            "row_index": 14,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 49,
+            "page_number": 1,
+            "text": "183000.00",
+            "confidence": 0.999996,
+            "bbox": [
+              2150.0,
+              1309.0,
+              2333.0,
+              1354.0
+            ],
+            "row_index": 14,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "items_sum": "1146400.00",
+    "subtotal": "1146400.00",
+    "subtotal_valid": true,
+    "gst_rate_pct": "18",
+    "expected_gst_amount": "206352.00",
+    "gst_amount": "206352.00",
+    "gst_valid": true,
+    "expected_grand_total": "1352752.00",
+    "grand_total": "1352752.00",
+    "grand_total_valid": true,
+    "provenance": {
+      "subtotal": [
+        {
+          "region_id": 52,
+          "page_number": 1,
+          "text": "Subtotal",
+          "confidence": 0.999992,
+          "bbox": [
+            1506.0,
+            1611.0,
+            1664.0,
+            1663.0
+          ],
+          "row_index": 17,
+          "column": null,
+          "heuristic_flags": []
+        },
+        {
+          "region_id": 53,
+          "page_number": 1,
+          "text": "1146400.00",
+          "confidence": 0.999998,
+          "bbox": [
+            2119.0,
+            1616.0,
+            2331.0,
+            1657.0
+          ],
+          "row_index": 17,
+          "column": null,
+          "heuristic_flags": []
+        }
+      ],
+      "gst": [
+        {
+          "region_id": 54,
+          "page_number": 1,
+          "text": "GST (18%)",
+          "confidence": 0.973275,
+          "bbox": [
+            1507.0,
+            1701.0,
+            1713.0,
+            1760.0
+          ],
+          "row_index": 18,
+          "column": null,
+          "heuristic_flags": []
+        },
+        {
+          "region_id": 55,
+          "page_number": 1,
+          "text": "206352.00",
+          "confidence": 0.999998,
+          "bbox": [
+            2138.0,
+            1707.0,
+            2332.0,
+            1752.0
+          ],
+          "row_index": 18,
+          "column": null,
+          "heuristic_flags": []
+        }
+      ],
+      "grand_total": [
+        {
+          "region_id": 56,
+          "page_number": 1,
+          "text": "Grand Total",
+          "confidence": 0.999995,
+          "bbox": [
+            1510.0,
+            1798.0,
+            1739.0,
+            1843.0
+          ],
+          "row_index": 19,
+          "column": null,
+          "heuristic_flags": []
+        },
+        {
+          "region_id": 57,
+          "page_number": 1,
+          "text": "1352752.00",
+          "confidence": 0.999998,
+          "bbox": [
+            2118.0,
+            1799.0,
+            2332.0,
+            1841.0
+          ],
+          "row_index": 19,
+          "column": null,
+          "heuristic_flags": []
+        }
+      ]
+    }
+  },
+  "warnings": [],
+  "_worker_meta": {
+    "executable": "C:\\Internship learning\\SiteSyncAI\\.venv-paddleocr\\Scripts\\python.exe",
+    "paddle_version": "3.2.0",
+    "cuda_compiled": false,
+    "cv2_version": "4.10.0",
+    "paddlex_version": "3.8.0",
+    "torch_imported": false,
+    "docling_imported": false,
+    "raw_region_count": 58
+  }
+}

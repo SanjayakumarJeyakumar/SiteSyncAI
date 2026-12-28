@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { countGeotaggedRecords, mergeProjectRecords } from '../lib/records.js'
 import { MapPanel } from '../components/MapPanel.jsx'
 import { InspectionsWorkspace } from './InspectionsPage.jsx'
+import { BimViewerPage } from './BimViewerPage.jsx'
+import { DocumentsPage } from './DocumentsPage.jsx'
 import {
   IconArrowLeft,
   IconEdit,
@@ -93,6 +95,7 @@ function ZoneModal({ title, subtitle, initialValues, submitLabel, onClose, onSub
 
 export function ProjectWorkspace({
   project,
+  user,
   images,
   zones,
   zonesLoading,
@@ -106,6 +109,7 @@ export function ProjectWorkspace({
   onUpdateZone,
   onDeleteZone,
   onRefreshContext,
+  onNotice,
   onBack,
 }) {
   const [tab, setTab] = useState('overview')
@@ -181,11 +185,14 @@ export function ProjectWorkspace({
         <button type="button" className={`tab-btn ${tab === 'zones' ? 'active' : ''}`} onClick={() => setTab('zones')}>
           Construction Zones <span className="tab-count tabular">{zones.length}</span>
         </button>
+        <button type="button" className={`tab-btn ${tab === 'bim' ? 'active' : ''}`} onClick={() => setTab('bim')}>
+          BIM Viewer
+        </button>
         <button type="button" className={`tab-btn ${tab === 'progress' ? 'active' : ''}`} onClick={() => setTab('progress')}>
           Progress <span className="nav-planned-tag">Plan</span>
         </button>
         <button type="button" className={`tab-btn ${tab === 'documents' ? 'active' : ''}`} onClick={() => setTab('documents')}>
-          Documents <span className="nav-planned-tag">Plan</span>
+          Documents
         </button>
         <button type="button" className={`tab-btn ${tab === 'team' ? 'active' : ''}`} onClick={() => setTab('team')}>
           Team <span className="nav-planned-tag">Plan</span>
@@ -440,6 +447,8 @@ export function ProjectWorkspace({
         </section>
       )}
 
+      {tab === 'bim' && <BimViewerPage projectId={project.id} />}
+
       {tab === 'progress' && (
         <EmptyState
           title="Progress tracking is planned"
@@ -448,10 +457,7 @@ export function ProjectWorkspace({
       )}
 
       {tab === 'documents' && (
-        <EmptyState
-          title="Documents & BOQ ingestion is planned"
-          description="OCR-based BOQ and schedule extraction will live here in a future phase."
-        />
+        <DocumentsPage project={project} user={user} onNotice={onNotice} />
       )}
 
       {tab === 'team' && (

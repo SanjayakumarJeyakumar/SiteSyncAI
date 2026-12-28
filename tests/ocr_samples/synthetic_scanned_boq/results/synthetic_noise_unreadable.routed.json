@@ -1,0 +1,41 @@
+{
+  "document": {
+    "document_id": "6628cab6-3a82-4577-a7a7-327f3dc848d7",
+    "filename": "synthetic_noise_unreadable.pdf",
+    "page_count": 1,
+    "document_type": "BOQ",
+    "extraction_engine": "paddleocr",
+    "extraction_status": "FAILED"
+  },
+  "classification": {
+    "page_count": 1,
+    "route": "paddleocr",
+    "pages": [
+      {
+        "page_number": 1,
+        "char_count": 0,
+        "image_coverage": 0.9989,
+        "classification": "scanned"
+      }
+    ]
+  },
+  "items": [],
+  "summary": {
+    "items_sum": null,
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  },
+  "validation": {
+    "quantity_rate_check": [],
+    "subtotal_check": null,
+    "gst_check": null,
+    "grand_total_check": null,
+    "warnings": []
+  },
+  "error": {
+    "code": "SUBPROCESS_TIMEOUT",
+    "message": "Timed out after 180s (Command '['C:\\\\Internship learning\\\\SiteSyncAI\\\\.venv-paddleocr\\\\Scripts\\\\python.exe', '-c', '\\nimport json, pathlib, sys, tempfile\\nrepo_root, pdf_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]\\nsys.path.insert(0, repo_root)\\nimport pymupdf\\nimport paddle  # noqa: F401\\nfrom paddleocr import PaddleOCR\\nfrom tests.boq_ocr_parser import parse_boq_document\\n\\nocr = PaddleOCR(lang=\"en\", device=\"cpu\", use_doc_unwarping=False)\\ndoc = pymupdf.open(pdf_path)\\npages = []\\nmat = pymupdf.Matrix(300 / 72, 300 / 72)\\nwith tempfile.TemporaryDirectory() as tmp:\\n    for idx, page in enumerate(doc, start=1):\\n        img_path = pathlib.Path(tmp) / f\"page_{idx}.png\"\\n        page.get_pixmap(matrix=mat, alpha=False).save(img_path)\\n        for r in ocr.predict(str(img_path)):\\n            pages.append({\"page_number\": idx, \"image\": f\"{pathlib.Path(pdf_path).name}#page={idx}\", \"result\": r.json})\\ndoc.close()\\nparsed = parse_boq_document(pages, source_file=pathlib.Path(pdf_path).name)\\npathlib.Path(out_path).write_text(json.dumps(parsed, ensure_ascii=False), encoding=\"utf-8\")\\n', 'C:\\\\Internship learning\\\\SiteSyncAI', 'C:\\\\Internship learning\\\\SiteSyncAI\\\\tests\\\\ocr_samples\\\\synthetic_scanned_boq\\\\synthetic_noise_unreadable.pdf', 'C:\\\\Users\\\\sanja\\\\AppData\\\\Local\\\\Temp\\\\tmp9vyvdryd\\\\result.json']' timed out after -2968.5160000000033 seconds)."
+  }
+}

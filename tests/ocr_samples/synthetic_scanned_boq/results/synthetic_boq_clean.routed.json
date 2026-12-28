@@ -1,0 +1,591 @@
+{
+  "document": {
+    "document_id": "c90953f4-d089-4a99-9f4d-578fa6333bed",
+    "filename": "synthetic_boq_clean.pdf",
+    "page_count": 1,
+    "document_type": "BOQ",
+    "extraction_engine": "paddleocr",
+    "extraction_status": "SUCCESS",
+    "duration_seconds": 41.754
+  },
+  "classification": {
+    "page_count": 1,
+    "route": "paddleocr",
+    "pages": [
+      {
+        "page_number": 1,
+        "char_count": 0,
+        "image_coverage": 0.9999,
+        "classification": "scanned"
+      }
+    ]
+  },
+  "items": [
+    {
+      "item": "1.1",
+      "description": "Excavation in hard soil for foundation trenches",
+      "grade": "IS 1200",
+      "unit": "Cum",
+      "quantity": "120.00",
+      "rate": "450.00",
+      "amount": "54000.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.1",
+          "bbox": [
+            135.0,
+            704.0,
+            205.0,
+            758.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:11",
+          "row_index": 6
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "Excavation in hard soil for foundation trenches",
+          "bbox": [
+            301.0,
+            711.0,
+            735.0,
+            751.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:12",
+          "row_index": 6
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "IS 1200",
+          "bbox": [
+            1076.0,
+            705.0,
+            1217.0,
+            756.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:13",
+          "row_index": 6
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Cum",
+          "bbox": [
+            1323.0,
+            703.0,
+            1422.0,
+            760.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:14",
+          "row_index": 6
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "120.00",
+          "bbox": [
+            1606.0,
+            707.0,
+            1731.0,
+            756.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:15",
+          "row_index": 6
+        },
+        "rate": {
+          "source_page": 1,
+          "source_text": "450.00",
+          "bbox": [
+            1895.0,
+            706.0,
+            2023.0,
+            756.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:16",
+          "row_index": 6
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "54000.00",
+          "bbox": [
+            2167.0,
+            706.0,
+            2333.0,
+            754.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:17",
+          "row_index": 6
+        }
+      }
+    },
+    {
+      "item": "1.2",
+      "description": "Plain Cement Concrete bedding below footings",
+      "grade": "M15",
+      "unit": "Cum",
+      "quantity": "25.50",
+      "rate": "5200.00",
+      "amount": "132600.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.2",
+          "bbox": [
+            135.0,
+            854.0,
+            207.0,
+            907.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:19",
+          "row_index": 8
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "Plain Cement Concrete bedding below footings",
+          "bbox": [
+            300.0,
+            858.0,
+            836.0,
+            905.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:20",
+          "row_index": 8
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "M15",
+          "bbox": [
+            1074.0,
+            855.0,
+            1163.0,
+            906.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:21",
+          "row_index": 8
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Cum",
+          "bbox": [
+            1322.0,
+            851.0,
+            1422.0,
+            912.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:22",
+          "row_index": 8
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "25.50",
+          "bbox": [
+            1624.0,
+            854.0,
+            1732.0,
+            907.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:23",
+          "row_index": 8
+        },
+        "rate": {
+          "source_page": 1,
+          "source_text": "5200.00",
+          "bbox": [
+            1876.0,
+            857.0,
+            2021.0,
+            904.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:24",
+          "row_index": 8
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "132600.00",
+          "bbox": [
+            2151.0,
+            859.0,
+            2332.0,
+            901.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:25",
+          "row_index": 8
+        }
+      }
+    },
+    {
+      "item": "1.3",
+      "description": "Reinforced Cement Concrete for columns and beams",
+      "grade": "M25",
+      "unit": "Cum",
+      "quantity": "48.00",
+      "rate": "7850.00",
+      "amount": "376800.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.3",
+          "bbox": [
+            135.0,
+            1005.0,
+            207.0,
+            1058.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:27",
+          "row_index": 10
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "Reinforced Cement Concrete for columns and beams",
+          "bbox": [
+            301.0,
+            1012.0,
+            848.0,
+            1052.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:28",
+          "row_index": 10
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "M25",
+          "bbox": [
+            1073.0,
+            1006.0,
+            1162.0,
+            1056.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:29",
+          "row_index": 10
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Cum",
+          "bbox": [
+            1324.0,
+            1005.0,
+            1421.0,
+            1059.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:30",
+          "row_index": 10
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "48.00",
+          "bbox": [
+            1624.0,
+            1005.0,
+            1732.0,
+            1057.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:31",
+          "row_index": 10
+        },
+        "rate": {
+          "source_page": 1,
+          "source_text": "7850.00",
+          "bbox": [
+            1875.0,
+            1008.0,
+            2021.0,
+            1054.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:32",
+          "row_index": 10
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "376800.00",
+          "bbox": [
+            2148.0,
+            1010.0,
+            2332.0,
+            1052.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:33",
+          "row_index": 10
+        }
+      }
+    },
+    {
+      "item": "1.4",
+      "description": "TMT reinforcement steel bars including bending and binding",
+      "grade": "Fe500D",
+      "unit": "MT",
+      "quantity": "6.25",
+      "rate": "64000.00",
+      "amount": "400000.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.4",
+          "bbox": [
+            133.0,
+            1153.0,
+            207.0,
+            1206.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:35",
+          "row_index": 12
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "TMT reinforcement steel bars including bending and binding",
+          "bbox": [
+            300.0,
+            1161.0,
+            796.0,
+            1201.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:36",
+          "row_index": 12
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "Fe500D",
+          "bbox": [
+            1076.0,
+            1155.0,
+            1219.0,
+            1202.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:37",
+          "row_index": 12
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "MT",
+          "bbox": [
+            1323.0,
+            1156.0,
+            1395.0,
+            1205.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:38",
+          "row_index": 12
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "6.25",
+          "bbox": [
+            1642.0,
+            1153.0,
+            1734.0,
+            1207.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:39",
+          "row_index": 12
+        },
+        "rate": {
+          "source_page": 1,
+          "source_text": "64000.00",
+          "bbox": [
+            1855.0,
+            1158.0,
+            2020.0,
+            1203.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:40",
+          "row_index": 12
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "400000.00",
+          "bbox": [
+            2149.0,
+            1159.0,
+            2332.0,
+            1201.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:41",
+          "row_index": 12
+        }
+      }
+    },
+    {
+      "item": "1.5",
+      "description": "Brick masonry in cement mortar 1:6 for superstructure walls",
+      "grade": "Class A",
+      "unit": "Cum",
+      "quantity": "30.00",
+      "rate": "6100.00",
+      "amount": "183000.00",
+      "provenance": {
+        "item": {
+          "source_page": 1,
+          "source_text": "1.5",
+          "bbox": [
+            135.0,
+            1305.0,
+            207.0,
+            1358.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:43",
+          "row_index": 14
+        },
+        "description": {
+          "source_page": 1,
+          "source_text": "Brick masonry in cement mortar 1:6 for superstructure walls",
+          "bbox": [
+            302.0,
+            1312.0,
+            897.0,
+            1353.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:44",
+          "row_index": 14
+        },
+        "grade": {
+          "source_page": 1,
+          "source_text": "Class A",
+          "bbox": [
+            1078.0,
+            1308.0,
+            1218.0,
+            1355.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:45",
+          "row_index": 14
+        },
+        "unit": {
+          "source_page": 1,
+          "source_text": "Cum",
+          "bbox": [
+            1324.0,
+            1305.0,
+            1420.0,
+            1359.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:46",
+          "row_index": 14
+        },
+        "quantity": {
+          "source_page": 1,
+          "source_text": "30.00",
+          "bbox": [
+            1623.0,
+            1305.0,
+            1732.0,
+            1358.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:47",
+          "row_index": 14
+        },
+        "rate": {
+          "source_page": 1,
+          "source_text": "6100.00",
+          "bbox": [
+            1876.0,
+            1308.0,
+            2021.0,
+            1354.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:48",
+          "row_index": 14
+        },
+        "amount": {
+          "source_page": 1,
+          "source_text": "183000.00",
+          "bbox": [
+            2150.0,
+            1309.0,
+            2333.0,
+            1354.0
+          ],
+          "extraction_method": "paddleocr",
+          "source_ref": "region:49",
+          "row_index": 14
+        }
+      }
+    }
+  ],
+  "summary": {
+    "items_sum": "1146400.00",
+    "subtotal": "1146400.00",
+    "gst_rate_pct": "18",
+    "gst_amount": "206352.00",
+    "grand_total": "1352752.00"
+  },
+  "validation": {
+    "quantity_rate_check": [
+      {
+        "item": "1.1",
+        "calculated_amount": "54000.00",
+        "extracted_amount": "54000.00",
+        "difference": "0.00",
+        "valid": true,
+        "needs_review": false
+      },
+      {
+        "item": "1.2",
+        "calculated_amount": "132600.00",
+        "extracted_amount": "132600.00",
+        "difference": "0.00",
+        "valid": true,
+        "needs_review": false
+      },
+      {
+        "item": "1.3",
+        "calculated_amount": "376800.00",
+        "extracted_amount": "376800.00",
+        "difference": "0.00",
+        "valid": true,
+        "needs_review": false
+      },
+      {
+        "item": "1.4",
+        "calculated_amount": "400000.00",
+        "extracted_amount": "400000.00",
+        "difference": "0.00",
+        "valid": true,
+        "needs_review": false
+      },
+      {
+        "item": "1.5",
+        "calculated_amount": "183000.00",
+        "extracted_amount": "183000.00",
+        "difference": "0.00",
+        "valid": true,
+        "needs_review": false
+      }
+    ],
+    "subtotal_check": true,
+    "gst_check": true,
+    "grand_total_check": true,
+    "warnings": []
+  },
+  "error": null
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "label": "clean",
+    "status": "SUCCESS",
+    "outcome_code": "BOQ_EXTRACTED",
+    "duration_s": 41.712,
+    "deskew_applied": false,
+    "deskew_reason": "below_threshold",
+    "hough_s": 0.4629,
+    "eval": {
+      "items": "5/5",
+      "fields": "35/35"
+    },
+    "orig_polys": "40/40",
+    "sub_gst_grand": [
+      true,
+      true,
+      true
+    ],
+    "rss_mb": 1272.5,
+    "error": null
+  },
+  {
+    "label": "missing_invalid",
+    "status": "SUCCESS",
+    "outcome_code": "BOQ_EXTRACTED",
+    "duration_s": 36.086,
+    "deskew_applied": false,
+    "deskew_reason": "below_threshold",
+    "hough_s": 0.3555,
+    "eval": {
+      "items": "4/4",
+      "fields": "28/28"
+    },
+    "orig_polys": "29/29",
+    "sub_gst_grand": [
+      null,
+      null,
+      null
+    ],
+    "rss_mb": 1193.5,
+    "error": null
+  },
+  {
+    "label": "skewed_3.5",
+    "status": "SUCCESS",
+    "outcome_code": "BOQ_EXTRACTED",
+    "duration_s": 46.333,
+    "deskew_applied": true,
+    "deskew_reason": "corrected",
+    "hough_s": 0.5926,
+    "eval": {
+      "items": "5/5",
+      "fields": "35/35"
+    },
+    "orig_polys": "40/40",
+    "sub_gst_grand": [
+      true,
+      true,
+      true
+    ],
+    "rss_mb": 1332.7,
+    "error": null
+  },
+  {
+    "label": "low_quality",
+    "status": "EMPTY_EXTRACTION",
+    "outcome_code": "BOQ_NOT_DETECTED",
+    "duration_s": 44.757,
+    "deskew_applied": false,
+    "deskew_reason": "below_threshold",
+    "hough_s": 0.5075,
+    "eval": {
+      "items": "0/5",
+      "fields": "0/35"
+    },
+    "orig_polys": "0/0",
+    "sub_gst_grand": [
+      null,
+      null,
+      null
+    ],
+    "rss_mb": 1246.0,
+    "error": null
+  },
+  {
+    "label": "blank",
+    "status": "EMPTY_DOCUMENT",
+    "outcome_code": "BLANK_DOCUMENT",
+    "duration_s": null,
+    "deskew_applied": null,
+    "deskew_reason": null,
+    "hough_s": null,
+    "eval": null,
+    "orig_polys": "0/0",
+    "sub_gst_grand": [
+      null,
+      null,
+      null
+    ],
+    "rss_mb": null,
+    "error": null
+  },
+  {
+    "label": "noise",
+    "status": "EMPTY_EXTRACTION",
+    "outcome_code": "OCR_NO_READABLE_TEXT",
+    "duration_s": 23.22,
+    "deskew_applied": false,
+    "deskew_reason": "dense_foreground_noise",
+    "hough_s": 0.0131,
+    "eval": null,
+    "orig_polys": "0/0",
+    "sub_gst_grand": [
+      null,
+      null,
+      null
+    ],
+    "rss_mb": 852.4,
+    "error": null
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "runs": [
+    {
+      "file": "synthetic_boq_clean.pdf",
+      "route": "paddleocr",
+      "engine": "paddleocr",
+      "status": "FAILED",
+      "duration_s": null,
+      "items": 0,
+      "error": {
+        "code": "SUBPROCESS_FAILED",
+        "returncode": 1,
+        "message": "\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 105, in _create_paddlex_pipeline\n    return create_pipeline(config=self._merged_paddlex_config, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\inference\\pipelines\\__init__.py\", line 169, in create_pipeline\n    pipeline = BasePipeline.get(pipeline_name)(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 207, in _wrapper\n    require_extra(extra, obj_name=pipeline_name, alt=alt)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 200, in require_extra\n    raise DependencyError(msg)\npaddlex.utils.deps.DependencyError: `OCR` requires additional dependencies. To install them, run `pip install \"paddlex[ocr]==<PADDLEX_VERSION>\"` if you’re installing `paddlex` from an index, or `pip install -e \"/path/to/PaddleX[ocr]\"` if you’re installing `paddlex` locally. Alternatively, you can install `paddlex[ocr-core]` instead.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\ocr.py\", line 173, in __init__\n    super().__init__(**base_params)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 67, in __init__\n    self.paddlex_pipeline = self._create_paddlex_pipeline()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 107, in _create_paddlex_pipeline\n    raise RuntimeError(\nRuntimeError: A dependency error occurred during pipeline creation. Please refer to the installation documentation to ensure all required dependencies are installed.\n"
+      },
+      "warnings": [],
+      "subtotal_check": null,
+      "gst_check": null,
+      "grand_total_check": null
+    },
+    {
+      "file": "synthetic_boq_missing_invalid_fields.pdf",
+      "route": "paddleocr",
+      "engine": "paddleocr",
+      "status": "FAILED",
+      "duration_s": null,
+      "items": 0,
+      "error": {
+        "code": "SUBPROCESS_FAILED",
+        "returncode": 1,
+        "message": "\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 105, in _create_paddlex_pipeline\n    return create_pipeline(config=self._merged_paddlex_config, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\inference\\pipelines\\__init__.py\", line 169, in create_pipeline\n    pipeline = BasePipeline.get(pipeline_name)(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 207, in _wrapper\n    require_extra(extra, obj_name=pipeline_name, alt=alt)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 200, in require_extra\n    raise DependencyError(msg)\npaddlex.utils.deps.DependencyError: `OCR` requires additional dependencies. To install them, run `pip install \"paddlex[ocr]==<PADDLEX_VERSION>\"` if you’re installing `paddlex` from an index, or `pip install -e \"/path/to/PaddleX[ocr]\"` if you’re installing `paddlex` locally. Alternatively, you can install `paddlex[ocr-core]` instead.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\ocr.py\", line 173, in __init__\n    super().__init__(**base_params)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 67, in __init__\n    self.paddlex_pipeline = self._create_paddlex_pipeline()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 107, in _create_paddlex_pipeline\n    raise RuntimeError(\nRuntimeError: A dependency error occurred during pipeline creation. Please refer to the installation documentation to ensure all required dependencies are installed.\n"
+      },
+      "warnings": [],
+      "subtotal_check": null,
+      "gst_check": null,
+      "grand_total_check": null
+    },
+    {
+      "file": "synthetic_boq_low_quality.pdf",
+      "route": "paddleocr",
+      "engine": "paddleocr",
+      "status": "FAILED",
+      "duration_s": null,
+      "items": 0,
+      "error": {
+        "code": "SUBPROCESS_FAILED",
+        "returncode": 1,
+        "message": "\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 105, in _create_paddlex_pipeline\n    return create_pipeline(config=self._merged_paddlex_config, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\inference\\pipelines\\__init__.py\", line 169, in create_pipeline\n    pipeline = BasePipeline.get(pipeline_name)(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 207, in _wrapper\n    require_extra(extra, obj_name=pipeline_name, alt=alt)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 200, in require_extra\n    raise DependencyError(msg)\npaddlex.utils.deps.DependencyError: `OCR` requires additional dependencies. To install them, run `pip install \"paddlex[ocr]==<PADDLEX_VERSION>\"` if you’re installing `paddlex` from an index, or `pip install -e \"/path/to/PaddleX[ocr]\"` if you’re installing `paddlex` locally. Alternatively, you can install `paddlex[ocr-core]` instead.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\ocr.py\", line 173, in __init__\n    super().__init__(**base_params)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 67, in __init__\n    self.paddlex_pipeline = self._create_paddlex_pipeline()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 107, in _create_paddlex_pipeline\n    raise RuntimeError(\nRuntimeError: A dependency error occurred during pipeline creation. Please refer to the installation documentation to ensure all required dependencies are installed.\n"
+      },
+      "warnings": [],
+      "subtotal_check": null,
+      "gst_check": null,
+      "grand_total_check": null
+    },
+    {
+      "file": "synthetic_boq_skewed.pdf",
+      "route": "paddleocr",
+      "engine": "paddleocr",
+      "status": "FAILED",
+      "duration_s": null,
+      "items": 0,
+      "error": {
+        "code": "SUBPROCESS_FAILED",
+        "returncode": 1,
+        "message": "\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 105, in _create_paddlex_pipeline\n    return create_pipeline(config=self._merged_paddlex_config, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\inference\\pipelines\\__init__.py\", line 169, in create_pipeline\n    pipeline = BasePipeline.get(pipeline_name)(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 207, in _wrapper\n    require_extra(extra, obj_name=pipeline_name, alt=alt)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 200, in require_extra\n    raise DependencyError(msg)\npaddlex.utils.deps.DependencyError: `OCR` requires additional dependencies. To install them, run `pip install \"paddlex[ocr]==<PADDLEX_VERSION>\"` if you’re installing `paddlex` from an index, or `pip install -e \"/path/to/PaddleX[ocr]\"` if you’re installing `paddlex` locally. Alternatively, you can install `paddlex[ocr-core]` instead.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\ocr.py\", line 173, in __init__\n    super().__init__(**base_params)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 67, in __init__\n    self.paddlex_pipeline = self._create_paddlex_pipeline()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 107, in _create_paddlex_pipeline\n    raise RuntimeError(\nRuntimeError: A dependency error occurred during pipeline creation. Please refer to the installation documentation to ensure all required dependencies are installed.\n"
+      },
+      "warnings": [],
+      "subtotal_check": null,
+      "gst_check": null,
+      "grand_total_check": null
+    },
+    {
+      "file": "synthetic_blank_page.pdf",
+      "route": "EMPTY_DOCUMENT",
+      "engine": "none",
+      "status": "EMPTY_DOCUMENT",
+      "duration_s": null,
+      "items": 0,
+      "error": null,
+      "warnings": [],
+      "subtotal_check": null,
+      "gst_check": null,
+      "grand_total_check": null
+    },
+    {
+      "file": "synthetic_noise_unreadable.pdf",
+      "route": "paddleocr",
+      "engine": "paddleocr",
+      "status": "FAILED",
+      "duration_s": null,
+      "items": 0,
+      "error": {
+        "code": "SUBPROCESS_FAILED",
+        "returncode": 1,
+        "message": "\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 105, in _create_paddlex_pipeline\n    return create_pipeline(config=self._merged_paddlex_config, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\inference\\pipelines\\__init__.py\", line 169, in create_pipeline\n    pipeline = BasePipeline.get(pipeline_name)(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 207, in _wrapper\n    require_extra(extra, obj_name=pipeline_name, alt=alt)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddlex\\utils\\deps.py\", line 200, in require_extra\n    raise DependencyError(msg)\npaddlex.utils.deps.DependencyError: `OCR` requires additional dependencies. To install them, run `pip install \"paddlex[ocr]==<PADDLEX_VERSION>\"` if you’re installing `paddlex` from an index, or `pip install -e \"/path/to/PaddleX[ocr]\"` if you’re installing `paddlex` locally. Alternatively, you can install `paddlex[ocr-core]` instead.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\ocr.py\", line 173, in __init__\n    super().__init__(**base_params)\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 67, in __init__\n    self.paddlex_pipeline = self._create_paddlex_pipeline()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Internship learning\\SiteSyncAI\\.venv\\Lib\\site-packages\\paddleocr\\_pipelines\\base.py\", line 107, in _create_paddlex_pipeline\n    raise RuntimeError(\nRuntimeError: A dependency error occurred during pipeline creation. Please refer to the installation documentation to ensure all required dependencies are installed.\n"
+      },
+      "warnings": [],
+      "subtotal_check": null,
+      "gst_check": null,
+      "grand_total_check": null
+    }
+  ]
+}

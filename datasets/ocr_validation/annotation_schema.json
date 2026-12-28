@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sitesyncai://datasets/ocr_validation/annotation_schema.json",
+  "title": "SiteSyncAI Real-World BOQ OCR Annotation Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "document_id",
+    "document_origin",
+    "document_type",
+    "page_count",
+    "review_status",
+    "pages",
+    "items",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "document_id": { "type": "string", "minLength": 1 },
+    "document_origin": {
+      "type": "string",
+      "enum": ["genuine_scan", "synthetic_rasterized", "digital_pdf"]
+    },
+    "document_type": { "type": "string", "minLength": 1 },
+    "page_count": { "type": "integer", "minimum": 1 },
+    "review_status": {
+      "type": "string",
+      "enum": ["unreviewed", "draft", "reviewed", "rejected"]
+    },
+    "annotator_notes": { "type": ["string", "null"] },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page_number", "width_px", "height_px"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "width_px": { "type": "number", "exclusiveMinimum": 0 },
+          "height_px": { "type": "number", "exclusiveMinimum": 0 },
+          "dpi": { "type": ["number", "null"] },
+          "rotation_deg": { "type": ["number", "null"] },
+          "scan_quality": {
+            "type": ["string", "null"],
+            "enum": ["clean", "moderate", "low_quality", "severe_degradation", null]
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_number",
+          "item_code",
+          "description",
+          "unit",
+          "quantity",
+          "rate",
+          "amount",
+          "review_status"
+        ],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "item_code": { "$ref": "#/$defs/annotated_field" },
+          "description": { "$ref": "#/$defs/annotated_field" },
+          "grade": { "$ref": "#/$defs/annotated_field" },
+          "unit": { "$ref": "#/$defs/annotated_field" },
+          "quantity": { "$ref": "#/$defs/annotated_numeric_field" },
+          "rate": { "$ref": "#/$defs/annotated_numeric_field" },
+          "amount": { "$ref": "#/$defs/annotated_numeric_field" },
+          "review_status": {
+            "type": "string",
+            "enum": ["unreviewed", "draft", "reviewed", "needs_review"]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "subtotal": { "$ref": "#/$defs/annotated_numeric_field" },
+        "gst_rate_pct": { "$ref": "#/$defs/annotated_numeric_field" },
+        "gst_amount": { "$ref": "#/$defs/annotated_numeric_field" },
+        "grand_total": { "$ref": "#/$defs/annotated_numeric_field" }
+      }
+    }
+  },
+  "$defs": {
+    "bbox": {
+      "type": ["array", "null"],
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number" },
+      "description": "[x1, y1, x2, y2] in original page pixel coordinates."
+    },
+    "polygon": {
+      "type": ["array", "null"],
+      "minItems": 4,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "number" }
+      }
+    },
+    "annotated_field": {
+      "type": ["object", "null"],
+      "required": ["original_text", "normalized_value", "bbox", "annotation_confidence", "review_status"],
+      "properties": {
+        "original_text": { "type": ["string", "null"] },
+        "normalized_value": { "type": ["string", "null"] },
+        "bbox": { "$ref": "#/$defs/bbox" },
+        "polygon": { "$ref": "#/$defs/polygon" },
+        "annotation_confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "review_status": {
+          "type": "string",
+          "enum": ["unreviewed", "draft", "reviewed", "ambiguous", "illegible"]
+        }
+      }
+    },
+    "annotated_numeric_field": {
+      "type": ["object", "null"],
+      "required": ["original_text", "normalized_value", "bbox", "annotation_confidence", "review_status"],
+      "properties": {
+        "original_text": { "type": ["string", "null"] },
+        "normalized_value": {
+          "type": ["string", "null"],
+          "description": "Decimal string without currency symbols or thousands separators, or null when missing/illegible."
+        },
+        "bbox": { "$ref": "#/$defs/bbox" },
+        "polygon": { "$ref": "#/$defs/polygon" },
+        "annotation_confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "review_status": {
+          "type": "string",
+          "enum": ["unreviewed", "draft", "reviewed", "ambiguous", "illegible"]
+        }
+      }
+    }
+  }
+}

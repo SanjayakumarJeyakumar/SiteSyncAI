@@ -1,0 +1,157 @@
+[
+  {
+    "actual_ccw_deg": 3.5,
+    "expected_image_slope_deg": -3.5,
+    "estimated_angle_deg": -3.494,
+    "estimation_error_deg": 0.006,
+    "weighted_mad_deg": 0.025,
+    "applied": true,
+    "residual_skew_deg": 0.0,
+    "header_y_spread_px": 2.0,
+    "original_shape": [
+      3654,
+      2690
+    ],
+    "output_shape": [
+      3812,
+      2908
+    ],
+    "coord_in_bounds": true,
+    "deskew_s": 0.8111,
+    "ocr_s": 45.206,
+    "region_count": 58,
+    "avg_conf": 0.9988,
+    "header_detected": true,
+    "items_got": 5,
+    "items_exp": 5,
+    "fields_exact": 35,
+    "fields_total": 35,
+    "subtotal_valid": true,
+    "gst_valid": true,
+    "grand_total_valid": true
+  },
+  {
+    "actual_ccw_deg": -3.5,
+    "expected_image_slope_deg": 3.5,
+    "estimated_angle_deg": 3.497,
+    "estimation_error_deg": -0.003,
+    "weighted_mad_deg": 0.079,
+    "applied": true,
+    "residual_skew_deg": 0.0,
+    "header_y_spread_px": 2.0,
+    "original_shape": [
+      3654,
+      2690
+    ],
+    "output_shape": [
+      3812,
+      2908
+    ],
+    "coord_in_bounds": true,
+    "deskew_s": 0.8405,
+    "ocr_s": 54.596,
+    "region_count": 58,
+    "avg_conf": 0.9987,
+    "header_detected": true,
+    "items_got": 5,
+    "items_exp": 5,
+    "fields_exact": 35,
+    "fields_total": 35,
+    "subtotal_valid": true,
+    "gst_valid": true,
+    "grand_total_valid": true
+  },
+  {
+    "actual_ccw_deg": 5.0,
+    "expected_image_slope_deg": -5.0,
+    "estimated_angle_deg": -4.991,
+    "estimation_error_deg": 0.009,
+    "weighted_mad_deg": 0.155,
+    "applied": true,
+    "residual_skew_deg": 0.0,
+    "header_y_spread_px": 2.0,
+    "original_shape": [
+      3712,
+      2777
+    ],
+    "output_shape": [
+      3940,
+      3090
+    ],
+    "coord_in_bounds": true,
+    "deskew_s": 0.8949,
+    "ocr_s": 69.652,
+    "region_count": 58,
+    "avg_conf": 0.9981,
+    "header_detected": true,
+    "items_got": 5,
+    "items_exp": 5,
+    "fields_exact": 35,
+    "fields_total": 35,
+    "subtotal_valid": true,
+    "gst_valid": true,
+    "grand_total_valid": true
+  },
+  {
+    "actual_ccw_deg": -5.0,
+    "expected_image_slope_deg": 5.0,
+    "estimated_angle_deg": 4.991,
+    "estimation_error_deg": -0.009,
+    "weighted_mad_deg": 0.129,
+    "applied": true,
+    "residual_skew_deg": 0.0,
+    "header_y_spread_px": 2.5,
+    "original_shape": [
+      3712,
+      2777
+    ],
+    "output_shape": [
+      3940,
+      3090
+    ],
+    "coord_in_bounds": true,
+    "deskew_s": 0.9836,
+    "ocr_s": 55.279,
+    "region_count": 58,
+    "avg_conf": 0.9986,
+    "header_detected": true,
+    "items_got": 5,
+    "items_exp": 5,
+    "fields_exact": 35,
+    "fields_total": 35,
+    "subtotal_valid": true,
+    "gst_valid": true,
+    "grand_total_valid": true
+  },
+  {
+    "actual_ccw_deg": 8.0,
+    "expected_image_slope_deg": -8.0,
+    "estimated_angle_deg": -7.991,
+    "estimation_error_deg": 0.009,
+    "weighted_mad_deg": 0.178,
+    "applied": true,
+    "residual_skew_deg": 0.0,
+    "header_y_spread_px": 1.0,
+    "original_shape": [
+      3820,
+      2945
+    ],
+    "output_shape": [
+      4193,
+      3448
+    ],
+    "coord_in_bounds": true,
+    "deskew_s": 0.8971,
+    "ocr_s": 56.032,
+    "region_count": 58,
+    "avg_conf": 0.9991,
+    "header_detected": true,
+    "items_got": 5,
+    "items_exp": 5,
+    "fields_exact": 35,
+    "fields_total": 35,
+    "subtotal_valid": true,
+    "gst_valid": true,
+    "grand_total_valid": true
+  }
+]

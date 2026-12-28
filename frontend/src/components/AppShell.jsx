@@ -38,7 +38,7 @@ const NAV_GROUPS = [
     label: 'Management',
     items: [
       { id: 'team', label: 'Team', icon: IconUsers, planned: true },
-      { id: 'documents', label: 'Documents', icon: IconFile, planned: true },
+      { id: 'documents', label: 'Documents', icon: IconFile },
       { id: 'settings', label: 'Settings', icon: IconSettings, planned: true },
     ],
   },

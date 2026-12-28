@@ -1,0 +1,565 @@
+{
+  "runs": [
+    {
+      "file": "synthetic_boq_clean.pdf",
+      "classification": "paddleocr",
+      "engine": "paddleocr",
+      "status": "SUCCESS",
+      "duration_s": 41.754,
+      "item_count": 5,
+      "ground_truth_eval": {
+        "expected_items": 5,
+        "extracted_items": 5,
+        "field_matches": {
+          "item": {
+            "exact": 5,
+            "total": 5
+          },
+          "description": {
+            "exact": 5,
+            "total": 5
+          },
+          "grade": {
+            "exact": 5,
+            "total": 5
+          },
+          "unit": {
+            "exact": 5,
+            "total": 5
+          },
+          "quantity": {
+            "exact": 5,
+            "total": 5
+          },
+          "rate": {
+            "exact": 5,
+            "total": 5
+          },
+          "amount": {
+            "exact": 5,
+            "total": 5
+          }
+        },
+        "mismatches": []
+      },
+      "provenance": {
+        "non_null_fields": 35,
+        "with_page_and_bbox": 35,
+        "ratio": 1.0
+      },
+      "summary": {
+        "items_sum": "1146400.00",
+        "subtotal": "1146400.00",
+        "gst_rate_pct": "18",
+        "gst_amount": "206352.00",
+        "grand_total": "1352752.00"
+      },
+      "validation": {
+        "all_qr_valid": true,
+        "needs_review_items": [],
+        "subtotal_check": true,
+        "gst_check": true,
+        "grand_total_check": true,
+        "warnings": []
+      },
+      "error": null,
+      "worker_meta": {
+        "executable": "C:\\Internship learning\\SiteSyncAI\\.venv-paddleocr\\Scripts\\python.exe",
+        "paddle_version": "3.2.0",
+        "cuda_compiled": false,
+        "cv2_version": "4.10.0",
+        "paddlex_version": "3.8.0",
+        "torch_imported": false,
+        "docling_imported": false,
+        "raw_region_count": 58
+      },
+      "schema_loss": {
+        "raw_item_count": 5,
+        "mapped_item_count": 5,
+        "item_avg_ocr_conf_range": [
+          0.998,
+          1.0
+        ],
+        "dropped_average_ocr_confidence_items": 5,
+        "dropped_per_region_confidence_entries": 40,
+        "dropped_heuristic_flag_instances": 5,
+        "dropped_extra_bboxes_on_multi_region_fields": 5,
+        "multi_region_fields": [
+          {
+            "item": "1.1",
+            "field": "description",
+            "regions": 2
+          },
+          {
+            "item": "1.2",
+            "field": "description",
+            "regions": 2
+          },
+          {
+            "item": "1.3",
+            "field": "description",
+            "regions": 2
+          },
+          {
+            "item": "1.4",
+            "field": "description",
+            "regions": 2
+          },
+          {
+            "item": "1.5",
+            "field": "description",
+            "regions": 2
+          }
+        ],
+        "dropped_summary_keys": [
+          "expected_grand_total",
+          "expected_gst_amount",
+          "grand_total_valid",
+          "gst_valid",
+          "provenance",
+          "subtotal_valid"
+        ],
+        "dropped_item_keys": [
+          "amount_difference",
+          "amount_valid",
+          "average_ocr_confidence",
+          "calculated_amount",
+          "heuristic_flags",
+          "needs_review",
+          "page_number",
+          "row_index"
+        ]
+      }
+    },
+    {
+      "file": "synthetic_boq_missing_invalid_fields.pdf",
+      "classification": "paddleocr",
+      "engine": "paddleocr",
+      "status": "SUCCESS",
+      "duration_s": 41.124,
+      "item_count": 4,
+      "ground_truth_eval": {
+        "expected_items": 4,
+        "extracted_items": 4,
+        "field_matches": {
+          "item": {
+            "exact": 4,
+            "total": 4
+          },
+          "description": {
+            "exact": 4,
+            "total": 4
+          },
+          "grade": {
+            "exact": 4,
+            "total": 4
+          },
+          "unit": {
+            "exact": 4,
+            "total": 4
+          },
+          "quantity": {
+            "exact": 4,
+            "total": 4
+          },
+          "rate": {
+            "exact": 4,
+            "total": 4
+          },
+          "amount": {
+            "exact": 4,
+            "total": 4
+          }
+        },
+        "mismatches": []
+      },
+      "provenance": {
+        "non_null_fields": 25,
+        "with_page_and_bbox": 25,
+        "ratio": 1.0
+      },
+      "summary": {
+        "items_sum": "268500.00",
+        "subtotal": null,
+        "gst_rate_pct": null,
+        "gst_amount": null,
+        "grand_total": null
+      },
+      "validation": {
+        "all_qr_valid": false,
+        "needs_review_items": [
+          "1.1",
+          "1.2",
+          "1.3"
+        ],
+        "subtotal_check": null,
+        "gst_check": null,
+        "grand_total_check": null,
+        "warnings": []
+      },
+      "error": null,
+      "worker_meta": {
+        "executable": "C:\\Internship learning\\SiteSyncAI\\.venv-paddleocr\\Scripts\\python.exe",
+        "paddle_version": "3.2.0",
+        "cuda_compiled": false,
+        "cv2_version": "4.10.0",
+        "paddlex_version": "3.8.0",
+        "torch_imported": false,
+        "docling_imported": false,
+        "raw_region_count": 40
+      },
+      "schema_loss": {
+        "raw_item_count": 4,
+        "mapped_item_count": 4,
+        "item_avg_ocr_conf_range": [
+          0.9969,
+          1.0
+        ],
+        "dropped_average_ocr_confidence_items": 4,
+        "dropped_per_region_confidence_entries": 29,
+        "dropped_heuristic_flag_instances": 6,
+        "dropped_extra_bboxes_on_multi_region_fields": 3,
+        "multi_region_fields": [
+          {
+            "item": "1.1",
+            "field": "description",
+            "regions": 2
+          },
+          {
+            "item": "1.3",
+            "field": "description",
+            "regions": 2
+          },
+          {
+            "item": "1.4",
+            "field": "description",
+            "regions": 2
+          }
+        ],
+        "dropped_summary_keys": [
+          "expected_grand_total",
+          "expected_gst_amount",
+          "grand_total_valid",
+          "gst_valid",
+          "provenance",
+          "subtotal_valid"
+        ],
+        "dropped_item_keys": [
+          "amount_difference",
+          "amount_valid",
+          "average_ocr_confidence",
+          "calculated_amount",
+          "heuristic_flags",
+          "needs_review",
+          "page_number",
+          "row_index"
+        ]
+      }
+    },
+    {
+      "file": "synthetic_boq_low_quality.pdf",
+      "classification": "paddleocr",
+      "engine": "paddleocr",
+      "status": "EMPTY_EXTRACTION",
+      "duration_s": 40.904,
+      "item_count": 0,
+      "ground_truth_eval": {
+        "expected_items": 5,
+        "extracted_items": 0,
+        "field_matches": {
+          "item": {
+            "exact": 0,
+            "total": 5
+          },
+          "description": {
+            "exact": 0,
+            "total": 5
+          },
+          "grade": {
+            "exact": 0,
+            "total": 5
+          },
+          "unit": {
+            "exact": 0,
+            "total": 5
+          },
+          "quantity": {
+            "exact": 0,
+            "total": 5
+          },
+          "rate": {
+            "exact": 0,
+            "total": 5
+          },
+          "amount": {
+            "exact": 0,
+            "total": 5
+          }
+        },
+        "mismatches": [
+          {
+            "item": "1.1",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.2",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.3",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.4",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.5",
+            "error": "MISSING_ITEM"
+          }
+        ]
+      },
+      "provenance": {
+        "non_null_fields": 0,
+        "with_page_and_bbox": 0,
+        "ratio": null
+      },
+      "summary": {
+        "items_sum": null,
+        "subtotal": null,
+        "gst_rate_pct": null,
+        "gst_amount": null,
+        "grand_total": null
+      },
+      "validation": {
+        "all_qr_valid": null,
+        "needs_review_items": [],
+        "subtotal_check": null,
+        "gst_check": null,
+        "grand_total_check": null,
+        "warnings": [
+          "Page 1: no BOQ table header detected.",
+          "No BOQ items were extracted."
+        ]
+      },
+      "error": null,
+      "worker_meta": {
+        "executable": "C:\\Internship learning\\SiteSyncAI\\.venv-paddleocr\\Scripts\\python.exe",
+        "paddle_version": "3.2.0",
+        "cuda_compiled": false,
+        "cv2_version": "4.10.0",
+        "paddlex_version": "3.8.0",
+        "torch_imported": false,
+        "docling_imported": false,
+        "raw_region_count": 56
+      },
+      "schema_loss": {
+        "raw_item_count": 0,
+        "mapped_item_count": 0,
+        "item_avg_ocr_conf_range": null,
+        "dropped_average_ocr_confidence_items": 0,
+        "dropped_per_region_confidence_entries": 0,
+        "dropped_heuristic_flag_instances": 0,
+        "dropped_extra_bboxes_on_multi_region_fields": 0,
+        "multi_region_fields": [],
+        "dropped_summary_keys": [
+          "expected_grand_total",
+          "expected_gst_amount",
+          "grand_total_valid",
+          "gst_valid",
+          "provenance",
+          "subtotal_valid"
+        ],
+        "dropped_item_keys": []
+      }
+    },
+    {
+      "file": "synthetic_boq_skewed.pdf",
+      "classification": "paddleocr",
+      "engine": "paddleocr",
+      "status": "EMPTY_EXTRACTION",
+      "duration_s": 46.262,
+      "item_count": 0,
+      "ground_truth_eval": {
+        "expected_items": 5,
+        "extracted_items": 0,
+        "field_matches": {
+          "item": {
+            "exact": 0,
+            "total": 5
+          },
+          "description": {
+            "exact": 0,
+            "total": 5
+          },
+          "grade": {
+            "exact": 0,
+            "total": 5
+          },
+          "unit": {
+            "exact": 0,
+            "total": 5
+          },
+          "quantity": {
+            "exact": 0,
+            "total": 5
+          },
+          "rate": {
+            "exact": 0,
+            "total": 5
+          },
+          "amount": {
+            "exact": 0,
+            "total": 5
+          }
+        },
+        "mismatches": [
+          {
+            "item": "1.1",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.2",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.3",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.4",
+            "error": "MISSING_ITEM"
+          },
+          {
+            "item": "1.5",
+            "error": "MISSING_ITEM"
+          }
+        ]
+      },
+      "provenance": {
+        "non_null_fields": 0,
+        "with_page_and_bbox": 0,
+        "ratio": null
+      },
+      "summary": {
+        "items_sum": null,
+        "subtotal": null,
+        "gst_rate_pct": null,
+        "gst_amount": null,
+        "grand_total": null
+      },
+      "validation": {
+        "all_qr_valid": null,
+        "needs_review_items": [],
+        "subtotal_check": null,
+        "gst_check": null,
+        "grand_total_check": null,
+        "warnings": [
+          "Page 1: no BOQ table header detected.",
+          "No BOQ items were extracted."
+        ]
+      },
+      "error": null,
+      "worker_meta": {
+        "executable": "C:\\Internship learning\\SiteSyncAI\\.venv-paddleocr\\Scripts\\python.exe",
+        "paddle_version": "3.2.0",
+        "cuda_compiled": false,
+        "cv2_version": "4.10.0",
+        "paddlex_version": "3.8.0",
+        "torch_imported": false,
+        "docling_imported": false,
+        "raw_region_count": 58
+      },
+      "schema_loss": {
+        "raw_item_count": 0,
+        "mapped_item_count": 0,
+        "item_avg_ocr_conf_range": null,
+        "dropped_average_ocr_confidence_items": 0,
+        "dropped_per_region_confidence_entries": 0,
+        "dropped_heuristic_flag_instances": 0,
+        "dropped_extra_bboxes_on_multi_region_fields": 0,
+        "multi_region_fields": [],
+        "dropped_summary_keys": [
+          "expected_grand_total",
+          "expected_gst_amount",
+          "grand_total_valid",
+          "gst_valid",
+          "provenance",
+          "subtotal_valid"
+        ],
+        "dropped_item_keys": []
+      }
+    },
+    {
+      "file": "synthetic_blank_page.pdf",
+      "classification": "EMPTY_DOCUMENT",
+      "engine": "none",
+      "status": "EMPTY_DOCUMENT",
+      "duration_s": null,
+      "item_count": 0,
+      "ground_truth_eval": {
+        "expected_items": 0,
+        "extracted_items": 0,
+        "field_matches": {}
+      },
+      "provenance": {
+        "non_null_fields": 0,
+        "with_page_and_bbox": 0,
+        "ratio": null
+      },
+      "summary": {
+        "items_sum": null,
+        "subtotal": null,
+        "gst_rate_pct": null,
+        "gst_amount": null,
+        "grand_total": null
+      },
+      "validation": {
+        "all_qr_valid": null,
+        "needs_review_items": [],
+        "subtotal_check": null,
+        "gst_check": null,
+        "grand_total_check": null,
+        "warnings": []
+      },
+      "error": null
+    },
+    {
+      "file": "synthetic_noise_unreadable.pdf",
+      "classification": "paddleocr",
+      "engine": "paddleocr",
+      "status": "FAILED",
+      "duration_s": null,
+      "item_count": 0,
+      "ground_truth_eval": {
+        "expected_items": 0,
+        "extracted_items": 0,
+        "field_matches": {}
+      },
+      "provenance": {
+        "non_null_fields": 0,
+        "with_page_and_bbox": 0,
+        "ratio": null
+      },
+      "summary": {
+        "items_sum": null,
+        "subtotal": null,
+        "gst_rate_pct": null,
+        "gst_amount": null,
+        "grand_total": null
+      },
+      "validation": {
+        "all_qr_valid": null,
+        "needs_review_items": [],
+        "subtotal_check": null,
+        "gst_check": null,
+        "grand_total_check": null,
+        "warnings": []
+      },
+      "error": {
+        "code": "SUBPROCESS_TIMEOUT",
+        "message": "Timed out after 180s (Command '['C:\\\\Internship learning\\\\SiteSyncAI\\\\.venv-paddleocr\\\\Scripts\\\\python.exe', '-c', '\\nimport json, pathlib, sys, tempfile\\nrepo_root, pdf_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]\\nsys.path.insert(0, repo_root)\\nimport pymupdf\\nimport paddle  # noqa: F401\\nfrom paddleocr import PaddleOCR\\nfrom tests.boq_ocr_parser import parse_boq_document\\n\\nocr = PaddleOCR(lang=\"en\", device=\"cpu\", use_doc_unwarping=False)\\ndoc = pymupdf.open(pdf_path)\\npages = []\\nmat = pymupdf.Matrix(300 / 72, 300 / 72)\\nwith tempfile.TemporaryDirectory() as tmp:\\n    for idx, page in enumerate(doc, start=1):\\n        img_path = pathlib.Path(tmp) / f\"page_{idx}.png\"\\n        page.get_pixmap(matrix=mat, alpha=False).save(img_path)\\n        for r in ocr.predict(str(img_path)):\\n            pages.append({\"page_number\": idx, \"image\": f\"{pathlib.Path(pdf_path).name}#page={idx}\", \"result\": r.json})\\ndoc.close()\\nparsed = parse_boq_document(pages, source_file=pathlib.Path(pdf_path).name)\\npathlib.Path(out_path).write_text(json.dumps(parsed, ensure_ascii=False), encoding=\"utf-8\")\\n', 'C:\\\\Internship learning\\\\SiteSyncAI', 'C:\\\\Internship learning\\\\SiteSyncAI\\\\tests\\\\ocr_samples\\\\synthetic_scanned_boq\\\\synthetic_noise_unreadable.pdf', 'C:\\\\Users\\\\sanja\\\\AppData\\\\Local\\\\Temp\\\\tmp9vyvdryd\\\\result.json']' timed out after -2968.5160000000033 seconds)."
+      }
+    }
+  ]
+}

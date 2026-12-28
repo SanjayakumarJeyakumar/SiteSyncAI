@@ -1,0 +1,38 @@
+{
+  "document": {
+    "document_id": "bfe1fa2e-98f1-4285-975d-1950fc24d7fa",
+    "filename": "synthetic_blank_page.pdf",
+    "page_count": 1,
+    "document_type": "BOQ",
+    "extraction_engine": "none",
+    "extraction_status": "EMPTY_DOCUMENT"
+  },
+  "classification": {
+    "page_count": 1,
+    "route": "EMPTY_DOCUMENT",
+    "pages": [
+      {
+        "page_number": 1,
+        "char_count": 0,
+        "image_coverage": 0.0,
+        "classification": "empty"
+      }
+    ]
+  },
+  "items": [],
+  "summary": {
+    "items_sum": null,
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  },
+  "validation": {
+    "quantity_rate_check": [],
+    "subtotal_check": null,
+    "gst_check": null,
+    "grand_total_check": null,
+    "warnings": []
+  },
+  "error": null
+}

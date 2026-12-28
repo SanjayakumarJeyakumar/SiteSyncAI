@@ -1,0 +1,61 @@
+{
+  "is_synthetic": true,
+  "fixture_label": "synthetic_boq_low_quality",
+  "note": "Synthetic rasterized software test data — NOT a genuine real-world scanned document.",
+  "expected_route": "paddleocr",
+  "expected_item_count": 5,
+  "items": [
+    {
+      "item": "1.1",
+      "description": "Excavation in hard soil for foundation trenches",
+      "grade": "IS 1200",
+      "unit": "Cum",
+      "quantity": "120.00",
+      "rate": "450.00",
+      "amount": "54000.00"
+    },
+    {
+      "item": "1.2",
+      "description": "Plain Cement Concrete bedding below footings",
+      "grade": "M15",
+      "unit": "Cum",
+      "quantity": "25.50",
+      "rate": "5200.00",
+      "amount": "132600.00"
+    },
+    {
+      "item": "1.3",
+      "description": "Reinforced Cement Concrete for columns and beams",
+      "grade": "M25",
+      "unit": "Cum",
+      "quantity": "48.00",
+      "rate": "7850.00",
+      "amount": "376800.00"
+    },
+    {
+      "item": "1.4",
+      "description": "TMT reinforcement steel bars including bending and binding",
+      "grade": "Fe500D",
+      "unit": "MT",
+      "quantity": "6.25",
+      "rate": "64000.00",
+      "amount": "400000.00"
+    },
+    {
+      "item": "1.5",
+      "description": "Brick masonry in cement mortar 1:6 for superstructure walls",
+      "grade": "Class A",
+      "unit": "Cum",
+      "quantity": "30.00",
+      "rate": "6100.00",
+      "amount": "183000.00"
+    }
+  ],
+  "summary": {
+    "subtotal": "1146400.00",
+    "gst_rate_pct": "18",
+    "gst_amount": "206352.00",
+    "grand_total": "1352752.00"
+  },
+  "degradation": "150dpi->half-res, blur(3x3,0.9), gaussian_noise(sigma=14), jpeg_q32"
+}

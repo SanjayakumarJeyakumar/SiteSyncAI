@@ -1,0 +1,42 @@
+{
+  "document": {
+    "document_id": "79ab2f9b-36ff-4230-b3e7-fb1cf060b6e9",
+    "filename": "synthetic_boq_skewed.pdf",
+    "page_count": 1,
+    "document_type": "BOQ",
+    "extraction_engine": "paddleocr",
+    "extraction_status": "EMPTY_EXTRACTION",
+    "duration_seconds": 46.262
+  },
+  "classification": {
+    "page_count": 1,
+    "route": "paddleocr",
+    "pages": [
+      {
+        "page_number": 1,
+        "char_count": 0,
+        "image_coverage": 0.9999,
+        "classification": "scanned"
+      }
+    ]
+  },
+  "items": [],
+  "summary": {
+    "items_sum": null,
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  },
+  "validation": {
+    "quantity_rate_check": [],
+    "subtotal_check": null,
+    "gst_check": null,
+    "grand_total_check": null,
+    "warnings": [
+      "Page 1: no BOQ table header detected.",
+      "No BOQ items were extracted."
+    ]
+  },
+  "error": null
+}

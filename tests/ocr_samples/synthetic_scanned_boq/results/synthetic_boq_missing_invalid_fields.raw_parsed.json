@@ -1,0 +1,621 @@
+{
+  "document_type": "BOQ",
+  "source_file": "synthetic_boq_missing_invalid_fields.pdf",
+  "page_count": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "item_count": 4,
+      "column_count": 7,
+      "warning_count": 0
+    }
+  ],
+  "item_count": 4,
+  "items": [
+    {
+      "page_number": 1,
+      "row_index": 6,
+      "item": "1.1",
+      "description": "Excavation in soil (missing quantity test)",
+      "grade": "IS 1200",
+      "unit": "Cum",
+      "quantity": null,
+      "rate": "450.00",
+      "amount": "54000.00",
+      "calculated_amount": null,
+      "amount_difference": null,
+      "amount_valid": null,
+      "average_ocr_confidence": 0.997392,
+      "heuristic_flags": [
+        "missing_quantity",
+        "wrapped_continuation"
+      ],
+      "needs_review": true,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 11,
+            "page_number": 1,
+            "text": "1.1",
+            "confidence": 0.999559,
+            "bbox": [
+              135.0,
+              704.0,
+              205.0,
+              758.0
+            ],
+            "row_index": 6,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 12,
+            "page_number": 1,
+            "text": "Excavation in soil (missing",
+            "confidence": 0.999959,
+            "bbox": [
+              300.0,
+              711.0,
+              745.0,
+              755.0
+            ],
+            "row_index": 6,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 17,
+            "page_number": 1,
+            "text": "quantity test)",
+            "confidence": 0.999948,
+            "bbox": [
+              299.0,
+              762.0,
+              520.0,
+              811.0
+            ],
+            "row_index": 6,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 13,
+            "page_number": 1,
+            "text": "IS 1200",
+            "confidence": 0.984973,
+            "bbox": [
+              1076.0,
+              705.0,
+              1217.0,
+              756.0
+            ],
+            "row_index": 6,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 14,
+            "page_number": 1,
+            "text": "Cum",
+            "confidence": 0.999987,
+            "bbox": [
+              1323.0,
+              703.0,
+              1422.0,
+              760.0
+            ],
+            "row_index": 6,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [],
+        "rate": [
+          {
+            "region_id": 15,
+            "page_number": 1,
+            "text": "450.00",
+            "confidence": 0.999999,
+            "bbox": [
+              1895.0,
+              706.0,
+              2023.0,
+              756.0
+            ],
+            "row_index": 6,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 16,
+            "page_number": 1,
+            "text": "54000.00",
+            "confidence": 0.997321,
+            "bbox": [
+              2168.0,
+              708.0,
+              2334.0,
+              753.0
+            ],
+            "row_index": 6,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    },
+    {
+      "page_number": 1,
+      "row_index": 8,
+      "item": "1.2",
+      "description": "PCC bedding (missing rate test)",
+      "grade": "M15",
+      "unit": "Cum",
+      "quantity": "20.00",
+      "rate": null,
+      "amount": "104000.00",
+      "calculated_amount": null,
+      "amount_difference": null,
+      "amount_valid": null,
+      "average_ocr_confidence": 0.999962,
+      "heuristic_flags": [
+        "missing_rate"
+      ],
+      "needs_review": true,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 18,
+            "page_number": 1,
+            "text": "1.2",
+            "confidence": 0.999889,
+            "bbox": [
+              135.0,
+              854.0,
+              207.0,
+              907.0
+            ],
+            "row_index": 8,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 19,
+            "page_number": 1,
+            "text": "PCC bedding (missing rate test)",
+            "confidence": 0.999906,
+            "bbox": [
+              299.0,
+              856.0,
+              836.0,
+              906.0
+            ],
+            "row_index": 8,
+            "column": "description",
+            "heuristic_flags": []
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 20,
+            "page_number": 1,
+            "text": "M15",
+            "confidence": 0.999986,
+            "bbox": [
+              1074.0,
+              855.0,
+              1163.0,
+              906.0
+            ],
+            "row_index": 8,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 21,
+            "page_number": 1,
+            "text": "Cum",
+            "confidence": 0.999993,
+            "bbox": [
+              1322.0,
+              851.0,
+              1422.0,
+              912.0
+            ],
+            "row_index": 8,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 22,
+            "page_number": 1,
+            "text": "20.00",
+            "confidence": 0.999999,
+            "bbox": [
+              1623.0,
+              854.0,
+              1732.0,
+              907.0
+            ],
+            "row_index": 8,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [],
+        "amount": [
+          {
+            "region_id": 23,
+            "page_number": 1,
+            "text": "104000.00",
+            "confidence": 0.999996,
+            "bbox": [
+              2150.0,
+              858.0,
+              2333.0,
+              903.0
+            ],
+            "row_index": 8,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    },
+    {
+      "page_number": 1,
+      "row_index": 9,
+      "item": "1.3",
+      "description": "RCC slab casting (invalid numeric rate test)",
+      "grade": "M25",
+      "unit": "Cum",
+      "quantity": "10.00",
+      "rate": null,
+      "amount": "78500.00",
+      "calculated_amount": null,
+      "amount_difference": null,
+      "amount_valid": null,
+      "average_ocr_confidence": 0.999747,
+      "heuristic_flags": [
+        "invalid_number_rate",
+        "wrapped_continuation"
+      ],
+      "needs_review": true,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 24,
+            "page_number": 1,
+            "text": "1.3",
+            "confidence": 0.999957,
+            "bbox": [
+              135.0,
+              955.0,
+              207.0,
+              1008.0
+            ],
+            "row_index": 9,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 25,
+            "page_number": 1,
+            "text": "RCC slab casting (invalid numeric",
+            "confidence": 0.998312,
+            "bbox": [
+              300.0,
+              960.0,
+              869.0,
+              1004.0
+            ],
+            "row_index": 9,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 31,
+            "page_number": 1,
+            "text": "rate test)",
+            "confidence": 0.999764,
+            "bbox": [
+              295.0,
+              1012.0,
+              455.0,
+              1061.0
+            ],
+            "row_index": 9,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 26,
+            "page_number": 1,
+            "text": "M25",
+            "confidence": 0.999983,
+            "bbox": [
+              1074.0,
+              956.0,
+              1162.0,
+              1006.0
+            ],
+            "row_index": 9,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 27,
+            "page_number": 1,
+            "text": "Cum",
+            "confidence": 0.999985,
+            "bbox": [
+              1324.0,
+              955.0,
+              1420.0,
+              1010.0
+            ],
+            "row_index": 9,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 28,
+            "page_number": 1,
+            "text": "10.00",
+            "confidence": 0.999998,
+            "bbox": [
+              1623.0,
+              954.0,
+              1732.0,
+              1008.0
+            ],
+            "row_index": 9,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [
+          {
+            "region_id": 29,
+            "page_number": 1,
+            "text": "TBD",
+            "confidence": 0.999981,
+            "bbox": [
+              1932.0,
+              954.0,
+              2024.0,
+              1007.0
+            ],
+            "row_index": 9,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 30,
+            "page_number": 1,
+            "text": "78500.00",
+            "confidence": 0.999998,
+            "bbox": [
+              2167.0,
+              959.0,
+              2333.0,
+              1004.0
+            ],
+            "row_index": 9,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    },
+    {
+      "page_number": 1,
+      "row_index": 11,
+      "item": "1.4",
+      "description": "Shuttering and centering (valid control row)",
+      "grade": "IS 14687",
+      "unit": "Sqm",
+      "quantity": "100.00",
+      "rate": "320.00",
+      "amount": "32000.00",
+      "calculated_amount": "32000.00",
+      "amount_difference": "0.00",
+      "amount_valid": true,
+      "average_ocr_confidence": 0.99691,
+      "heuristic_flags": [
+        "wrapped_continuation"
+      ],
+      "needs_review": false,
+      "provenance": {
+        "item": [
+          {
+            "region_id": 32,
+            "page_number": 1,
+            "text": "1.4",
+            "confidence": 0.999987,
+            "bbox": [
+              135.0,
+              1106.0,
+              208.0,
+              1158.0
+            ],
+            "row_index": 11,
+            "column": "item",
+            "heuristic_flags": []
+          }
+        ],
+        "description": [
+          {
+            "region_id": 33,
+            "page_number": 1,
+            "text": "Shuttering and centering (valid",
+            "confidence": 0.999937,
+            "bbox": [
+              301.0,
+              1112.0,
+              814.0,
+              1152.0
+            ],
+            "row_index": 11,
+            "column": "description",
+            "heuristic_flags": []
+          },
+          {
+            "region_id": 39,
+            "page_number": 1,
+            "text": "control row)",
+            "confidence": 0.976696,
+            "bbox": [
+              298.0,
+              1163.0,
+              501.0,
+              1208.0
+            ],
+            "row_index": 11,
+            "column": "description",
+            "heuristic_flags": [
+              "wrapped_continuation"
+            ]
+          }
+        ],
+        "grade": [
+          {
+            "region_id": 34,
+            "page_number": 1,
+            "text": "IS 14687",
+            "confidence": 0.998737,
+            "bbox": [
+              1076.0,
+              1107.0,
+              1239.0,
+              1155.0
+            ],
+            "row_index": 11,
+            "column": "grade",
+            "heuristic_flags": []
+          }
+        ],
+        "unit": [
+          {
+            "region_id": 35,
+            "page_number": 1,
+            "text": "Sqm",
+            "confidence": 0.999934,
+            "bbox": [
+              1322.0,
+              1102.0,
+              1419.0,
+              1165.0
+            ],
+            "row_index": 11,
+            "column": "unit",
+            "heuristic_flags": []
+          }
+        ],
+        "quantity": [
+          {
+            "region_id": 36,
+            "page_number": 1,
+            "text": "100.00",
+            "confidence": 0.999997,
+            "bbox": [
+              1606.0,
+              1108.0,
+              1731.0,
+              1156.0
+            ],
+            "row_index": 11,
+            "column": "quantity",
+            "heuristic_flags": []
+          }
+        ],
+        "rate": [
+          {
+            "region_id": 37,
+            "page_number": 1,
+            "text": "320.00",
+            "confidence": 0.999999,
+            "bbox": [
+              1895.0,
+              1107.0,
+              2023.0,
+              1156.0
+            ],
+            "row_index": 11,
+            "column": "rate",
+            "heuristic_flags": []
+          }
+        ],
+        "amount": [
+          {
+            "region_id": 38,
+            "page_number": 1,
+            "text": "32000.00",
+            "confidence": 0.999996,
+            "bbox": [
+              2167.0,
+              1109.0,
+              2333.0,
+              1153.0
+            ],
+            "row_index": 11,
+            "column": "amount",
+            "heuristic_flags": []
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "items_sum": "268500.00",
+    "subtotal": null,
+    "subtotal_valid": null,
+    "gst_rate_pct": null,
+    "expected_gst_amount": null,
+    "gst_amount": null,
+    "gst_valid": null,
+    "expected_grand_total": null,
+    "grand_total": null,
+    "grand_total_valid": null,
+    "provenance": {}
+  },
+  "warnings": [],
+  "_worker_meta": {
+    "executable": "C:\\Internship learning\\SiteSyncAI\\.venv-paddleocr\\Scripts\\python.exe",
+    "paddle_version": "3.2.0",
+    "cuda_compiled": false,
+    "cv2_version": "4.10.0",
+    "paddlex_version": "3.8.0",
+    "torch_imported": false,
+    "docling_imported": false,
+    "raw_region_count": 40
+  }
+}

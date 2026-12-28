@@ -11,6 +11,7 @@ from sqlalchemy import (
     ForeignKey,
     String,
     Text,
+    UniqueConstraint,
     func,
 )
 from sqlalchemy.dialects.postgresql import UUID
@@ -30,10 +31,14 @@ class ProjectFileType(str, Enum):
     BIM = "bim"
     AI_RESULT = "ai_result"
     REPORT = "report"
+    DOCUMENT = "document"
 
 
 class ProjectFile(Base):
     __tablename__ = "project_files"
+    __table_args__ = (
+        UniqueConstraint("id", "project_id", name="uq_project_files_id_project"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),

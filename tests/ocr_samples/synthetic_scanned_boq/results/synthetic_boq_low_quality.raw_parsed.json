@@ -1,0 +1,41 @@
+{
+  "document_type": "BOQ",
+  "source_file": "synthetic_boq_low_quality.pdf",
+  "page_count": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "item_count": 0,
+      "column_count": 0,
+      "warning_count": 1
+    }
+  ],
+  "item_count": 0,
+  "items": [],
+  "summary": {
+    "items_sum": null,
+    "subtotal": null,
+    "subtotal_valid": null,
+    "gst_rate_pct": null,
+    "expected_gst_amount": null,
+    "gst_amount": null,
+    "gst_valid": null,
+    "expected_grand_total": null,
+    "grand_total": null,
+    "grand_total_valid": null,
+    "provenance": {}
+  },
+  "warnings": [
+    "Page 1: no BOQ table header detected."
+  ],
+  "_worker_meta": {
+    "executable": "C:\\Internship learning\\SiteSyncAI\\.venv-paddleocr\\Scripts\\python.exe",
+    "paddle_version": "3.2.0",
+    "cuda_compiled": false,
+    "cv2_version": "4.10.0",
+    "paddlex_version": "3.8.0",
+    "torch_imported": false,
+    "docling_imported": false,
+    "raw_region_count": 56
+  }
+}

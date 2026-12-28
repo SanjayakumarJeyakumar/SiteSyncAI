@@ -1,0 +1,67 @@
+{
+  "is_synthetic": true,
+  "fixture_label": "synthetic_boq_missing_invalid_fields",
+  "note": "Synthetic rasterized edge-case fixture — NOT a genuine real-world scanned document.",
+  "expected_route": "paddleocr",
+  "expected_item_count": 4,
+  "items": [
+    {
+      "item": "1.1",
+      "description": "Excavation in soil (missing quantity test)",
+      "grade": "IS 1200",
+      "unit": "Cum",
+      "quantity": null,
+      "rate": "450.00",
+      "amount": "54000.00"
+    },
+    {
+      "item": "1.2",
+      "description": "PCC bedding (missing rate test)",
+      "grade": "M15",
+      "unit": "Cum",
+      "quantity": "20.00",
+      "rate": null,
+      "amount": "104000.00"
+    },
+    {
+      "item": "1.3",
+      "description": "RCC slab casting (invalid numeric rate test)",
+      "grade": "M25",
+      "unit": "Cum",
+      "quantity": "10.00",
+      "rate": "TBD",
+      "amount": "78500.00"
+    },
+    {
+      "item": "1.4",
+      "description": "Shuttering and centering (valid control row)",
+      "grade": "IS 14687",
+      "unit": "Sqm",
+      "quantity": "100.00",
+      "rate": "320.00",
+      "amount": "32000.00"
+    }
+  ],
+  "expected_null_fields": {
+    "1.1": [
+      "quantity"
+    ],
+    "1.2": [
+      "rate"
+    ],
+    "1.3": [
+      "rate"
+    ]
+  },
+  "expected_needs_review_items": [
+    "1.1",
+    "1.2",
+    "1.3"
+  ],
+  "summary": {
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  }
+}

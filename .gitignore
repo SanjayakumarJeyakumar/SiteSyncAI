@@ -60,6 +60,9 @@ huggingface_cache/
 datasets/drone_images/
 datasets/site_images/
 datasets/bim_models/
+datasets/bim_samples/
+datasets/ocr_validation/raw/
+datasets/ocr_validation/sanitized/
 
 # ==========================================
 # Generated outputs

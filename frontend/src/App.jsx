@@ -26,6 +26,7 @@ import { ProjectsPage } from './pages/ProjectsPage.jsx'
 import { ProjectWorkspace } from './pages/ProjectWorkspace.jsx'
 import { InspectionsPage } from './pages/InspectionsPage.jsx'
 import { SiteMapPage } from './pages/SiteMapPage.jsx'
+import { DocumentsModulePage } from './pages/DocumentsPage.jsx'
 import { PlannedPage } from './pages/PlannedPages.jsx'
 
 const PLANNED_PAGES = new Set([
@@ -33,7 +34,6 @@ const PLANNED_PAGES = new Set([
   'warehouses',
   'routes',
   'team',
-  'documents',
   'settings',
 ])
 
@@ -424,6 +424,7 @@ export default function App() {
             <ProjectWorkspace
               key={selectedProject.id}
               project={selectedProject}
+              user={user}
               images={images}
               zones={zones}
               zonesLoading={zonesLoading}
@@ -439,6 +440,7 @@ export default function App() {
               }
               onDeleteZone={(zoneId) => handleDeleteZone(selectedProject.id, zoneId)}
               onRefreshContext={() => loadProjectContext(selectedProject.id)}
+              onNotice={setNotice}
               onBack={() => setActivePage('projects')}
             />
           )}
@@ -478,6 +480,17 @@ export default function App() {
               inspections={inspections}
               initialSelectedId={mapSeed}
               onOpenInspection={handleOpenInspection}
+            />
+          )}
+
+          {activePage === 'documents' && (
+            <DocumentsModulePage
+              projects={projects}
+              selectedProject={selectedProject}
+              onSelectProject={handleSelectProject}
+              user={user}
+              onNotice={setNotice}
+              onGoToProjects={() => setActivePage('projects')}
             />
           )}
 

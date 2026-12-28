@@ -1,0 +1,220 @@
+{
+  "experiments": [
+    {
+      "mode": "A_warm_same_shape",
+      "enable_mkldnn": true,
+      "init_s": 2.383,
+      "total_s": 183.07,
+      "succeeded_pages": 4,
+      "failed_pages": 0,
+      "peak_rss_mb": 1280.5,
+      "pages": [
+        {
+          "label": "clean_1",
+          "shape": [
+            3509,
+            2480
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 43.185
+        },
+        {
+          "label": "clean_2",
+          "shape": [
+            3509,
+            2480
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 47.593
+        },
+        {
+          "label": "clean_3",
+          "shape": [
+            3509,
+            2480
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 44.341
+        },
+        {
+          "label": "clean_4",
+          "shape": [
+            3509,
+            2480
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 45.267
+        }
+      ]
+    },
+    {
+      "mode": "B_warm_varying_shape",
+      "enable_mkldnn": true,
+      "init_s": 2.505,
+      "total_s": 138.523,
+      "succeeded_pages": 1,
+      "failed_pages": 3,
+      "peak_rss_mb": 2633.3,
+      "pages": [
+        {
+          "label": "rot_+1.0",
+          "shape": [
+            3597,
+            2604
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 45.817
+        },
+        {
+          "label": "rot_+2.0",
+          "shape": [
+            3683,
+            2725
+          ],
+          "ok": false,
+          "error": "RuntimeError: Unknown exception",
+          "infer_s": 27.238
+        },
+        {
+          "label": "rot_+3.5",
+          "shape": [
+            3812,
+            2908
+          ],
+          "ok": false,
+          "error": "RuntimeError: Unknown exception",
+          "infer_s": 31.458
+        },
+        {
+          "label": "rot_+5.0",
+          "shape": [
+            3940,
+            3090
+          ],
+          "ok": false,
+          "error": "RuntimeError: Unknown exception",
+          "infer_s": 31.099
+        }
+      ]
+    },
+    {
+      "mode": "D_warm_varying_mkldnn_off",
+      "enable_mkldnn": false,
+      "init_s": 2.142,
+      "total_s": 518.355,
+      "succeeded_pages": 4,
+      "failed_pages": 0,
+      "peak_rss_mb": 644.3,
+      "pages": [
+        {
+          "label": "rot_+1.0",
+          "shape": [
+            3597,
+            2604
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 95.361
+        },
+        {
+          "label": "rot_+2.0",
+          "shape": [
+            3683,
+            2725
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 100.784
+        },
+        {
+          "label": "rot_+3.5",
+          "shape": [
+            3812,
+            2908
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 128.987
+        },
+        {
+          "label": "rot_+5.0",
+          "shape": [
+            3940,
+            3090
+          ],
+          "ok": true,
+          "regions": 58,
+          "infer_s": 190.622
+        }
+      ]
+    },
+    {
+      "mode": "C_fresh_per_page",
+      "enable_mkldnn": true,
+      "init_s_total": 9.429,
+      "total_s": 230.04,
+      "succeeded_pages": 4,
+      "failed_pages": 0,
+      "peak_rss_mb": 1434.8,
+      "pages": [
+        {
+          "label": "rot_+1.0",
+          "shape": [
+            3597,
+            2604
+          ],
+          "ok": true,
+          "regions": 58,
+          "init_s": 2.92,
+          "infer_s": 47.613,
+          "total_s": 50.598,
+          "rss_mb": 1324.8
+        },
+        {
+          "label": "rot_+2.0",
+          "shape": [
+            3683,
+            2725
+          ],
+          "ok": true,
+          "regions": 58,
+          "init_s": 1.976,
+          "infer_s": 50.712,
+          "total_s": 52.794,
+          "rss_mb": 1360.4
+        },
+        {
+          "label": "rot_+3.5",
+          "shape": [
+            3812,
+            2908
+          ],
+          "ok": true,
+          "regions": 58,
+          "init_s": 2.163,
+          "infer_s": 52.069,
+          "total_s": 54.301,
+          "rss_mb": 1380.4
+        },
+        {
+          "label": "rot_+5.0",
+          "shape": [
+            3940,
+            3090
+          ],
+          "ok": true,
+          "regions": 58,
+          "init_s": 2.37,
+          "infer_s": 56.215,
+          "total_s": 58.679,
+          "rss_mb": 1434.8
+        }
+      ]
+    }
+  ]
+}

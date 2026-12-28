@@ -1,0 +1,420 @@
+{
+  "do_ocr": false,
+  "overall_items": [
+    16,
+    16
+  ],
+  "overall_fields": {
+    "item": [
+      16,
+      16
+    ],
+    "description": [
+      16,
+      16
+    ],
+    "grade": [
+      16,
+      16
+    ],
+    "unit": [
+      16,
+      16
+    ],
+    "quantity": [
+      16,
+      16
+    ],
+    "rate": [
+      16,
+      16
+    ],
+    "amount": [
+      16,
+      16
+    ]
+  },
+  "overall_summary": [
+    0,
+    4
+  ],
+  "documents": [
+    {
+      "document_id": "DOC_A",
+      "pdf": "doc_a_different_layout.pdf",
+      "status": "ConversionStatus.SUCCESS",
+      "duration_seconds": 5.017,
+      "page_count": 1,
+      "table_count": 1,
+      "table_shapes": [
+        {
+          "table_index": 1,
+          "rows": 6,
+          "cols": 7,
+          "pages": [
+            1
+          ],
+          "has_bbox": true
+        }
+      ],
+      "items_detected": [
+        5,
+        5
+      ],
+      "fields": {
+        "item": [
+          5,
+          5
+        ],
+        "description": [
+          5,
+          5
+        ],
+        "grade": [
+          5,
+          5
+        ],
+        "unit": [
+          5,
+          5
+        ],
+        "quantity": [
+          5,
+          5
+        ],
+        "rate": [
+          5,
+          5
+        ],
+        "amount": [
+          5,
+          5
+        ]
+      },
+      "summary_matched": [
+        0,
+        0
+      ],
+      "financial_validation": {
+        "item_checks": [
+          {
+            "item": "01.01",
+            "calculated_amount": "143010.00",
+            "extracted_amount": "143010.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "01.02",
+            "calculated_amount": "175797.50",
+            "extracted_amount": "175797.50",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "01.03",
+            "calculated_amount": "468000.00",
+            "extracted_amount": "468000.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "01.04",
+            "calculated_amount": "231525.00",
+            "extracted_amount": "231525.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "01.05",
+            "calculated_amount": "307700.00",
+            "extracted_amount": "307700.00",
+            "difference": "0.00",
+            "valid": true
+          }
+        ],
+        "items_sum": "1326032.50",
+        "subtotal": null,
+        "subtotal_valid": null,
+        "gst_rate_pct": null,
+        "expected_gst_amount": null,
+        "gst_amount": null,
+        "gst_valid": null,
+        "expected_grand_total": null,
+        "grand_total": null,
+        "grand_total_valid": null
+      },
+      "mismatches": [],
+      "unparsed_summary_texts_sample": [],
+      "errors": []
+    },
+    {
+      "document_id": "DOC_B",
+      "pdf": "doc_b_complex_descriptions.pdf",
+      "status": "ConversionStatus.SUCCESS",
+      "duration_seconds": 1.563,
+      "page_count": 1,
+      "table_count": 1,
+      "table_shapes": [
+        {
+          "table_index": 1,
+          "rows": 6,
+          "cols": 7,
+          "pages": [
+            1
+          ],
+          "has_bbox": true
+        }
+      ],
+      "items_detected": [
+        5,
+        5
+      ],
+      "fields": {
+        "item": [
+          5,
+          5
+        ],
+        "description": [
+          5,
+          5
+        ],
+        "grade": [
+          5,
+          5
+        ],
+        "unit": [
+          5,
+          5
+        ],
+        "quantity": [
+          5,
+          5
+        ],
+        "rate": [
+          5,
+          5
+        ],
+        "amount": [
+          5,
+          5
+        ]
+      },
+      "summary_matched": [
+        0,
+        0
+      ],
+      "financial_validation": {
+        "item_checks": [
+          {
+            "item": "02.01",
+            "calculated_amount": "1669500.00",
+            "extracted_amount": "1669500.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "02.02",
+            "calculated_amount": "118400.00",
+            "extracted_amount": "118400.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "02.03",
+            "calculated_amount": "585900.00",
+            "extracted_amount": "585900.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "02.04",
+            "calculated_amount": "135000.00",
+            "extracted_amount": "135000.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "02.05",
+            "calculated_amount": "100800.00",
+            "extracted_amount": "100800.00",
+            "difference": "0.00",
+            "valid": true
+          }
+        ],
+        "items_sum": "2609600.00",
+        "subtotal": null,
+        "subtotal_valid": null,
+        "gst_rate_pct": null,
+        "expected_gst_amount": null,
+        "gst_amount": null,
+        "gst_valid": null,
+        "expected_grand_total": null,
+        "grand_total": null,
+        "grand_total_valid": null
+      },
+      "mismatches": [],
+      "unparsed_summary_texts_sample": [],
+      "errors": []
+    },
+    {
+      "document_id": "DOC_C",
+      "pdf": "doc_c_multipage_boq.pdf",
+      "status": "ConversionStatus.SUCCESS",
+      "duration_seconds": 2.164,
+      "page_count": 2,
+      "table_count": 2,
+      "table_shapes": [
+        {
+          "table_index": 1,
+          "rows": 4,
+          "cols": 7,
+          "pages": [
+            1
+          ],
+          "has_bbox": true
+        },
+        {
+          "table_index": 2,
+          "rows": 4,
+          "cols": 7,
+          "pages": [
+            2
+          ],
+          "has_bbox": true
+        }
+      ],
+      "items_detected": [
+        6,
+        6
+      ],
+      "fields": {
+        "item": [
+          6,
+          6
+        ],
+        "description": [
+          6,
+          6
+        ],
+        "grade": [
+          6,
+          6
+        ],
+        "unit": [
+          6,
+          6
+        ],
+        "quantity": [
+          6,
+          6
+        ],
+        "rate": [
+          6,
+          6
+        ],
+        "amount": [
+          6,
+          6
+        ]
+      },
+      "summary_matched": [
+        0,
+        4
+      ],
+      "financial_validation": {
+        "item_checks": [
+          {
+            "item": "04.01",
+            "calculated_amount": "391000.00",
+            "extracted_amount": "391000.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "04.02",
+            "calculated_amount": "204800.00",
+            "extracted_amount": "204800.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "04.03",
+            "calculated_amount": "168100.00",
+            "extracted_amount": "168100.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "04.04",
+            "calculated_amount": "368000.00",
+            "extracted_amount": "368000.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "04.05",
+            "calculated_amount": "116400.00",
+            "extracted_amount": "116400.00",
+            "difference": "0.00",
+            "valid": true
+          },
+          {
+            "item": "04.06",
+            "calculated_amount": "161700.00",
+            "extracted_amount": "161700.00",
+            "difference": "0.00",
+            "valid": true
+          }
+        ],
+        "items_sum": "1410000.00",
+        "subtotal": null,
+        "subtotal_valid": null,
+        "gst_rate_pct": null,
+        "expected_gst_amount": null,
+        "gst_amount": null,
+        "gst_valid": null,
+        "expected_grand_total": null,
+        "grand_total": null,
+        "grand_total_valid": null
+      },
+      "mismatches": [
+        {
+          "item": "SUMMARY",
+          "field": "subtotal",
+          "expected": "1410000.00",
+          "actual": null
+        },
+        {
+          "item": "SUMMARY",
+          "field": "gst_rate_pct",
+          "expected": "12",
+          "actual": null
+        },
+        {
+          "item": "SUMMARY",
+          "field": "gst_amount",
+          "expected": "169200.00",
+          "actual": null
+        },
+        {
+          "item": "SUMMARY",
+          "field": "grand_total",
+          "expected": "1579200.00",
+          "actual": null
+        }
+      ],
+      "unparsed_summary_texts_sample": [
+        "Section 04 · Finishing (Continued)",
+        "Commercial Summary",
+        "Subtotal",
+        "1,410,000.00",
+        "GST (12%)",
+        "169,200.00",
+        "Grand Total",
+        "1,579,200.00"
+      ],
+      "errors": []
+    }
+  ]
+}

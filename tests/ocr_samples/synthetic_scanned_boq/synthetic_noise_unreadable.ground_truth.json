@@ -1,0 +1,7 @@
+{
+  "is_synthetic": true,
+  "fixture_label": "synthetic_noise_unreadable",
+  "expected_route": "paddleocr",
+  "expected_extraction_status": "EMPTY_EXTRACTION",
+  "expected_item_count": 0
+}
