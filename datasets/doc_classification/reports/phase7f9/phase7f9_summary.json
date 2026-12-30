@@ -1,0 +1,176 @@
+{
+  "classifier_version": "rules-v2.0.0",
+  "pilots": {
+    "pdf_1_tender": {
+      "pages": 22,
+      "dist": {
+        "UNKNOWN": 20,
+        "MEP": 1,
+        "BOQ": 1
+      },
+      "boq_subtypes": {
+        "BOQ_REFERENCE": 6,
+        "BOQ_PREAMBLE": 1
+      },
+      "non_unknown": [
+        [
+          2,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          1.5,
+          "insufficient_evidence"
+        ],
+        [
+          10,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          3.0,
+          "insufficient_evidence"
+        ],
+        [
+          11,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          3.0,
+          "insufficient_evidence"
+        ],
+        [
+          15,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          3.0,
+          "insufficient_evidence"
+        ],
+        [
+          16,
+          "MEP",
+          "BOQ_REFERENCE",
+          6.0,
+          "rules_threshold_met"
+        ],
+        [
+          21,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          3.0,
+          "insufficient_evidence"
+        ],
+        [
+          22,
+          "BOQ",
+          "BOQ_PREAMBLE",
+          9.5,
+          "rules_threshold_met"
+        ]
+      ]
+    },
+    "quotation": {
+      "pages": 3,
+      "dist": {
+        "QUOTATION": 2,
+        "UNKNOWN": 1
+      },
+      "boq_subtypes": {},
+      "non_unknown": [
+        [
+          1,
+          "QUOTATION",
+          null,
+          7.5,
+          "rules_threshold_met"
+        ],
+        [
+          2,
+          "QUOTATION",
+          null,
+          10.0,
+          "rules_threshold_met"
+        ]
+      ]
+    },
+    "tezpur_bid": {
+      "pages": 61,
+      "dist": {
+        "UNKNOWN": 58,
+        "NEEDS_REVIEW": 1,
+        "PAYMENT_CERTIFICATE": 2
+      },
+      "boq_subtypes": {
+        "BOQ_PREAMBLE": 1,
+        "BOQ_REFERENCE": 7
+      },
+      "non_unknown": [
+        [
+          11,
+          "NEEDS_REVIEW",
+          "BOQ_PREAMBLE",
+          9.5,
+          "mixed_purpose_boq_preamble"
+        ],
+        [
+          18,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          2.5,
+          "insufficient_evidence"
+        ],
+        [
+          20,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          1.5,
+          "insufficient_evidence"
+        ],
+        [
+          21,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          3.0,
+          "insufficient_evidence"
+        ],
+        [
+          26,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          2.0,
+          "insufficient_evidence"
+        ],
+        [
+          27,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          2.0,
+          "insufficient_evidence"
+        ],
+        [
+          38,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          3.0,
+          "insufficient_evidence"
+        ],
+        [
+          52,
+          "PAYMENT_CERTIFICATE",
+          null,
+          17.5,
+          "rules_threshold_met"
+        ],
+        [
+          54,
+          "PAYMENT_CERTIFICATE",
+          null,
+          20.0,
+          "rules_threshold_met"
+        ],
+        [
+          61,
+          "UNKNOWN",
+          "BOQ_REFERENCE",
+          3.0,
+          "insufficient_evidence"
+        ]
+      ]
+    }
+  }
+}

@@ -24,6 +24,7 @@ from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile, status
+from fastapi.responses import FileResponse
 from sqlalchemy import Engine, func, select
 from sqlalchemy.exc import DataError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
@@ -39,6 +40,7 @@ from backend.models.boq import (
 from backend.models.document import (
     Document,
     DocumentCategory,
+    DocumentPage,
     DocumentProcessingJob,
     DocumentProcessingJobStatus,
     DocumentVersion,
@@ -57,9 +59,11 @@ from backend.schemas.document import (
     DocumentDetailResponse,
     DocumentJobStatusResponse,
     DocumentListItemResponse,
+    DocumentPageContentResponse,
     DocumentUploadResponse,
     DocumentVersionSummaryResponse,
     PageProcessingSummaryResponse,
+    PaginatedDocumentPagesResponse,
     PaginatedDocumentsResponse,
 )
 from backend.services.project_service import (
@@ -950,4 +954,214 @@ async def get_document_boq(
             if summary is not None
             else None
         ),
+    )
+
+
+def _sanitize_download_filename(raw_name: str | None) -> str:
+    """Build a header-safe PDF filename free of separators, quotes, or control chars."""
+    candidate = Path(raw_name or "document.pdf").name
+    cleaned = re.sub(r'[\x00-\x1f\x7f"\\/;:]', "_", candidate).strip()
+    if not cleaned:
+        cleaned = "document.pdf"
+    if not cleaned.lower().endswith(".pdf"):
+        cleaned = f"{cleaned}.pdf"
+    return cleaned[:200]
+
+
+async def _resolve_authorized_version(
+    db: AsyncSession,
+    *,
+    doc: Document,
+    version_id: UUID | None,
+) -> DocumentVersion:
+    if version_id is not None:
+        version = (
+            await db.execute(
+                select(DocumentVersion).where(
+                    DocumentVersion.id == version_id,
+                    DocumentVersion.document_id == doc.id,
+                    DocumentVersion.project_id == doc.project_id,
+                )
+            )
+        ).scalar_one_or_none()
+        if version is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Document version not found.",
+            )
+        return version
+    version = await _get_current_version(db, doc.id)
+    if version is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document version not found.",
+        )
+    return version
+
+
+# --------------------------------------------------
+# 7. ORIGINAL PDF FILE API (PHASE 8A)
+# --------------------------------------------------
+
+@router.get("/documents/{document_id}/file")
+async def get_document_file(
+    document_id: UUID,
+    version_id: UUID | None = Query(None),
+    download: bool = Query(False),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    doc = await _get_document_and_authorize(db, document_id, current_user.id, PROJECT_READ_ROLES)
+    version = await _resolve_authorized_version(db, doc=doc, version_id=version_id)
+
+    project_file = (
+        await db.execute(
+            select(ProjectFile).where(
+                ProjectFile.id == version.project_file_id,
+                ProjectFile.project_id == doc.project_id,
+            )
+        )
+    ).scalar_one_or_none()
+    if project_file is None or not project_file.storage_path:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document file not found.",
+        )
+
+    upload_root = UPLOAD_DIR.resolve()
+    try:
+        resolved_path = Path(project_file.storage_path).resolve()
+        is_inside_root = resolved_path.is_relative_to(upload_root)
+    except Exception:
+        is_inside_root = False
+
+    if not is_inside_root or not resolved_path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document file not found.",
+        )
+
+    safe_name = _sanitize_download_filename(project_file.original_filename)
+    disposition = "attachment" if download else "inline"
+    return FileResponse(
+        path=str(resolved_path),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'{disposition}; filename="{safe_name}"',
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "private, no-store",
+        },
+    )
+
+
+# --------------------------------------------------
+# 8. GENERIC PAGE CONTENT API (PHASE 8B)
+# --------------------------------------------------
+
+@router.get(
+    "/documents/{document_id}/pages",
+    response_model=PaginatedDocumentPagesResponse,
+)
+async def list_document_pages(
+    document_id: UUID,
+    version_id: UUID | None = Query(None),
+    page_number: int | None = Query(None, ge=1),
+    limit: int = Query(10, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+    include_blocks: bool = Query(False),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    doc = await _get_document_and_authorize(db, document_id, current_user.id, PROJECT_READ_ROLES)
+    version = await _resolve_authorized_version(db, doc=doc, version_id=version_id)
+
+    base = select(DocumentPage).where(DocumentPage.document_version_id == version.id)
+    if page_number is not None:
+        base = base.where(DocumentPage.unit_index == page_number)
+
+    total = (
+        await db.execute(select(func.count()).select_from(base.subquery()))
+    ).scalar_one()
+
+    rows = (
+        await db.execute(
+            base.order_by(DocumentPage.unit_index.asc(), DocumentPage.id.asc())
+            .limit(limit)
+            .offset(offset)
+        )
+    ).scalars().all()
+
+    items: list[DocumentPageContentResponse] = []
+    for pg in rows:
+        meta = pg.metadata_json if isinstance(pg.metadata_json, dict) else {}
+        blocks_payload: list[dict[str, Any]] | None = None
+        if include_blocks:
+            raw_blocks = meta.get("text_blocks")
+            if isinstance(raw_blocks, list):
+                blocks_payload = [b for b in raw_blocks if isinstance(b, dict)]
+            else:
+                blocks_payload = []
+
+        items.append(
+            DocumentPageContentResponse(
+                id=pg.id,
+                document_id=doc.id,
+                version_id=version.id,
+                page_number=pg.unit_index,
+                unit_type=pg.unit_type,
+                unit_index=pg.unit_index,
+                unit_label=pg.unit_label,
+                raw_text=pg.raw_text,
+                extraction_method=pg.extraction_method,
+                extraction_confidence=pg.extraction_confidence,
+                tables_json=pg.tables_json,
+                page_width_pt=(
+                    float(meta["page_width_pt"])
+                    if isinstance(meta.get("page_width_pt"), (int, float))
+                    else None
+                ),
+                page_height_pt=(
+                    float(meta["page_height_pt"])
+                    if isinstance(meta.get("page_height_pt"), (int, float))
+                    else None
+                ),
+                orientation=(
+                    str(meta["orientation"])
+                    if isinstance(meta.get("orientation"), str)
+                    else None
+                ),
+                vector_path_count=(
+                    int(meta["vector_path_count"])
+                    if isinstance(meta.get("vector_path_count"), int)
+                    and not isinstance(meta.get("vector_path_count"), bool)
+                    else None
+                ),
+                image_coverage=(
+                    float(meta["image_coverage"])
+                    if isinstance(meta.get("image_coverage"), (int, float))
+                    and not isinstance(meta.get("image_coverage"), bool)
+                    else None
+                ),
+                text_blocks=blocks_payload,
+            )
+        )
+
+    ver_meta = version.metadata_json if isinstance(version.metadata_json, dict) else {}
+    outcome_code = (
+        ver_meta.get("outcome_code")
+        if isinstance(ver_meta.get("outcome_code"), str)
+        else None
+    )
+
+    return PaginatedDocumentPagesResponse(
+        document_id=doc.id,
+        version_id=version.id,
+        unit_count=version.unit_count,
+        processing_status=version.processing_status,
+        outcome_code=outcome_code,
+        items=items,
+        total=int(total),
+        limit=limit,
+        offset=offset,
+        include_blocks=include_blocks,
     )

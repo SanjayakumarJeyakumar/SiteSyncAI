@@ -37,6 +37,7 @@ from backend.models.document import (
     DocumentVersion,
     DocumentVersionStatus,
 )
+from backend.models.document_classification import PageClassification
 
 logger = logging.getLogger(__name__)
 
@@ -387,27 +388,114 @@ def _group_items_by_page(items: list[dict[str, Any]]) -> dict[int, list[dict[str
     return grouped
 
 
+def _resolve_page_extraction_method(raw_method: str | None, fallback_engine: str | None) -> DocumentExtractionMethod:
+    if raw_method == "ocr":
+        return DocumentExtractionMethod.OCR
+    if raw_method == "hybrid":
+        return DocumentExtractionMethod.HYBRID
+    if raw_method == "digital_text":
+        return DocumentExtractionMethod.DIGITAL_TEXT
+    if fallback_engine == "paddleocr":
+        return DocumentExtractionMethod.OCR
+    if fallback_engine == "hybrid":
+        return DocumentExtractionMethod.HYBRID
+    return DocumentExtractionMethod.DIGITAL_TEXT
+
+
 def build_document_pages_from_extraction(
     extraction_result: dict[str, Any],
     *,
     document_version_id: UUID,
 ) -> list[DocumentPage]:
-    """Build ``DocumentPage`` ORM objects from a normalized extraction result dictionary."""
+    """Build ``DocumentPage`` ORM objects from a normalized extraction result dictionary.
+
+    Prefers retained full-page records from ``extraction_result["pages"]`` (Phase 7B) so
+    non-BOQ pages keep their complete ``raw_text``, structured tables, layout metrics,
+    and render metadata. Falls back to BOQ-item-derived text for legacy payloads.
+    """
     doc_info = extraction_result.get("document") or {}
     engine = doc_info.get("extraction_engine")
     cls_pages = (extraction_result.get("classification") or {}).get("pages") or []
+    cls_by_num = {
+        int(p["page_number"]): p
+        for p in cls_pages
+        if isinstance(p.get("page_number"), int)
+    }
     val = extraction_result.get("validation") or {}
-    page_results = {int(p["page_number"]): p for p in (val.get("page_results") or []) if isinstance(p.get("page_number"), int)}
+    page_results = {
+        int(p["page_number"]): p
+        for p in (val.get("page_results") or [])
+        if isinstance(p.get("page_number"), int)
+    }
     items_by_page = _group_items_by_page(extraction_result.get("items") or [])
+    retained_pages = extraction_result.get("pages") or []
 
-    if engine == "docling":
-        method = DocumentExtractionMethod.DIGITAL_TEXT
-    elif engine == "paddleocr":
-        method = DocumentExtractionMethod.OCR
-    else:
-        method = DocumentExtractionMethod.DIGITAL_TEXT
+    if retained_pages:
+        pages_out: list[DocumentPage] = []
+        for pg in sorted(
+            (p for p in retained_pages if isinstance(p, dict) and isinstance(p.get("page_number"), int)),
+            key=lambda p: int(p["page_number"]),
+        ):
+            pnum = int(pg["page_number"])
+            if pnum < 1:
+                continue
+            cls_pg = cls_by_num.get(pnum) or {}
+            p_res = page_results.get(pnum, {})
+            p_items = items_by_page.get(pnum, [])
+            p_tables = pg.get("tables") or []
+            p_blocks = pg.get("text_blocks") or []
 
-    pages_out: list[DocumentPage] = []
+            tables_payload: dict[str, Any] | None = None
+            if p_tables and p_items:
+                tables_payload = {"tables": p_tables, "items": p_items}
+            elif p_tables:
+                tables_payload = {"tables": p_tables}
+            elif p_items:
+                tables_payload = {"items": p_items}
+
+            raw_conf = pg.get("ocr_confidence")
+            avg_conf = (
+                round(float(raw_conf), 6)
+                if isinstance(raw_conf, (int, float)) and 0.0 <= float(raw_conf) <= 1.0
+                else None
+            )
+            pages_out.append(
+                DocumentPage(
+                    document_version_id=document_version_id,
+                    unit_type=DocumentUnitType.PDF_PAGE,
+                    unit_index=pnum,
+                    unit_label=f"Page {pnum}",
+                    raw_text=pg.get("raw_text") or None,
+                    extraction_method=_resolve_page_extraction_method(pg.get("extraction_method"), engine),
+                    extraction_confidence=avg_conf,
+                    tables_json=tables_payload,
+                    metadata_json={
+                        "classification": cls_pg.get("classification"),
+                        "engine": pg.get("engine"),
+                        "status": pg.get("status"),
+                        "char_count": pg.get("char_count", cls_pg.get("char_count")),
+                        "image_coverage": pg.get("image_coverage", cls_pg.get("image_coverage")),
+                        "image_count": pg.get("image_count", cls_pg.get("image_count")),
+                        "vector_path_count": pg.get("vector_path_count", cls_pg.get("vector_path_count")),
+                        "page_width_pt": pg.get("page_width_pt", cls_pg.get("page_width_pt")),
+                        "page_height_pt": pg.get("page_height_pt", cls_pg.get("page_height_pt")),
+                        "orientation": pg.get("orientation", cls_pg.get("orientation")),
+                        "rotation_deg": pg.get("rotation_deg", cls_pg.get("rotation_deg")),
+                        "deskew": pg.get("deskew", cls_pg.get("deskew")),
+                        "render_metadata": pg.get("render_metadata"),
+                        "text_block_count": len(p_blocks),
+                        "text_blocks": p_blocks if p_blocks else None,
+                        "table_count": len(p_tables),
+                        "page_result": p_res or None,
+                        "error": pg.get("error"),
+                    },
+                )
+            )
+        return pages_out
+
+    # Legacy fallback when caller passes payloads without ``pages``.
+    method = _resolve_page_extraction_method(None, engine)
+    pages_out = []
     for cls_pg in cls_pages:
         pnum = cls_pg.get("page_number")
         if not isinstance(pnum, int) or pnum < 1:
@@ -758,22 +846,66 @@ async def persist_and_finalize_document_job(
         job_target = DocumentProcessingJobStatus.FAILED
         err_code = err_obj.get("code") or outcome_code
 
-    # Replace pages and persist immutable BOQ evidence atomically inside the same fenced tx.
+    # Upsert pages by (document_version_id, unit_type, unit_index) inside the same fenced tx.
+    # Preserves existing DocumentPage.id values so immutable page_classifications FK
+    # (ondelete=RESTRICT) never blocks safe same-version reprocessing.
     pages: list[DocumentPage] = []
     boq_extraction_id: UUID | None = None
     boq_item_count = 0
     if job_target is DocumentProcessingJobStatus.SUCCEEDED:
-        await session.execute(
-            delete(DocumentPage).where(DocumentPage.document_version_id == version.id)
-        )
-        await session.flush()
-        pages = build_document_pages_from_extraction(
+        existing_pages = (
+            await session.execute(
+                select(DocumentPage).where(DocumentPage.document_version_id == version.id)
+            )
+        ).scalars().all()
+        existing_by_key = {(p.unit_type, p.unit_index): p for p in existing_pages}
+
+        incoming_pages = build_document_pages_from_extraction(
             extraction_result,
             document_version_id=version.id,
         )
-        if pages:
-            session.add_all(pages)
-            await session.flush()
+        seen_keys: set[tuple[DocumentUnitType, int]] = set()
+        to_insert: list[DocumentPage] = []
+        for incoming in incoming_pages:
+            key = (incoming.unit_type, incoming.unit_index)
+            seen_keys.add(key)
+            existing = existing_by_key.get(key)
+            if existing is not None:
+                existing.unit_label = incoming.unit_label
+                existing.raw_text = incoming.raw_text
+                existing.extraction_method = incoming.extraction_method
+                existing.extraction_confidence = incoming.extraction_confidence
+                existing.tables_json = incoming.tables_json
+                existing.metadata_json = incoming.metadata_json
+                pages.append(existing)
+            else:
+                to_insert.append(incoming)
+                pages.append(incoming)
+
+        stale_ids = [
+            p.id
+            for key, p in existing_by_key.items()
+            if key not in seen_keys
+        ]
+        if stale_ids:
+            referenced_ids = set(
+                (
+                    await session.execute(
+                        select(PageClassification.document_page_id).where(
+                            PageClassification.document_page_id.in_(stale_ids)
+                        )
+                    )
+                ).scalars().all()
+            )
+            deletable_ids = [pid for pid in stale_ids if pid not in referenced_ids]
+            if deletable_ids:
+                await session.execute(
+                    delete(DocumentPage).where(DocumentPage.id.in_(deletable_ids))
+                )
+
+        if to_insert:
+            session.add_all(to_insert)
+        await session.flush()
 
         boq_extraction, boq_line_items, boq_summary = build_boq_records_from_extraction(
             extraction_result,

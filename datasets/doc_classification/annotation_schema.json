@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SiteSyncAI Page Classification Annotation",
+  "type": "object",
+  "required": [
+    "dataset_version",
+    "document_id",
+    "page_number",
+    "origin",
+    "true_category",
+    "review_status",
+    "annotation_notes"
+  ],
+  "properties": {
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "document_id": { "type": "string", "minLength": 1 },
+    "document_sha256": {
+      "type": ["string", "null"],
+      "description": "Optional lowercase 64-char SHA-256 of source PDF for duplicate detection across filenames."
+    },
+    "page_id": {
+      "type": ["string", "null"],
+      "description": "Optional stable page identifier (e.g. '<document_id>:p<page_number>')."
+    },
+    "page_number": { "type": "integer", "minimum": 1 },
+    "origin": {
+      "type": "string",
+      "enum": ["genuine_digital", "genuine_scan", "synthetic"]
+    },
+    "true_category": {
+      "type": "string",
+      "enum": [
+        "BOQ",
+        "INVOICE",
+        "PAYMENT_CERTIFICATE",
+        "QUOTATION",
+        "ARCHITECTURAL",
+        "STRUCTURAL",
+        "MEP",
+        "SPECIFICATION",
+        "UNKNOWN"
+      ]
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["draft", "reviewed", "ambiguous"]
+    },
+    "annotation_notes": { "type": "string" },
+    "evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reviewer_id": {
+      "type": ["string", "null"],
+      "description": "Anonymized or stable reviewer identifier (never include personal email/phone)."
+    },
+    "annotated_at": {
+      "type": ["string", "null"],
+      "description": "Optional ISO-8601 UTC timestamp of annotation."
+    },
+    "page_payload": {
+      "type": "object",
+      "description": "Optional Phase 7B retained page dict for reproducible offline re-evaluation."
+    }
+  },
+  "additionalProperties": true
+}

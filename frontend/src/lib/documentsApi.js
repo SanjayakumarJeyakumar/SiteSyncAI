@@ -116,6 +116,52 @@ export function getDocumentBoq(documentId, { versionId, signal } = {}) {
   )
 }
 
+export async function getDocumentFile(
+  documentId,
+  { versionId, download = false, signal } = {},
+) {
+  const params = new URLSearchParams()
+  if (versionId) params.set('version_id', versionId)
+  if (download) params.set('download', 'true')
+  const qs = params.toString()
+  const response = await fetch(
+    `/api/v1/documents/${documentId}/file${qs ? `?${qs}` : ''}`,
+    { credentials: 'include', signal },
+  )
+  if (!response.ok) {
+    const detail = await parseErrorDetail(response, 'Could not load PDF file.')
+    throw new ApiError(detail, response.status)
+  }
+  const blob = await response.blob()
+  const disposition = response.headers.get('Content-Disposition') || ''
+  const match = /filename="([^"]+)"/i.exec(disposition)
+  return {
+    blob,
+    filename: match ? match[1] : 'document.pdf',
+    contentType: response.headers.get('Content-Type') || 'application/pdf',
+  }
+}
+
+export function getDocumentPages(
+  documentId,
+  { versionId, pageNumber, limit = 10, offset = 0, includeBlocks = false, signal } = {},
+) {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+    include_blocks: String(Boolean(includeBlocks)),
+  })
+  if (versionId) params.set('version_id', versionId)
+  if (typeof pageNumber === 'number' && pageNumber >= 1) {
+    params.set('page_number', String(pageNumber))
+  }
+  return documentRequest(
+    `/api/v1/documents/${documentId}/pages?${params.toString()}`,
+    { signal },
+    'Could not load extracted page content.',
+  )
+}
+
 export function startBoqReview(documentId, extractionId, { comment, signal } = {}) {
   const body = {}
   if (typeof comment === 'string' && comment.trim()) body.comment = comment.trim()
@@ -271,5 +317,65 @@ export function listBoqReviewEvents(
     `/api/v1/documents/${documentId}/boq/${extractionId}/review-events?${params.toString()}`,
     { signal },
     'Could not load review history.',
+  )
+}
+
+export function getDocumentClassifications(documentId, { versionId, signal } = {}) {
+  const params = new URLSearchParams()
+  if (versionId) params.set('version_id', versionId)
+  const qs = params.toString()
+  return documentRequest(
+    `/api/v1/documents/${documentId}/classifications${qs ? `?${qs}` : ''}`,
+    { signal },
+    'Could not load page classifications.',
+  )
+}
+
+export function getDocumentSections(documentId, { versionId, signal } = {}) {
+  const params = new URLSearchParams()
+  if (versionId) params.set('version_id', versionId)
+  const qs = params.toString()
+  return documentRequest(
+    `/api/v1/documents/${documentId}/sections${qs ? `?${qs}` : ''}`,
+    { signal },
+    'Could not load document sections.',
+  )
+}
+
+export function confirmPageClassification(
+  documentId,
+  classificationId,
+  { reason, signal } = {},
+) {
+  const body = {}
+  if (typeof reason === 'string' && reason.trim()) body.reason = reason.trim()
+  return documentRequest(
+    `/api/v1/documents/${documentId}/classifications/${classificationId}/confirm`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal,
+    },
+    'Could not confirm page classification.',
+  )
+}
+
+export function overridePageClassification(
+  documentId,
+  classificationId,
+  { newCategory, reason, signal } = {},
+) {
+  const body = { new_category: newCategory }
+  if (typeof reason === 'string' && reason.trim()) body.reason = reason.trim()
+  return documentRequest(
+    `/api/v1/documents/${documentId}/classifications/${classificationId}/override`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal,
+    },
+    'Could not override page classification.',
   )
 }

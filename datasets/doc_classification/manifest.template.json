@@ -1,0 +1,17 @@
+{
+  "dataset_version": "1.0.0",
+  "description": "Intake manifest for genuine authorized construction document classification evaluation.",
+  "documents": [
+    {
+      "document_id": "EXAMPLE_DOC_001",
+      "source": "authorized_source_name",
+      "permission_status": "pending",
+      "sanitization_status": "pending",
+      "origin": "genuine_digital",
+      "page_count": 0,
+      "sha256": "",
+      "split": "dev",
+      "notes": ""
+    }
+  ]
+}

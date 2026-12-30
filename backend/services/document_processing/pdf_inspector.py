@@ -9,6 +9,7 @@ from typing import Any
 from backend.services.document_processing.contracts import (
     DEFAULT_MAX_PDF_BYTES,
     DEFAULT_MAX_PDF_PAGES,
+    DEFAULT_MAX_RENDER_DIMENSION_PX,
     DEFAULT_RENDER_DPI,
     EMPTY_IMAGE_COVERAGE_THRESHOLD,
     MIN_DIGITAL_CHARS,
@@ -41,11 +42,22 @@ def validate_pdf_header_and_size(
     return size
 
 
+def _page_orientation(width_pt: float, height_pt: float) -> str:
+    if abs(width_pt - height_pt) <= 1.0:
+        return "square"
+    return "landscape" if width_pt > height_pt else "portrait"
+
+
 def classify_page_metrics(
     *,
     page_number: int,
     char_count: int,
     image_coverage: float,
+    page_width_pt: float | None = None,
+    page_height_pt: float | None = None,
+    rotation_deg: int | None = None,
+    image_count: int | None = None,
+    vector_path_count: int | None = None,
 ) -> dict[str, Any]:
     """Classify one page deterministically from extracted text length and image coverage."""
     if char_count < MIN_EMPTY_CHARS and image_coverage < EMPTY_IMAGE_COVERAGE_THRESHOLD:
@@ -58,29 +70,39 @@ def classify_page_metrics(
         kind = "mixed"
     else:
         kind = "scanned" if image_coverage >= EMPTY_IMAGE_COVERAGE_THRESHOLD else "digital"
-    return {
+    metrics: dict[str, Any] = {
         "page_number": page_number,
         "char_count": char_count,
         "image_coverage": round(image_coverage, 4),
         "classification": kind,
     }
+    if page_width_pt is not None and page_height_pt is not None:
+        w = round(float(page_width_pt), 2)
+        h = round(float(page_height_pt), 2)
+        metrics["page_width_pt"] = w
+        metrics["page_height_pt"] = h
+        metrics["orientation"] = _page_orientation(w, h)
+    if rotation_deg is not None:
+        metrics["rotation_deg"] = int(rotation_deg)
+    if image_count is not None:
+        metrics["image_count"] = int(image_count)
+    if vector_path_count is not None:
+        metrics["vector_path_count"] = int(vector_path_count)
+    return metrics
 
 
 def decide_document_route(page_classifications: list[dict[str, Any]]) -> str:
-    """Decide document-level route strictly when all non-empty pages agree."""
+    """Decide document-level route supporting digital, scanned, and hybrid PDFs."""
     if not page_classifications:
         return "EMPTY_DOCUMENT"
     active = {p["classification"] for p in page_classifications if p["classification"] != "empty"}
     if not active:
         return "EMPTY_DOCUMENT"
-    if "mixed" in active or len(active) > 1:
-        return "UNSUPPORTED_MIXED_DOCUMENT"
-    only = next(iter(active))
-    if only == "digital":
+    if active == {"digital"}:
         return "docling"
-    if only == "scanned":
+    if active == {"scanned"}:
         return "paddleocr"
-    return "UNSUPPORTED_MIXED_DOCUMENT"
+    return "hybrid"
 
 
 def classify_pdf(
@@ -111,19 +133,29 @@ def classify_pdf(
             meaningful_chars = sum(1 for ch in text if not ch.isspace())
             rect = page.rect
             page_area = max(float(rect.width * rect.height), 1.0)
+            images = page.get_images(full=True)
             img_area = 0.0
-            for img in page.get_images(full=True):
+            for img in images:
                 xref = img[0]
                 for img_rect in page.get_image_rects(xref):
                     clipped = img_rect & rect
                     if not clipped.is_empty:
                         img_area += float(clipped.width * clipped.height)
             coverage = min(img_area / page_area, 1.0)
+            try:
+                vector_count = len(page.get_drawings())
+            except Exception:
+                vector_count = None
             page_metrics.append(
                 classify_page_metrics(
                     page_number=idx,
                     char_count=meaningful_chars,
                     image_coverage=coverage,
+                    page_width_pt=float(rect.width),
+                    page_height_pt=float(rect.height),
+                    rotation_deg=int(getattr(page, "rotation", 0) or 0),
+                    image_count=len(images),
+                    vector_path_count=vector_count,
                 )
             )
         route = decide_document_route(page_metrics)
@@ -138,12 +170,19 @@ def render_pdf_page_to_png(
     output_path: Path,
     *,
     dpi: int = DEFAULT_RENDER_DPI,
+    max_dimension_px: int = DEFAULT_MAX_RENDER_DIMENSION_PX,
 ) -> None:
-    """Render a single 1-indexed PDF page to PNG at ``dpi``."""
+    """Render a single 1-indexed PDF page to PNG at ``dpi``, capping oversized sheets."""
     import pymupdf
 
-    mat = pymupdf.Matrix(dpi / 72.0, dpi / 72.0)
-    doc[page_number_1based - 1].get_pixmap(matrix=mat, alpha=False).save(str(output_path))
+    page = doc[page_number_1based - 1]
+    scale = dpi / 72.0
+    if max_dimension_px and max_dimension_px > 0:
+        longest_pt = max(float(page.rect.width), float(page.rect.height), 1.0)
+        if longest_pt * scale > max_dimension_px:
+            scale = max_dimension_px / longest_pt
+    mat = pymupdf.Matrix(scale, scale)
+    page.get_pixmap(matrix=mat, alpha=False).save(str(output_path))
 
 
 def _parse_dec_safe(raw: Any) -> Decimal | None:

@@ -1,0 +1,318 @@
+[
+  {
+    "page_number": 1,
+    "predicted_category": "QUOTATION",
+    "final_category": "QUOTATION",
+    "raw_score": 7.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_unit_price",
+        "signal_type": "table_header",
+        "source": "table_header",
+        "weight": 2.5,
+        "excerpt": "unit price",
+        "source_classifier": "rules"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 4.0,
+        "excerpt": "quotation",
+        "source_classifier": "rules"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5",
+        "source_classifier": "rules"
+      }
+    ],
+    "classifier_version": "hybrid-v1.0.0",
+    "classification_method": "deterministic_rules_layout",
+    "review_status": "auto",
+    "decision_reason": "rules_threshold_met",
+    "fallback_reason": null,
+    "rule_prediction": {
+      "predicted_category": "QUOTATION",
+      "raw_score": 7.5,
+      "score_is_calibrated": false,
+      "runner_up_category": "BOQ",
+      "runner_up_score": 5.0,
+      "review_status": "auto",
+      "decision_reason": "rules_threshold_met",
+      "classifier_version": "rules-v1.1.0"
+    },
+    "vlm_prediction": null,
+    "page_metadata_summary": {
+      "page_number": 1,
+      "orientation": "portrait",
+      "page_width_pt": 612.0,
+      "page_height_pt": 792.0,
+      "rotation_deg": 0,
+      "char_count": 588,
+      "image_coverage": 0.0,
+      "vector_path_count": 13,
+      "table_count": 0,
+      "table_headers": [],
+      "extraction_method": "digital_text"
+    }
+  },
+  {
+    "page_number": 2,
+    "predicted_category": "NEEDS_REVIEW",
+    "final_category": "NEEDS_REVIEW",
+    "raw_score": 6.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_electrical",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "electrical",
+        "source_classifier": "rules"
+      },
+      {
+        "category": "MEP",
+        "rule": "mep_plumbing",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "plumbing",
+        "source_classifier": "rules"
+      },
+      {
+        "category": "MEP",
+        "rule": "layout_drawing_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.5,
+        "excerpt": "orientation=portrait, vectors=16, scale=False, title_block=False",
+        "source_classifier": "rules"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_terms",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "terms and conditions",
+        "source_classifier": "rules"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_heading",
+        "signal_type": "heading",
+        "source": "text",
+        "weight": 4.0,
+        "excerpt": "quotation",
+        "source_classifier": "rules"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5",
+        "source_classifier": "rules"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "QUOTATION",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Listed materials with quantities and unit prices"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "QUOTATION",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Total Estimated Cost calculated"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "QUOTATION",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Terms and Conditions section"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "QUOTATION",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Payment terms specified"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "QUOTATION",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Authorized Signature field"
+      }
+    ],
+    "classifier_version": "hybrid-v1.0.0",
+    "classification_method": "hybrid_rules_vlm",
+    "review_status": "needs_review",
+    "decision_reason": "rule_conflict_requires_human_review",
+    "fallback_reason": null,
+    "rule_prediction": {
+      "predicted_category": "NEEDS_REVIEW",
+      "raw_score": 6.5,
+      "score_is_calibrated": false,
+      "runner_up_category": "QUOTATION",
+      "runner_up_score": 6.5,
+      "review_status": "needs_review",
+      "decision_reason": "ambiguous_overlapping_evidence",
+      "classifier_version": "rules-v1.1.0"
+    },
+    "vlm_prediction": {
+      "ok": true,
+      "status": "success",
+      "predicted_category": "QUOTATION",
+      "evidence": [
+        "Listed materials with quantities and unit prices",
+        "Total Estimated Cost calculated",
+        "Terms and Conditions section",
+        "Payment terms specified",
+        "Authorized Signature field"
+      ],
+      "reason": "Contains pricing, conditions, and signature typical of a quotation document. No invoice or payment certificate indicators present.",
+      "needs_review": false,
+      "error_code": null,
+      "error_message": null,
+      "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+      "prompt_version": "vlm-prompt-v1.0.0",
+      "used_image": true,
+      "duration_seconds": 10.0403,
+      "load_seconds": 7.2349,
+      "prompt_tokens": 2059,
+      "eval_tokens": 91,
+      "tokens_per_sec": 61.71,
+      "score_is_calibrated": false
+    },
+    "page_metadata_summary": {
+      "page_number": 2,
+      "orientation": "portrait",
+      "page_width_pt": 612.0,
+      "page_height_pt": 792.0,
+      "rotation_deg": 0,
+      "char_count": 625,
+      "image_coverage": 0.0,
+      "vector_path_count": 16,
+      "table_count": 0,
+      "table_headers": [],
+      "extraction_method": "digital_text"
+    }
+  },
+  {
+    "page_number": 3,
+    "predicted_category": "UNKNOWN",
+    "final_category": "UNKNOWN",
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "evidence": [
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "UNKNOWN",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Position: Project Manager"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "UNKNOWN",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Date: October 29, 2024"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "UNKNOWN",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Copyright @ SampleTemplates.com"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "UNKNOWN",
+        "signal_type": "vlm_evidence",
+        "excerpt": "No tables or technical sections present"
+      },
+      {
+        "source_classifier": "vlm",
+        "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+        "category": "UNKNOWN",
+        "signal_type": "vlm_evidence",
+        "excerpt": "Page lacks construction-specific content"
+      }
+    ],
+    "classifier_version": "hybrid-v1.0.0",
+    "classification_method": "hybrid_rules_vlm",
+    "review_status": "needs_review",
+    "decision_reason": "rules_and_vlm_agree_unknown",
+    "fallback_reason": null,
+    "rule_prediction": {
+      "predicted_category": "UNKNOWN",
+      "raw_score": 0.0,
+      "score_is_calibrated": false,
+      "runner_up_category": null,
+      "runner_up_score": 0.0,
+      "review_status": "needs_review",
+      "decision_reason": "insufficient_evidence",
+      "classifier_version": "rules-v1.1.0"
+    },
+    "vlm_prediction": {
+      "ok": true,
+      "status": "success",
+      "predicted_category": "UNKNOWN",
+      "evidence": [
+        "Position: Project Manager",
+        "Date: October 29, 2024",
+        "Copyright @ SampleTemplates.com",
+        "No tables or technical sections present",
+        "Page lacks construction-specific content"
+      ],
+      "reason": "Document contains only metadata and copyright; no classification criteria met for any known category.",
+      "needs_review": true,
+      "error_code": null,
+      "error_message": null,
+      "model_name": "qwen3-vl:4b-instruct-q4_K_M",
+      "prompt_version": "vlm-prompt-v1.0.0",
+      "used_image": true,
+      "duration_seconds": 2.2991,
+      "load_seconds": 0.011,
+      "prompt_tokens": 1758,
+      "eval_tokens": 94,
+      "tokens_per_sec": 68.55,
+      "score_is_calibrated": false
+    },
+    "page_metadata_summary": {
+      "page_number": 3,
+      "orientation": "portrait",
+      "page_width_pt": 612.0,
+      "page_height_pt": 792.0,
+      "rotation_deg": 0,
+      "char_count": 71,
+      "image_coverage": 0.0,
+      "vector_path_count": 2,
+      "table_count": 0,
+      "table_headers": [],
+      "extraction_method": "digital_text"
+    }
+  }
+]

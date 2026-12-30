@@ -31,8 +31,15 @@ from uuid import UUID, uuid4
 from sqlalchemy import text
 
 from backend.database.connection import AsyncSessionLocal, close_database
-from backend.models.document import DocumentProcessingJob, DocumentVersion
+from backend.models.document import (
+    DocumentProcessingJob,
+    DocumentProcessingJobStatus,
+    DocumentVersion,
+)
 from backend.models.project_file import ProjectFile
+from backend.services.document_classification_service import (
+    classify_and_persist_version_pages,
+)
 from backend.services.document_job_service import (
     claim_next_document_job,
     mark_document_job_failed_or_retry,
@@ -67,6 +74,7 @@ class DocumentWorkerConfig:
     lease_seconds: int = 600
     heartbeat_interval_seconds: float = 30.0
     poll_interval_seconds: float = 5.0
+    recovery_interval_seconds: float = 30.0
     max_pdf_bytes: int = DEFAULT_MAX_PDF_BYTES
     extraction_config: ExtractionConfig = ExtractionConfig()
     project_id: UUID | None = None
@@ -80,6 +88,8 @@ class DocumentWorkerConfig:
             raise ValueError("heartbeat_interval_seconds must be > 0 and < lease_seconds.")
         if self.poll_interval_seconds <= 0:
             raise ValueError("poll_interval_seconds must be > 0.")
+        if self.recovery_interval_seconds <= 0:
+            raise ValueError("recovery_interval_seconds must be > 0.")
         if self.max_pdf_bytes < 1:
             raise ValueError("max_pdf_bytes must be >= 1.")
 
@@ -196,6 +206,7 @@ class DocumentWorker:
         self.extractor_fn = extractor_fn
         self.shutdown_event = asyncio.Event()
         self._active_cancel_event: threading.Event | None = None
+        self._last_recovery_monotonic: float | None = None
 
     def request_shutdown(self) -> None:
         if not self.shutdown_event.is_set():
@@ -212,8 +223,95 @@ class DocumentWorker:
         logger.info("Document worker_id=%s ready.", self.config.worker_id)
 
     async def run_recovery(self) -> dict[str, int]:
-        async with self.session_factory() as session:
-            return await recover_stale_document_jobs(session, project_id=self.config.project_id)
+        try:
+            async with self.session_factory() as session:
+                return await recover_stale_document_jobs(session, project_id=self.config.project_id)
+        finally:
+            self._last_recovery_monotonic = time.monotonic()
+
+    async def _run_isolated_page_classification(
+        self,
+        *,
+        project_id: UUID,
+        document_version_id: UUID,
+        generation: int,
+    ) -> dict | None:
+        """Execute deterministic page classification without risking persisted extraction data."""
+        try:
+            async with self.session_factory() as session:
+                result = await classify_and_persist_version_pages(
+                    session,
+                    project_id=project_id,
+                    document_version_id=document_version_id,
+                    classifier_generation=generation,
+                )
+            logger.info(
+                "Page classification completed version_id=%s generation=%d status=%s pages=%s sections=%s",
+                document_version_id,
+                generation,
+                result.get("status"),
+                result.get("page_count"),
+                result.get("section_count"),
+            )
+            return result
+        except Exception as exc:
+            logger.exception(
+                "Page classification failed (extraction preserved) project_id=%s version_id=%s generation=%d",
+                project_id,
+                document_version_id,
+                generation,
+            )
+            try:
+                from sqlalchemy import select as sa_select
+
+                async with self.session_factory() as meta_session:
+                    ver = (
+                        await meta_session.execute(
+                            sa_select(DocumentVersion)
+                            .where(
+                                DocumentVersion.id == document_version_id,
+                                DocumentVersion.project_id == project_id,
+                            )
+                            .with_for_update()
+                        )
+                    ).scalar_one_or_none()
+                    if ver is not None and generation >= int(ver.published_generation or 0):
+                        meta = dict(ver.metadata_json or {})
+                        meta["page_classification"] = {
+                            "status": "failed",
+                            "classifier_generation": generation,
+                            "error_type": type(exc).__name__,
+                        }
+                        ver.metadata_json = meta
+                        await meta_session.commit()
+            except Exception:
+                logger.exception(
+                    "Could not record classification failure metadata version_id=%s generation=%d",
+                    document_version_id,
+                    generation,
+                )
+            return None
+
+    async def maybe_run_recovery(self) -> dict[str, int] | None:
+        """Run stale-job recovery when ``recovery_interval_seconds`` has elapsed.
+
+        Logs transient database errors without terminating the worker loop so recovery
+        is safely retried on the next scheduled interval.
+        """
+        now = time.monotonic()
+        if (
+            self._last_recovery_monotonic is not None
+            and (now - self._last_recovery_monotonic) < self.config.recovery_interval_seconds
+        ):
+            return None
+        try:
+            return await self.run_recovery()
+        except Exception:
+            logger.exception(
+                "Periodic stale document job recovery failed; will retry after %.1fs",
+                self.config.recovery_interval_seconds,
+            )
+            return None
 
     async def _heartbeat_loop(
         self,
@@ -384,6 +482,16 @@ class DocumentWorker:
                 outcome.page_count,
                 time.perf_counter() - t0,
             )
+
+            # Stage 2 (isolated): deterministic rules-v2.1.0 page classification (VLM disabled).
+            # Failures are logged and recorded in metadata_json without affecting extraction status.
+            if outcome.job_status is DocumentProcessingJobStatus.SUCCEEDED and outcome.page_count > 0:
+                await self._run_isolated_page_classification(
+                    project_id=job.project_id,
+                    document_version_id=version_id,
+                    generation=job.generation,
+                )
+
             return outcome.job_status.value.upper() if outcome.job_status else "SUCCEEDED"
 
         except asyncio.CancelledError:
@@ -435,6 +543,7 @@ class DocumentWorker:
     async def run_forever(self) -> None:
         await self.startup()
         while not self.shutdown_event.is_set():
+            await self.maybe_run_recovery()
             try:
                 outcome = await self.run_once()
             except Exception:
@@ -469,6 +578,7 @@ async def _main_async(args: argparse.Namespace) -> int:
         lease_seconds=args.lease_seconds,
         heartbeat_interval_seconds=args.heartbeat_interval,
         poll_interval_seconds=args.poll_interval,
+        recovery_interval_seconds=args.recovery_interval,
     )
     worker = DocumentWorker(config=cfg)
     _install_signal_handlers(worker)
@@ -493,6 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--once", action="store_true", help="Claim and process at most one job.")
     parser.add_argument("--worker-id", default=None, help="Explicit worker identifier.")
     parser.add_argument("--poll-interval", type=float, default=5.0)
+    parser.add_argument("--recovery-interval", type=float, default=30.0)
     parser.add_argument("--lease-seconds", type=int, default=600)
     parser.add_argument("--heartbeat-interval", type=float, default=30.0)
     args = parser.parse_args(argv)

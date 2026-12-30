@@ -1,0 +1,1017 @@
+{
+  "document": {
+    "document_id": "edcddd39-dacc-4502-a3c7-05051d6c9ef6",
+    "filename": "ETH_8000044649_Drawings.pdf",
+    "page_count": 9,
+    "document_type": "UNKNOWN",
+    "extraction_engine": "paddleocr",
+    "extraction_status": "FAILED",
+    "outcome_code": "OCR_INIT_FAILED",
+    "duration_seconds": 57.268
+  },
+  "classification": {
+    "page_count": 9,
+    "route": "paddleocr",
+    "pages": [
+      {
+        "page_number": 1,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2632.0,
+        "page_height_pt": 1746.24,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 523,
+          "weighted_mad_deg": 1.007,
+          "dilated_fg_ratio": 0.5285,
+          "hough_seconds": 2.6777,
+          "status": "ok",
+          "estimated_angle_deg": 0.0,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1747,
+            2632
+          ],
+          "output_shape": [
+            1747,
+            2632
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 2,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2641.0,
+        "page_height_pt": 1751.04,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 732,
+          "weighted_mad_deg": 0.523,
+          "dilated_fg_ratio": 0.4213,
+          "hough_seconds": 1.3334,
+          "status": "ok",
+          "estimated_angle_deg": -0.233,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1752,
+            2641
+          ],
+          "output_shape": [
+            1752,
+            2641
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 3,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2638.0,
+        "page_height_pt": 1740.96,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 646,
+          "weighted_mad_deg": 0.393,
+          "dilated_fg_ratio": 0.421,
+          "hough_seconds": 1.3811,
+          "status": "ok",
+          "estimated_angle_deg": -0.24,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1741,
+            2638
+          ],
+          "output_shape": [
+            1741,
+            2638
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 4,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2655.0,
+        "page_height_pt": 1742.88,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 552,
+          "weighted_mad_deg": 0.442,
+          "dilated_fg_ratio": 0.4643,
+          "hough_seconds": 2.5485,
+          "status": "ok",
+          "estimated_angle_deg": 0.0,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1743,
+            2655
+          ],
+          "output_shape": [
+            1743,
+            2655
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 5,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2670.0,
+        "page_height_pt": 1744.32,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 345,
+          "weighted_mad_deg": 0.275,
+          "dilated_fg_ratio": 0.3296,
+          "hough_seconds": 1.5266,
+          "status": "ok",
+          "estimated_angle_deg": 0.0,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1745,
+            2670
+          ],
+          "output_shape": [
+            1745,
+            2670
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 6,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2643.0,
+        "page_height_pt": 1746.72,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 99,
+          "weighted_mad_deg": 0.143,
+          "dilated_fg_ratio": 0.2466,
+          "hough_seconds": 0.8929,
+          "status": "ok",
+          "estimated_angle_deg": 0.0,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1747,
+            2643
+          ],
+          "output_shape": [
+            1747,
+            2643
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 7,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2641.0,
+        "page_height_pt": 1747.68,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 114,
+          "weighted_mad_deg": 0.227,
+          "dilated_fg_ratio": 0.254,
+          "hough_seconds": 1.3465,
+          "status": "ok",
+          "estimated_angle_deg": 0.0,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1748,
+            2641
+          ],
+          "output_shape": [
+            1748,
+            2641
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 8,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2641.0,
+        "page_height_pt": 1746.72,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 65,
+          "weighted_mad_deg": 0.0,
+          "dilated_fg_ratio": 0.2549,
+          "hough_seconds": 1.3836,
+          "status": "ok",
+          "estimated_angle_deg": 0.0,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1747,
+            2641
+          ],
+          "output_shape": [
+            1747,
+            2641
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      },
+      {
+        "page_number": 9,
+        "char_count": 0,
+        "image_coverage": 1.0,
+        "classification": "scanned",
+        "page_width_pt": 2649.0,
+        "page_height_pt": 1744.8,
+        "orientation": "landscape",
+        "rotation_deg": 0,
+        "image_count": 1,
+        "vector_path_count": 0,
+        "deskew": {
+          "method": "hough_horizontal",
+          "line_count": 49,
+          "weighted_mad_deg": 0.0,
+          "dilated_fg_ratio": 0.2882,
+          "hough_seconds": 1.5353,
+          "status": "ok",
+          "estimated_angle_deg": 0.0,
+          "threshold_deg": 0.5,
+          "max_correction_deg": 12.0,
+          "max_weighted_mad_deg": 0.45,
+          "min_line_count": 10,
+          "original_shape": [
+            1745,
+            2649
+          ],
+          "output_shape": [
+            1745,
+            2649
+          ],
+          "applied": false,
+          "reason": "below_threshold",
+          "expand_canvas": true,
+          "transform_matrix_2x3": null,
+          "inverse_matrix_2x3": null
+        }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2632.0,
+      "page_height_pt": 1746.24,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 523,
+        "weighted_mad_deg": 1.007,
+        "dilated_fg_ratio": 0.5285,
+        "hough_seconds": 2.6777,
+        "status": "ok",
+        "estimated_angle_deg": 0.0,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1747,
+          2632
+        ],
+        "output_shape": [
+          1747,
+          2632
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 1,
+        "render_dpi": 72,
+        "page_width_pt": 2632.0,
+        "page_height_pt": 1746.24,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 2,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2641.0,
+      "page_height_pt": 1751.04,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 732,
+        "weighted_mad_deg": 0.523,
+        "dilated_fg_ratio": 0.4213,
+        "hough_seconds": 1.3334,
+        "status": "ok",
+        "estimated_angle_deg": -0.233,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1752,
+          2641
+        ],
+        "output_shape": [
+          1752,
+          2641
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 2,
+        "render_dpi": 72,
+        "page_width_pt": 2641.0,
+        "page_height_pt": 1751.04,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 3,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2638.0,
+      "page_height_pt": 1740.96,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 646,
+        "weighted_mad_deg": 0.393,
+        "dilated_fg_ratio": 0.421,
+        "hough_seconds": 1.3811,
+        "status": "ok",
+        "estimated_angle_deg": -0.24,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1741,
+          2638
+        ],
+        "output_shape": [
+          1741,
+          2638
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 3,
+        "render_dpi": 72,
+        "page_width_pt": 2638.0,
+        "page_height_pt": 1740.96,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 4,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2655.0,
+      "page_height_pt": 1742.88,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 552,
+        "weighted_mad_deg": 0.442,
+        "dilated_fg_ratio": 0.4643,
+        "hough_seconds": 2.5485,
+        "status": "ok",
+        "estimated_angle_deg": 0.0,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1743,
+          2655
+        ],
+        "output_shape": [
+          1743,
+          2655
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 4,
+        "render_dpi": 72,
+        "page_width_pt": 2655.0,
+        "page_height_pt": 1742.88,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 5,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2670.0,
+      "page_height_pt": 1744.32,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 345,
+        "weighted_mad_deg": 0.275,
+        "dilated_fg_ratio": 0.3296,
+        "hough_seconds": 1.5266,
+        "status": "ok",
+        "estimated_angle_deg": 0.0,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1745,
+          2670
+        ],
+        "output_shape": [
+          1745,
+          2670
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 5,
+        "render_dpi": 72,
+        "page_width_pt": 2670.0,
+        "page_height_pt": 1744.32,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 6,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2643.0,
+      "page_height_pt": 1746.72,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 99,
+        "weighted_mad_deg": 0.143,
+        "dilated_fg_ratio": 0.2466,
+        "hough_seconds": 0.8929,
+        "status": "ok",
+        "estimated_angle_deg": 0.0,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1747,
+          2643
+        ],
+        "output_shape": [
+          1747,
+          2643
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 6,
+        "render_dpi": 72,
+        "page_width_pt": 2643.0,
+        "page_height_pt": 1746.72,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 7,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2641.0,
+      "page_height_pt": 1747.68,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 114,
+        "weighted_mad_deg": 0.227,
+        "dilated_fg_ratio": 0.254,
+        "hough_seconds": 1.3465,
+        "status": "ok",
+        "estimated_angle_deg": 0.0,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1748,
+          2641
+        ],
+        "output_shape": [
+          1748,
+          2641
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 7,
+        "render_dpi": 72,
+        "page_width_pt": 2641.0,
+        "page_height_pt": 1747.68,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 8,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2641.0,
+      "page_height_pt": 1746.72,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 65,
+        "weighted_mad_deg": 0.0,
+        "dilated_fg_ratio": 0.2549,
+        "hough_seconds": 1.3836,
+        "status": "ok",
+        "estimated_angle_deg": 0.0,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1747,
+          2641
+        ],
+        "output_shape": [
+          1747,
+          2641
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 8,
+        "render_dpi": 72,
+        "page_width_pt": 2641.0,
+        "page_height_pt": 1746.72,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    },
+    {
+      "page_number": 9,
+      "extraction_method": "ocr",
+      "engine": "paddleocr",
+      "status": "failed",
+      "raw_text": null,
+      "text_blocks": [],
+      "tables": [],
+      "page_width_pt": 2649.0,
+      "page_height_pt": 1744.8,
+      "orientation": "landscape",
+      "rotation_deg": 0,
+      "char_count": 0,
+      "image_coverage": 1.0,
+      "image_count": 1,
+      "vector_path_count": 0,
+      "ocr_confidence": null,
+      "deskew": {
+        "method": "hough_horizontal",
+        "line_count": 49,
+        "weighted_mad_deg": 0.0,
+        "dilated_fg_ratio": 0.2882,
+        "hough_seconds": 1.5353,
+        "status": "ok",
+        "estimated_angle_deg": 0.0,
+        "threshold_deg": 0.5,
+        "max_correction_deg": 12.0,
+        "max_weighted_mad_deg": 0.45,
+        "min_line_count": 10,
+        "original_shape": [
+          1745,
+          2649
+        ],
+        "output_shape": [
+          1745,
+          2649
+        ],
+        "applied": false,
+        "reason": "below_threshold",
+        "expand_canvas": true,
+        "transform_matrix_2x3": null,
+        "inverse_matrix_2x3": null
+      },
+      "render_metadata": {
+        "source_page_number": 9,
+        "render_dpi": 72,
+        "page_width_pt": 2649.0,
+        "page_height_pt": 1744.8,
+        "orientation": "landscape",
+        "rotation_deg": 0
+      },
+      "error": {
+        "code": "OCR_INIT_FAILED",
+        "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+      }
+    }
+  ],
+  "items": [],
+  "summary": {
+    "items_sum": null,
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  },
+  "validation": {
+    "quantity_rate_check": [],
+    "subtotal_check": null,
+    "gst_check": null,
+    "grand_total_check": null,
+    "outcome_code": "OCR_INIT_FAILED",
+    "summary_provenance": {},
+    "reconciliation": null,
+    "page_results": [
+      {
+        "page_number": 1,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 7.767,
+        "deskew_seconds": 2.7331,
+        "init_seconds": null,
+        "rss_mb": 295.6,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 2,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 5.869,
+        "deskew_seconds": 1.3702,
+        "init_seconds": null,
+        "rss_mb": 295.7,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 3,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 5.857,
+        "deskew_seconds": 1.4454,
+        "init_seconds": null,
+        "rss_mb": 295.3,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 4,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 7.407,
+        "deskew_seconds": 2.5846,
+        "init_seconds": null,
+        "rss_mb": 296.4,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 5,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 5.304,
+        "deskew_seconds": 1.5833,
+        "init_seconds": null,
+        "rss_mb": 295.8,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 6,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 4.125,
+        "deskew_seconds": 0.9248,
+        "init_seconds": null,
+        "rss_mb": 295.7,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 7,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 5.804,
+        "deskew_seconds": 1.4122,
+        "init_seconds": null,
+        "rss_mb": 295.4,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 8,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 5.614,
+        "deskew_seconds": 1.4311,
+        "init_seconds": null,
+        "rss_mb": 295.9,
+        "raw_region_count": 0
+      },
+      {
+        "page_number": 9,
+        "status": "failed",
+        "error": {
+          "code": "OCR_INIT_FAILED",
+          "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+        },
+        "duration_seconds": 6.449,
+        "deskew_seconds": 1.5935,
+        "init_seconds": null,
+        "rss_mb": 295.8,
+        "raw_region_count": 0
+      }
+    ],
+    "warnings": [
+      "Page 1 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 2 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 3 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 4 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 5 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 6 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 7 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 8 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'",
+      "Page 9 failed (OCR_INIT_FAILED): PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+    ]
+  },
+  "error": {
+    "code": "OCR_INIT_FAILED",
+    "message": "PermissionError: [Errno 13] Permission denied: 'C:\\\\Users\\\\sanja\\\\.paddlex\\\\official_models\\\\PP-LCNet_x1_0_textline_ori\\\\inference.yml'"
+  }
+}

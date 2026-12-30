@@ -1,0 +1,35 @@
+{
+  "classifier_version": "rules-v2.1.0",
+  "documents": [
+    {
+      "filename": "2022040838.pdf",
+      "render_dpi": 150,
+      "page_timeout_seconds": 180,
+      "elapsed_seconds": 43.08,
+      "extraction_status": "FAILED",
+      "extraction_engine": "paddleocr",
+      "outcome_code": "OCR_INIT_FAILED",
+      "page_count": 8,
+      "category_counts": {
+        "UNKNOWN": 8
+      },
+      "extraction_file": "datasets\\doc_classification\\reports\\phase7f10\\2022040838_extraction.json",
+      "classification_file": "datasets\\doc_classification\\reports\\phase7f10\\2022040838_rules_v2_1.json"
+    },
+    {
+      "filename": "ETH_8000044649_Drawings.pdf",
+      "render_dpi": 72,
+      "page_timeout_seconds": 240,
+      "elapsed_seconds": 57.27,
+      "extraction_status": "FAILED",
+      "extraction_engine": "paddleocr",
+      "outcome_code": "OCR_INIT_FAILED",
+      "page_count": 9,
+      "category_counts": {
+        "UNKNOWN": 9
+      },
+      "extraction_file": "datasets\\doc_classification\\reports\\phase7f10\\ETH_8000044649_Drawings_extraction.json",
+      "classification_file": "datasets\\doc_classification\\reports\\phase7f10\\ETH_8000044649_Drawings_rules_v2_1.json"
+    }
+  ]
+}

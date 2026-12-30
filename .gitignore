@@ -63,6 +63,8 @@ datasets/bim_models/
 datasets/bim_samples/
 datasets/ocr_validation/raw/
 datasets/ocr_validation/sanitized/
+datasets/doc_classification/raw/
+datasets/doc_classification/sanitized/
 
 # ==========================================
 # Generated outputs

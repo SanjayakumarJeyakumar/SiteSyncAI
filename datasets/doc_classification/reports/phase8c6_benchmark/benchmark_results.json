@@ -1,0 +1,254 @@
+[
+  {
+    "page": 6,
+    "config": "c1_3600_ori_on",
+    "max_dim_px": 3600,
+    "use_textline_orientation": true,
+    "render_width": 3600,
+    "render_height": 2380,
+    "png_bytes": 2986591,
+    "wall_clock_s": 100.31,
+    "timed_out": false,
+    "returncode": 0,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 19.2, \"use_textline_orientation\": true}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.123, \"rss_mb\": 64.4, \"duration_s\": 0.1085, \"width\": 3600, \"height\": 2380}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 1.548, \"rss_mb\": 68.2, \"duration_s\": 1.4229, \"applied\": false, \"reason\": \"below_threshold\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 3.814, \"rss_mb\": 498.1, \"duration_s\": 2.266}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 3.815, \"rss_mb\": 498.1}",
+      "{\"stage\": \"ocr_predict_done\", \"elapsed_s\": 99.853, \"rss_mb\": 1607.5, \"duration_s\": 96.038}",
+      "{\"stage\": \"post_process_done\", \"elapsed_s\": 99.861, \"rss_mb\": 1607.5, \"duration_s\": 0.0073, \"regions\": 266, \"chars\": 3319, \"avg_conf\": 0.9177}"
+    ],
+    "timings": {
+      "image_load_s": 0.1085,
+      "deskew_s": 1.4229,
+      "model_init_s": 2.266,
+      "ocr_predict_s": 96.038,
+      "post_process_s": 0.0073,
+      "total_s": 99.861,
+      "det_cls_rec_breakdown": "not_exposed_by_public_predict_api"
+    },
+    "metrics": {
+      "region_count": 266,
+      "char_count": 3319,
+      "avg_confidence": 0.9177,
+      "rss_mb": 1607.5
+    },
+    "deskew": {
+      "applied": false,
+      "reason": "below_threshold",
+      "line_count": 108,
+      "estimated_angle_deg": 0.0
+    }
+  },
+  {
+    "page": 6,
+    "config": "c2_2800_ori_on",
+    "max_dim_px": 2800,
+    "use_textline_orientation": true,
+    "render_width": 2800,
+    "render_height": 1851,
+    "png_bytes": 1942096,
+    "wall_clock_s": 81.93,
+    "timed_out": false,
+    "returncode": 0,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 18.8, \"use_textline_orientation\": true}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.11, \"rss_mb\": 54.6, \"duration_s\": 0.0964, \"width\": 2800, \"height\": 1851}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 1.064, \"rss_mb\": 58.1, \"duration_s\": 0.952, \"applied\": false, \"reason\": \"below_threshold\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 3.387, \"rss_mb\": 488.7, \"duration_s\": 2.323}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 3.388, \"rss_mb\": 488.7}",
+      "{\"stage\": \"ocr_predict_done\", \"elapsed_s\": 81.529, \"rss_mb\": 1583.2, \"duration_s\": 78.141}",
+      "{\"stage\": \"post_process_done\", \"elapsed_s\": 81.535, \"rss_mb\": 1583.2, \"duration_s\": 0.0057, \"regions\": 192, \"chars\": 2812, \"avg_conf\": 0.9299}"
+    ],
+    "timings": {
+      "image_load_s": 0.0964,
+      "deskew_s": 0.952,
+      "model_init_s": 2.323,
+      "ocr_predict_s": 78.141,
+      "post_process_s": 0.0057,
+      "total_s": 81.535,
+      "det_cls_rec_breakdown": "not_exposed_by_public_predict_api"
+    },
+    "metrics": {
+      "region_count": 192,
+      "char_count": 2812,
+      "avg_confidence": 0.9299,
+      "rss_mb": 1583.2
+    },
+    "deskew": {
+      "applied": false,
+      "reason": "below_threshold",
+      "line_count": 95,
+      "estimated_angle_deg": 0.0
+    }
+  },
+  {
+    "page": 6,
+    "config": "c3_2400_ori_on",
+    "max_dim_px": 2400,
+    "use_textline_orientation": true,
+    "render_width": 2400,
+    "render_height": 1587,
+    "png_bytes": 1437076,
+    "wall_clock_s": 68.34,
+    "timed_out": false,
+    "returncode": 0,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 19.3, \"use_textline_orientation\": true}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.102, \"rss_mb\": 50.8, \"duration_s\": 0.088, \"width\": 2400, \"height\": 1587}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 0.81, \"rss_mb\": 54.4, \"duration_s\": 0.7069, \"applied\": false, \"reason\": \"below_threshold\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 3.151, \"rss_mb\": 487.1, \"duration_s\": 2.34}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 3.151, \"rss_mb\": 487.1}",
+      "{\"stage\": \"ocr_predict_done\", \"elapsed_s\": 67.912, \"rss_mb\": 1458.0, \"duration_s\": 64.761}",
+      "{\"stage\": \"post_process_done\", \"elapsed_s\": 67.918, \"rss_mb\": 1458.0, \"duration_s\": 0.005, \"regions\": 167, \"chars\": 2604, \"avg_conf\": 0.8935}"
+    ],
+    "timings": {
+      "image_load_s": 0.088,
+      "deskew_s": 0.7069,
+      "model_init_s": 2.34,
+      "ocr_predict_s": 64.761,
+      "post_process_s": 0.005,
+      "total_s": 67.918,
+      "det_cls_rec_breakdown": "not_exposed_by_public_predict_api"
+    },
+    "metrics": {
+      "region_count": 167,
+      "char_count": 2604,
+      "avg_confidence": 0.8935,
+      "rss_mb": 1458.0
+    },
+    "deskew": {
+      "applied": false,
+      "reason": "below_threshold",
+      "line_count": 104,
+      "estimated_angle_deg": 0.0
+    }
+  },
+  {
+    "page": 6,
+    "config": "c4_2800_ori_off",
+    "max_dim_px": 2800,
+    "use_textline_orientation": false,
+    "render_width": 2800,
+    "render_height": 1851,
+    "png_bytes": 1942096,
+    "wall_clock_s": 78.48,
+    "timed_out": false,
+    "returncode": 0,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 19.2, \"use_textline_orientation\": false}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.106, \"rss_mb\": 54.7, \"duration_s\": 0.0925, \"width\": 2800, \"height\": 1851}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 1.023, \"rss_mb\": 58.3, \"duration_s\": 0.9148, \"applied\": false, \"reason\": \"below_threshold\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 3.151, \"rss_mb\": 473.8, \"duration_s\": 2.127}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 3.151, \"rss_mb\": 473.8}",
+      "{\"stage\": \"ocr_predict_done\", \"elapsed_s\": 78.073, \"rss_mb\": 1562.7, \"duration_s\": 74.922}",
+      "{\"stage\": \"post_process_done\", \"elapsed_s\": 78.079, \"rss_mb\": 1562.7, \"duration_s\": 0.0054, \"regions\": 192, \"chars\": 2911, \"avg_conf\": 0.9367}"
+    ],
+    "timings": {
+      "image_load_s": 0.0925,
+      "deskew_s": 0.9148,
+      "model_init_s": 2.127,
+      "ocr_predict_s": 74.922,
+      "post_process_s": 0.0054,
+      "total_s": 78.079,
+      "det_cls_rec_breakdown": "not_exposed_by_public_predict_api"
+    },
+    "metrics": {
+      "region_count": 192,
+      "char_count": 2911,
+      "avg_confidence": 0.9367,
+      "rss_mb": 1562.7
+    },
+    "deskew": {
+      "applied": false,
+      "reason": "below_threshold",
+      "line_count": 95,
+      "estimated_angle_deg": 0.0
+    }
+  },
+  {
+    "page": 1,
+    "config": "c1_3600_ori_on",
+    "max_dim_px": 3600,
+    "use_textline_orientation": true,
+    "render_width": 3600,
+    "render_height": 2389,
+    "png_bytes": 5832287,
+    "wall_clock_s": 180.29,
+    "timed_out": true,
+    "returncode": -1,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 19.2, \"use_textline_orientation\": true}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.141, \"rss_mb\": 64.6, \"duration_s\": 0.1258, \"width\": 3600, \"height\": 2389}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 2.48, \"rss_mb\": 68.4, \"duration_s\": 2.3382, \"applied\": false, \"reason\": \"below_threshold\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 5.66, \"rss_mb\": 498.6, \"duration_s\": 3.18}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.661, \"rss_mb\": 498.6}"
+    ],
+    "status": "timeout",
+    "tail_output": "\u001b[32mCreating model: ('PP-OCRv6_medium_rec', None, None)\u001b[0m\n\u001b[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\\Users\\sanja\\.paddlex\\official_models\\PP-OCRv6_medium_rec`.\u001b[0m\nSTAGE {\"stage\": \"model_init_done\", \"elapsed_s\": 5.66, \"rss_mb\": 498.6, \"duration_s\": 3.18}\nSTAGE {\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.661, \"rss_mb\": 498.6}\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport"
+  },
+  {
+    "page": 1,
+    "config": "c2_2800_ori_on",
+    "max_dim_px": 2800,
+    "use_textline_orientation": true,
+    "render_width": 2800,
+    "render_height": 1858,
+    "png_bytes": 3761611,
+    "wall_clock_s": 180.19,
+    "timed_out": true,
+    "returncode": -1,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 19.2, \"use_textline_orientation\": true}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.179, \"rss_mb\": 54.8, \"duration_s\": 0.1626, \"width\": 2800, \"height\": 1858}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 2.55, \"rss_mb\": 58.3, \"duration_s\": 2.3685, \"applied\": false, \"reason\": \"below_threshold\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 5.692, \"rss_mb\": 488.9, \"duration_s\": 3.142}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.693, \"rss_mb\": 488.9}"
+    ],
+    "status": "timeout",
+    "tail_output": "\u001b[32mCreating model: ('PP-OCRv6_medium_rec', None, None)\u001b[0m\n\u001b[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\\Users\\sanja\\.paddlex\\official_models\\PP-OCRv6_medium_rec`.\u001b[0m\nSTAGE {\"stage\": \"model_init_done\", \"elapsed_s\": 5.692, \"rss_mb\": 488.9, \"duration_s\": 3.142}\nSTAGE {\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.693, \"rss_mb\": 488.9}\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport"
+  },
+  {
+    "page": 1,
+    "config": "c3_2400_ori_on",
+    "max_dim_px": 2400,
+    "use_textline_orientation": true,
+    "render_width": 2400,
+    "render_height": 1593,
+    "png_bytes": 2794656,
+    "wall_clock_s": 180.18,
+    "timed_out": true,
+    "returncode": -1,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 19.3, \"use_textline_orientation\": true}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.16, \"rss_mb\": 51.0, \"duration_s\": 0.1426, \"width\": 2400, \"height\": 1593}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 2.356, \"rss_mb\": 55.1, \"duration_s\": 2.1937, \"applied\": false, \"reason\": \"high_angle_spread\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 5.493, \"rss_mb\": 485.1, \"duration_s\": 3.137}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.493, \"rss_mb\": 485.1}"
+    ],
+    "status": "timeout",
+    "tail_output": "\u001b[32mCreating model: ('PP-OCRv6_medium_rec', None, None)\u001b[0m\n\u001b[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\\Users\\sanja\\.paddlex\\official_models\\PP-OCRv6_medium_rec`.\u001b[0m\nSTAGE {\"stage\": \"model_init_done\", \"elapsed_s\": 5.493, \"rss_mb\": 485.1, \"duration_s\": 3.137}\nSTAGE {\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.493, \"rss_mb\": 485.1}\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport"
+  },
+  {
+    "page": 1,
+    "config": "c4_2800_ori_off",
+    "max_dim_px": 2800,
+    "use_textline_orientation": false,
+    "render_width": 2800,
+    "render_height": 1858,
+    "png_bytes": 3761611,
+    "wall_clock_s": 180.25,
+    "timed_out": true,
+    "returncode": -1,
+    "stages": [
+      "{\"stage\": \"start\", \"elapsed_s\": 0.0, \"rss_mb\": 19.2, \"use_textline_orientation\": false}",
+      "{\"stage\": \"image_load_done\", \"elapsed_s\": 0.212, \"rss_mb\": 54.9, \"duration_s\": 0.1875, \"width\": 2800, \"height\": 1858}",
+      "{\"stage\": \"deskew_done\", \"elapsed_s\": 2.697, \"rss_mb\": 58.6, \"duration_s\": 2.4825, \"applied\": false, \"reason\": \"below_threshold\"}",
+      "{\"stage\": \"model_init_done\", \"elapsed_s\": 5.8, \"rss_mb\": 476.1, \"duration_s\": 3.103}",
+      "{\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.8, \"rss_mb\": 476.1}"
+    ],
+    "status": "timeout",
+    "tail_output": "\u001b[32mCreating model: ('PP-OCRv6_medium_rec', None, None)\u001b[0m\n\u001b[32mModel files already exist. Using cached files. To redownload, please delete the directory manually: `C:\\Users\\sanja\\.paddlex\\official_models\\PP-OCRv6_medium_rec`.\u001b[0m\nSTAGE {\"stage\": \"model_init_done\", \"elapsed_s\": 5.8, \"rss_mb\": 476.1, \"duration_s\": 3.103}\nSTAGE {\"stage\": \"ocr_predict_start\", \"elapsed_s\": 5.8, \"rss_mb\": 476.1}\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport\nReduceMeanCheckIfOneDNNSupport"
+  }
+]

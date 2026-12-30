@@ -18,7 +18,9 @@ from pydantic import BaseModel, ConfigDict, PlainSerializer
 from backend.models.boq import BOQReconciliationStatus, BOQReviewStatus
 from backend.models.document import (
     DocumentCategory,
+    DocumentExtractionMethod,
     DocumentProcessingJobStatus,
+    DocumentUnitType,
     DocumentVersionStatus,
 )
 
@@ -250,3 +252,40 @@ class DocumentBOQResponse(BaseModel):
     items: list[BOQLineItemResponse]
     validation: dict[str, Any]
     summary: BOQSummaryResponse | None = None
+
+
+class DocumentPageContentResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: UUID
+    document_id: UUID
+    version_id: UUID
+    page_number: int
+    unit_type: DocumentUnitType
+    unit_index: int
+    unit_label: str | None = None
+    raw_text: str | None = None
+    extraction_method: DocumentExtractionMethod
+    extraction_confidence: float | None = None
+    tables_json: dict[str, Any] | list[Any] | None = None
+    page_width_pt: float | None = None
+    page_height_pt: float | None = None
+    orientation: str | None = None
+    vector_path_count: int | None = None
+    image_coverage: float | None = None
+    text_blocks: list[dict[str, Any]] | None = None
+
+
+class PaginatedDocumentPagesResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    document_id: UUID
+    version_id: UUID
+    unit_count: int
+    processing_status: DocumentVersionStatus
+    outcome_code: str | None = None
+    items: list[DocumentPageContentResponse]
+    total: int
+    limit: int
+    offset: int
+    include_blocks: bool = False

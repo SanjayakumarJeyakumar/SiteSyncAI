@@ -26,6 +26,7 @@ from backend.api.routes.auth import router as auth_router
 from backend.api.routes.projects import router as projects_router
 from backend.api.routes.bim import router as bim_router
 from backend.api.routes.documents import router as documents_router
+from backend.api.routes.document_classifications import router as document_classifications_router
 from backend.api.routes.boq_review import router as boq_review_router
 from backend.database.connection import AsyncSessionLocal, close_database, engine, get_db
 from backend.models.construction_zone import ConstructionZone
@@ -182,6 +183,7 @@ app.include_router(auth_router)
 app.include_router(projects_router)
 app.include_router(bim_router)
 app.include_router(documents_router)
+app.include_router(document_classifications_router)
 app.include_router(boq_review_router)
 
 

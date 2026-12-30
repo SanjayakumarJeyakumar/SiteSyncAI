@@ -1,0 +1,164 @@
+[
+  {
+    "page_number": 1,
+    "predicted_category": "QUOTATION",
+    "boq_subtype": null,
+    "raw_score": 7.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 5.0,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_unit_price",
+        "signal_type": "table_header",
+        "source": "table_header",
+        "weight": 2.5,
+        "excerpt": "unit price"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 4.0,
+        "excerpt": "quotation"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5"
+      }
+    ],
+    "classifier_version": "rules-v2.0.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "evidence_channels_summary": {
+      "validated_tables": 1,
+      "rejected_tables": 0,
+      "ocr_header_lines": 0,
+      "ocr_item_rows": 0,
+      "strict_drawing_layout": false,
+      "negative_context_signals": []
+    },
+    "category_scores": {
+      "BOQ": 5.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 7.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 2,
+    "predicted_category": "QUOTATION",
+    "boq_subtype": null,
+    "raw_score": 10.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 3.0,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_total_est",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "total estimated cost"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_terms",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "terms and conditions"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_valid_for",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "quotation valid"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_subtotal",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "subtotal"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5"
+      }
+    ],
+    "classifier_version": "rules-v2.0.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "evidence_channels_summary": {
+      "validated_tables": 1,
+      "rejected_tables": 0,
+      "ocr_header_lines": 0,
+      "ocr_item_rows": 0,
+      "strict_drawing_layout": false,
+      "negative_context_signals": []
+    },
+    "category_scores": {
+      "BOQ": 1.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 10.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 3.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 3,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [],
+    "classifier_version": "rules-v2.0.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "evidence_channels_summary": {
+      "validated_tables": 0,
+      "rejected_tables": 0,
+      "ocr_header_lines": 0,
+      "ocr_item_rows": 0,
+      "strict_drawing_layout": false,
+      "negative_context_signals": []
+    },
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  }
+]

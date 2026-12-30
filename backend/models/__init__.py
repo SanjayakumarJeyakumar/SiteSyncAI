@@ -26,6 +26,12 @@ from backend.models.document import (
     DocumentVersion,
     DocumentVersionStatus,
 )
+from backend.models.document_classification import (
+    DocumentSection,
+    PageClassification,
+    PageClassificationReviewEvent,
+    PageClassificationReviewStatus,
+)
 from backend.models.boq import (
     BOQExtraction,
     BOQLineItem,
@@ -83,6 +89,10 @@ __all__ = [
     "DocumentPage",
     "DocumentUnitType",
     "DocumentExtractionMethod",
+    "PageClassification",
+    "PageClassificationReviewEvent",
+    "PageClassificationReviewStatus",
+    "DocumentSection",
     "BOQExtraction",
     "BOQLineItem",
     "BOQSummary",

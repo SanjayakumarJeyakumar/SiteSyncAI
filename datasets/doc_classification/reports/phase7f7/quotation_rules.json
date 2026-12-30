@@ -1,0 +1,148 @@
+[
+  {
+    "page_number": 1,
+    "predicted_category": "QUOTATION",
+    "boq_subtype": null,
+    "raw_score": 7.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 5.0,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_unit_price",
+        "signal_type": "table_header",
+        "source": "table_header",
+        "weight": 2.5,
+        "excerpt": "unit price"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 4.0,
+        "excerpt": "quotation"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 5.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 7.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 2,
+    "predicted_category": "NEEDS_REVIEW",
+    "boq_subtype": null,
+    "raw_score": 6.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "runner_up_score": 6.5,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_electrical",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "electrical"
+      },
+      {
+        "category": "MEP",
+        "rule": "mep_plumbing",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "plumbing"
+      },
+      {
+        "category": "MEP",
+        "rule": "layout_drawing_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.5,
+        "excerpt": "orientation=portrait, vectors=16, scale=False, title_block=False"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_terms",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "terms and conditions"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "qt_heading",
+        "signal_type": "heading",
+        "source": "text",
+        "weight": 4.0,
+        "excerpt": "quotation"
+      },
+      {
+        "category": "QUOTATION",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "ambiguous_overlapping_evidence",
+    "category_scores": {
+      "BOQ": 1.0,
+      "INVOICE": 3.5,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 6.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 6.5,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 3,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  }
+]

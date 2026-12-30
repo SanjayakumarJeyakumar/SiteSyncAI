@@ -1,0 +1,2218 @@
+[
+  {
+    "page_number": 1,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "BOQ",
+        "rule": "hdr_description",
+        "signal_type": "table_header",
+        "source": "table_header",
+        "weight": 1.5,
+        "excerpt": "description"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 1.5,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 2,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_plumbing",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "plumbing"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 2.5,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 3,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 4.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 3.0,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_plumbing",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "plumbing"
+      },
+      {
+        "category": "MEP",
+        "rule": "layout_drawing_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.5,
+        "excerpt": "orientation=portrait, vectors=154, scale=False, title_block=False"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 2.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 3.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 4.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 4,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "INVOICE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "INVOICE",
+        "rule": "inv_bank",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "ifsc"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=4"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 2.5,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 5,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 4.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 3.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_retention",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "retention"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=4"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 4.0,
+      "QUOTATION": 3.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 6,
+    "predicted_category": "INVOICE",
+    "boq_subtype": null,
+    "raw_score": 4.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 2.5,
+    "evidence": [
+      {
+        "category": "INVOICE",
+        "rule": "inv_heading",
+        "signal_type": "heading",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "invoice"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "inv_gst",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.0,
+        "excerpt": "gst"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 1.5,
+      "INVOICE": 4.5,
+      "PAYMENT_CERTIFICATE": 2.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 7,
+    "predicted_category": "INVOICE",
+    "boq_subtype": null,
+    "raw_score": 6.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 3.5,
+    "evidence": [
+      {
+        "category": "INVOICE",
+        "rule": "inv_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 2.5,
+        "excerpt": "invoice"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "inv_bank",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "ifsc"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "inv_gst",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.0,
+        "excerpt": "gst"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=4"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 3.5,
+      "INVOICE": 6.0,
+      "PAYMENT_CERTIFICATE": 2.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 8,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 4.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "INVOICE",
+    "runner_up_score": 3.5,
+    "evidence": [
+      {
+        "category": "INVOICE",
+        "rule": "inv_vendor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "vendor"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "inv_gst",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.0,
+        "excerpt": "gst"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=4"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 4.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 3.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 9,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 10,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_validity",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "validity"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 2.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 11,
+    "predicted_category": "BOQ",
+    "boq_subtype": "BOQ_PREAMBLE",
+    "raw_score": 9.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "BOQ",
+        "rule": "boq_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 4.5,
+        "excerpt": "bill of quantities"
+      },
+      {
+        "category": "BOQ",
+        "rule": "boq_standalone_preamble",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 5.0,
+        "excerpt": "standalone BOQ preamble"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 9.5,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 1.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 12,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 3.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "INVOICE",
+    "runner_up_score": 2.5,
+    "evidence": [
+      {
+        "category": "INVOICE",
+        "rule": "inv_vendor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "vendor"
+      },
+      {
+        "category": "INVOICE",
+        "rule": "inv_gst",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.0,
+        "excerpt": "gst"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 3.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 2.5
+    }
+  },
+  {
+    "page_number": 13,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "INVOICE",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "INVOICE",
+        "rule": "inv_vendor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "vendor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 2.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 14,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 4.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "ARCHITECTURAL",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "ARCHITECTURAL",
+        "rule": "arch_dwg_id",
+        "signal_type": "drawing_id",
+        "source": "text",
+        "weight": 4.0,
+        "excerpt": "td. (Procure Tiger) A-201-208, Wall Street-II"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 1.5,
+      "ARCHITECTURAL": 4.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 15,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 16,
+    "predicted_category": "PAYMENT_CERTIFICATE",
+    "boq_subtype": null,
+    "raw_score": 5.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "INVOICE",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_ra_bill",
+        "signal_type": "heading",
+        "source": "text",
+        "weight": 4.0,
+        "excerpt": "running account bill"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 1.5,
+      "PAYMENT_CERTIFICATE": 5.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 17,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "runner_up_score": 1.0,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_validity",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "validity"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 1.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 2.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 18,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": "BOQ_REFERENCE",
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_validity",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "validity"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 2.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 19,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 20,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": "BOQ_REFERENCE",
+    "raw_score": 3.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_heading_short",
+        "signal_type": "heading",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "specification"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 3.0
+    }
+  },
+  {
+    "page_number": 21,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": "BOQ_REFERENCE",
+    "raw_score": 3.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "BOQ",
+        "rule": "soq_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 4.5,
+        "excerpt": "schedule of quantities"
+      },
+      {
+        "category": "BOQ",
+        "rule": "boq_reference_only",
+        "signal_type": "reference",
+        "source": "text",
+        "weight": 0.0,
+        "excerpt": "BOQ referenced without standalone preamble or schedule structure"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 3.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 22,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 23,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 3.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 2.5,
+    "evidence": [
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_heading_short",
+        "signal_type": "heading",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "specification"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 2.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 3.0
+    }
+  },
+  {
+    "page_number": 24,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_workmanship",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "workmanship"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 2.0
+    }
+  },
+  {
+    "page_number": 25,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 3.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_workmanship",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "workmanship"
+      },
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_clause",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "clause"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 3.5
+    }
+  },
+  {
+    "page_number": 26,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": "BOQ_REFERENCE",
+    "raw_score": 2.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "BOQ",
+        "rule": "boq_short",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "boq"
+      },
+      {
+        "category": "BOQ",
+        "rule": "boq_reference_only",
+        "signal_type": "reference",
+        "source": "text",
+        "weight": 0.0,
+        "excerpt": "BOQ referenced without standalone preamble or schedule structure"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 2.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 27,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": "BOQ_REFERENCE",
+    "raw_score": 2.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "BOQ",
+        "rule": "boq_short",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "boq"
+      },
+      {
+        "category": "BOQ",
+        "rule": "boq_reference_only",
+        "signal_type": "reference",
+        "source": "text",
+        "weight": 0.0,
+        "excerpt": "BOQ referenced without standalone preamble or schedule structure"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 2.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 28,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 29,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 30,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 31,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 32,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 33,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 34,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 35,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 4.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 2.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_payment_due",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "payment due"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 4.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 2.0
+    }
+  },
+  {
+    "page_number": 36,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_validity",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "validity"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 2.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 37,
+    "predicted_category": "PAYMENT_CERTIFICATE",
+    "boq_subtype": null,
+    "raw_score": 4.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_retention",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "retention"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 4.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 1.5
+    }
+  },
+  {
+    "page_number": 38,
+    "predicted_category": "PAYMENT_CERTIFICATE",
+    "boq_subtype": "BOQ_REFERENCE",
+    "raw_score": 5.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 2.5,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_ra_bill",
+        "signal_type": "heading",
+        "source": "text",
+        "weight": 4.0,
+        "excerpt": "running account bill"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 5.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 2.5,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 39,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 40,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 41,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_lighting",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "lighting"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 2.5,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 42,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 43,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_shall_conform",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "shall conform"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 1.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 2.5
+    }
+  },
+  {
+    "page_number": 44,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 4.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_lighting",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "lighting"
+      },
+      {
+        "category": "MEP",
+        "rule": "layout_drawing_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.5,
+        "excerpt": "orientation=portrait, vectors=3, scale=False, title_block=True"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 4.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 45,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 46,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 3.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_workmanship",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "workmanship"
+      },
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_clause",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "clause"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 3.5
+    }
+  },
+  {
+    "page_number": 47,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_electrical",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "electrical"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 2.5,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 48,
+    "predicted_category": "MEP",
+    "boq_subtype": null,
+    "raw_score": 4.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 2.5,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_electrical",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "electrical"
+      },
+      {
+        "category": "MEP",
+        "rule": "mep_mechanical",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.0,
+        "excerpt": "mechanical"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 4.5,
+      "SPECIFICATION": 2.5
+    }
+  },
+  {
+    "page_number": 49,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "MEP",
+    "runner_up_score": 1.5,
+    "evidence": [
+      {
+        "category": "MEP",
+        "rule": "mep_electrical",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "electrical"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 1.5,
+      "STRUCTURAL": 0.0,
+      "MEP": 2.5,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 50,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 3.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 2.5,
+    "evidence": [
+      {
+        "category": "BOQ",
+        "rule": "hdr_amount",
+        "signal_type": "table_header",
+        "source": "table_header",
+        "weight": 1.5,
+        "excerpt": "amount"
+      },
+      {
+        "category": "BOQ",
+        "rule": "hdr_qty",
+        "signal_type": "table_header",
+        "source": "table_header",
+        "weight": 2.0,
+        "excerpt": "qty"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 3.5,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 2.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 51,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 52,
+    "predicted_category": "PAYMENT_CERTIFICATE",
+    "boq_subtype": null,
+    "raw_score": 4.5,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_retention",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "retention"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 4.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 53,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 54,
+    "predicted_category": "PAYMENT_CERTIFICATE",
+    "boq_subtype": null,
+    "raw_score": 11.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_certified_amt",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.5,
+        "excerpt": "certified amount"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_cert_no",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "certificate no"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_retention",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 3.0,
+        "excerpt": "retention"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "auto",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "rules_threshold_met",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 11.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 55,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "QUOTATION",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "QUOTATION",
+        "rule": "qt_validity",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 2.5,
+        "excerpt": "validity"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 2.5,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 56,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 2.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      },
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "layout_tabular_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.0,
+        "excerpt": "tables=1, max_cols=5"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 2.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 57,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 0.0,
+    "score_is_calibrated": false,
+    "runner_up_category": null,
+    "runner_up_score": 0.0,
+    "evidence": [],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 58,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 1.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "PAYMENT_CERTIFICATE",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "PAYMENT_CERTIFICATE",
+        "rule": "pc_contractor",
+        "signal_type": "keyword",
+        "source": "text",
+        "weight": 1.5,
+        "excerpt": "contractor"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 59,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 4.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "SPECIFICATION",
+    "runner_up_score": 3.0,
+    "evidence": [
+      {
+        "category": "SPECIFICATION",
+        "rule": "spec_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 4.5,
+        "excerpt": "technical specification"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "single_signal_only",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 2.0,
+      "PAYMENT_CERTIFICATE": 1.5,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 3.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 4.5
+    }
+  },
+  {
+    "page_number": 60,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": null,
+    "raw_score": 5.5,
+    "score_is_calibrated": false,
+    "runner_up_category": "ARCHITECTURAL",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "ARCHITECTURAL",
+        "rule": "arch_dwg_id",
+        "signal_type": "drawing_id",
+        "source": "text",
+        "weight": 4.0,
+        "excerpt": "Ltd. (ProcureTiger) A-201- 208, Wall Street-I"
+      },
+      {
+        "category": "ARCHITECTURAL",
+        "rule": "layout_drawing_corroboration",
+        "signal_type": "layout",
+        "source": "layout",
+        "weight": 1.5,
+        "excerpt": "orientation=portrait, vectors=15, scale=False, title_block=False"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "single_signal_only",
+    "category_scores": {
+      "BOQ": 0.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 5.5,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  },
+  {
+    "page_number": 61,
+    "predicted_category": "UNKNOWN",
+    "boq_subtype": "BOQ_REFERENCE",
+    "raw_score": 3.0,
+    "score_is_calibrated": false,
+    "runner_up_category": "BOQ",
+    "runner_up_score": 0.0,
+    "evidence": [
+      {
+        "category": "BOQ",
+        "rule": "boq_heading",
+        "signal_type": "heading",
+        "source": "heading",
+        "weight": 4.5,
+        "excerpt": "bill of quantities"
+      },
+      {
+        "category": "BOQ",
+        "rule": "boq_reference_only",
+        "signal_type": "reference",
+        "source": "text",
+        "weight": 0.0,
+        "excerpt": "BOQ referenced without standalone preamble or schedule structure"
+      }
+    ],
+    "classifier_version": "rules-v1.1.0",
+    "review_status": "needs_review",
+    "classification_method": "deterministic_rules_layout",
+    "decision_reason": "insufficient_evidence",
+    "category_scores": {
+      "BOQ": 3.0,
+      "INVOICE": 0.0,
+      "PAYMENT_CERTIFICATE": 0.0,
+      "QUOTATION": 0.0,
+      "ARCHITECTURAL": 0.0,
+      "STRUCTURAL": 0.0,
+      "MEP": 0.0,
+      "SPECIFICATION": 0.0
+    }
+  }
+]

@@ -25,6 +25,12 @@ from backend.services.document_processing.contracts import (
     resolve_paddle_python,
 )
 from backend.services.document_processing.docling_boq_normalizer import normalize_docling_boq
+from backend.services.document_processing.page_content import (
+    extract_docling_page_contents,
+    extract_paddleocr_page_content,
+    make_page_content_record,
+    remap_docling_page_numbers,
+)
 from backend.services.document_processing.pdf_inspector import (
     classify_pdf,
     reconcile_multipage_financials,
@@ -86,6 +92,10 @@ def _derive_outcome_code(
         if has_readable_content is False:
             return "NO_EXTRACTABLE_TEXT"
         return "BOQ_NOT_DETECTED" if (total_raw_regions or 0) > 0 else "NO_EXTRACTABLE_TEXT"
+    if engine == "hybrid":
+        if has_readable_content is False and (total_raw_regions or 0) == 0:
+            return "NO_EXTRACTABLE_TEXT"
+        return "BOQ_NOT_DETECTED"
     return "NO_EXTRACTABLE_TEXT"
 
 
@@ -199,6 +209,7 @@ def _base_response(
     classification: dict[str, Any] | None = None,
     warnings: list[str] | None = None,
     page_results: list[dict[str, Any]] | None = None,
+    pages: list[dict[str, Any]] | None = None,
     error: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     resolved_outcome = outcome_code or _derive_outcome_code(
@@ -219,6 +230,7 @@ def _base_response(
             "outcome_code": resolved_outcome,
         },
         "classification": classification or {"route": "none", "pages": []},
+        "pages": pages or [],
         "items": [],
         "summary": {
             "items_sum": None,
@@ -252,6 +264,7 @@ def map_to_common_schema(
     classification: dict[str, Any],
     document_type: str = "BOQ",
     page_results: list[dict[str, Any]] | None = None,
+    pages: list[dict[str, Any]] | None = None,
     page_polys_by_num: dict[int, list[list[list[float]]]] | None = None,
     page_inv_matrices: dict[int, list[list[float]] | None] | None = None,
     extra_warnings: list[str] | None = None,
@@ -415,6 +428,7 @@ def map_to_common_schema(
             "outcome_code": outcome_code,
         },
         "classification": classification,
+        "pages": pages or [],
         "items": items_out,
         "summary": {
             "items_sum": raw_sum.get("items_sum"),
@@ -516,6 +530,16 @@ def _extract_digital(
 
     doc_dict = docling_payload.get("document") if "document" in docling_payload else docling_payload
     page_results, has_readable_content = _summarize_docling_pages(doc_dict, page_count)
+    page_contents_map = extract_docling_page_contents(doc_dict, cls_info["pages"])
+    page_contents = [page_contents_map[p] for p in sorted(page_contents_map)]
+    for p_res in page_results:
+        pnum = int(p_res["page_number"])
+        if cls_info["pages"][pnum - 1].get("classification") == "empty":
+            p_res["status"] = "skipped_empty"
+            if pnum in page_contents_map:
+                page_contents_map[pnum]["status"] = "skipped_empty"
+                page_contents_map[pnum]["extraction_method"] = "none"
+                page_contents_map[pnum]["engine"] = "none"
     normalized = normalize_docling_boq(doc_dict)
     mapped = map_to_common_schema(
         normalized,
@@ -526,6 +550,7 @@ def _extract_digital(
         classification=cls_info,
         document_type=config.document_type,
         page_results=page_results,
+        pages=page_contents,
         has_readable_content=has_readable_content,
     )
     mapped["document"]["duration_seconds"] = round(time.perf_counter() - t0, 3)
@@ -558,6 +583,7 @@ def _extract_scanned_pages(
         )
 
     page_results: list[dict[str, Any]] = []
+    page_contents_by_num: dict[int, dict[str, Any]] = {}
     valid_pages: list[dict[str, Any]] = []
     page_polys_by_num: dict[int, list[list[list[float]]]] = {}
     page_inv_matrices: dict[int, list[list[float]] | None] = {}
@@ -600,6 +626,13 @@ def _extract_scanned_pages(
                             "raw_region_count": 0,
                         }
                     )
+                    page_contents_by_num[idx] = make_page_content_record(
+                        cls_page,
+                        extraction_method="none",
+                        engine="none",
+                        status="skipped_empty",
+                        render_dpi=config.render_dpi,
+                    )
                     continue
 
                 img_path = tmp_path / f"page_{idx}.png"
@@ -617,6 +650,14 @@ def _extract_scanned_pages(
                             "duration_seconds": round(time.perf_counter() - p_t0, 3),
                             "raw_region_count": 0,
                         }
+                    )
+                    page_contents_by_num[idx] = make_page_content_record(
+                        cls_page,
+                        extraction_method="ocr",
+                        engine="paddleocr",
+                        status="failed",
+                        render_dpi=config.render_dpi,
+                        error=err,
                     )
                     extra_warnings.append(f"Page {idx} failed to render: {err['message']}")
                     continue
@@ -659,6 +700,14 @@ def _extract_scanned_pages(
                             "raw_region_count": 0,
                         }
                     )
+                    page_contents_by_num[idx] = make_page_content_record(
+                        cls_page,
+                        extraction_method="ocr",
+                        engine="paddleocr",
+                        status=status_lbl,
+                        render_dpi=config.render_dpi,
+                        error=err,
+                    )
                     extra_warnings.append(f"Page {idx} {status_lbl} ({err['code']}).")
                     continue
 
@@ -682,6 +731,15 @@ def _extract_scanned_pages(
                             "raw_region_count": 0,
                         }
                     )
+                    page_contents_by_num[idx] = make_page_content_record(
+                        cls_page,
+                        extraction_method="ocr",
+                        engine="paddleocr",
+                        status="failed",
+                        deskew=deskew_meta,
+                        render_dpi=config.render_dpi,
+                        error=err,
+                    )
                     extra_warnings.append(f"Page {idx} failed ({err['code']}): {err['message']}")
                     continue
 
@@ -697,6 +755,12 @@ def _extract_scanned_pages(
 
                 valid_pages.append(
                     {"page_number": idx, "image": f"{path.name}#page={idx}", "result": res_json}
+                )
+                page_contents_by_num[idx] = extract_paddleocr_page_content(
+                    cls_page,
+                    res_json,
+                    deskew_meta=deskew_meta,
+                    render_dpi=config.render_dpi,
                 )
                 page_results.append(
                     {
@@ -714,6 +778,7 @@ def _extract_scanned_pages(
     finally:
         doc.close()
 
+    ordered_pages = [page_contents_by_num[p] for p in sorted(page_contents_by_num)]
     failed_pages = [p for p in page_results if p["status"] in ("failed", "timeout", "cancelled")]
     if not valid_pages:
         first_err = failed_pages[0]["error"] if failed_pages else {
@@ -730,6 +795,7 @@ def _extract_scanned_pages(
             classification=cls_info,
             warnings=extra_warnings,
             page_results=page_results,
+            pages=ordered_pages,
             error=first_err,
         )
         resp["document"]["duration_seconds"] = round(time.perf_counter() - t0, 3)
@@ -762,6 +828,7 @@ def _extract_scanned_pages(
         classification=cls_info,
         document_type=config.document_type,
         page_results=page_results,
+        pages=ordered_pages,
         page_polys_by_num=page_polys_by_num,
         page_inv_matrices=page_inv_matrices,
         extra_warnings=extra_warnings,
@@ -779,6 +846,423 @@ def _extract_scanned_pages(
                 rec["warnings"].append(msg)
     mapped["document"]["duration_seconds"] = round(time.perf_counter() - t0, 3)
     return mapped
+
+
+def _extract_hybrid(
+    *,
+    path: Path,
+    doc_id: str,
+    page_count: int,
+    cls_info: dict[str, Any],
+    docling_exe: Path | None,
+    paddle_exe: Path | None,
+    config: ExtractionConfig,
+    cancel_event: threading.Event | None,
+    t0: float,
+) -> dict[str, Any]:
+    """Process mixed digital/scanned/empty PDFs per page while preserving original page numbers."""
+    import pymupdf
+
+    cls_pages = cls_info["pages"]
+    digital_nums = [int(p["page_number"]) for p in cls_pages if p.get("classification") == "digital"]
+    scanned_nums = [int(p["page_number"]) for p in cls_pages if p.get("classification") in ("scanned", "mixed")]
+    empty_nums = [int(p["page_number"]) for p in cls_pages if p.get("classification") == "empty"]
+
+    page_results_by_num: dict[int, dict[str, Any]] = {}
+    page_contents_by_num: dict[int, dict[str, Any]] = {}
+    extra_warnings: list[str] = []
+    merged_items: list[dict[str, Any]] = []
+    merged_qr_checks: list[dict[str, Any]] = []
+    merged_summary: dict[str, Any] = {
+        "items_sum": None,
+        "subtotal": None,
+        "gst_rate_pct": None,
+        "gst_amount": None,
+        "grand_total": None,
+    }
+    merged_sum_prov: dict[str, Any] = {}
+    subtotal_check = None
+    gst_check = None
+    grand_total_check = None
+
+    for pnum in empty_nums:
+        cls_pg = cls_pages[pnum - 1]
+        cls_pg["deskew"] = None
+        page_results_by_num[pnum] = {
+            "page_number": pnum,
+            "status": "skipped_empty",
+            "error": None,
+            "duration_seconds": 0.0,
+            "raw_region_count": 0,
+        }
+        page_contents_by_num[pnum] = make_page_content_record(
+            cls_pg,
+            extraction_method="none",
+            engine="none",
+            status="skipped_empty",
+        )
+
+    # --- 1) Digital subset -> existing docling_runner.py ---
+    if digital_nums:
+        if docling_exe is None or not docling_exe.is_file():
+            err = {"code": "MISSING_PYTHON_ENV", "message": "Docling executable not found for digital pages."}
+            for pnum in digital_nums:
+                cls_pg = cls_pages[pnum - 1]
+                page_results_by_num[pnum] = {"page_number": pnum, "status": "failed", "error": err, "duration_seconds": 0.0}
+                page_contents_by_num[pnum] = make_page_content_record(
+                    cls_pg, extraction_method="digital_text", engine="docling", status="failed", error=err
+                )
+            extra_warnings.append(f"Digital pages {digital_nums} failed ({err['code']}).")
+        elif not config.docling_runner.is_file():
+            err = {"code": "MISSING_RUNNER_SCRIPT", "message": f"Runner not found: {config.docling_runner}"}
+            for pnum in digital_nums:
+                cls_pg = cls_pages[pnum - 1]
+                page_results_by_num[pnum] = {"page_number": pnum, "status": "failed", "error": err, "duration_seconds": 0.0}
+                page_contents_by_num[pnum] = make_page_content_record(
+                    cls_pg, extraction_method="digital_text", engine="docling", status="failed", error=err
+                )
+            extra_warnings.append(f"Digital pages {digital_nums} failed ({err['code']}).")
+        else:
+            d_t0 = time.perf_counter()
+            page_map = {subset_idx: orig_pnum for subset_idx, orig_pnum in enumerate(digital_nums, start=1)}
+            with tempfile.TemporaryDirectory() as tmp_dir:
+                subset_pdf = Path(tmp_dir) / "digital_subset.pdf"
+                out_json = Path(tmp_dir) / "docling_subset.json"
+                src_doc = pymupdf.open(str(path))
+                sub_doc = pymupdf.open()
+                try:
+                    for orig_pnum in digital_nums:
+                        sub_doc.insert_pdf(src_doc, from_page=orig_pnum - 1, to_page=orig_pnum - 1)
+                    sub_doc.save(str(subset_pdf))
+                finally:
+                    sub_doc.close()
+                    src_doc.close()
+
+                outcome = run_json_subprocess(
+                    [
+                        str(docling_exe),
+                        str(config.docling_runner),
+                        "--input-pdf",
+                        str(subset_pdf),
+                        "--output-json",
+                        str(out_json),
+                    ],
+                    output_json_path=out_json,
+                    timeout_seconds=config.digital_timeout_seconds,
+                    cancel_event=cancel_event,
+                )
+
+            d_dur = round(time.perf_counter() - d_t0, 3)
+            if not outcome.ok or outcome.payload is None or not outcome.payload.get("ok", True):
+                err_code = (
+                    outcome.error_code
+                    if (not outcome.ok or outcome.payload is None)
+                    else outcome.payload.get("error_code") or "DOCLING_EXTRACTION_FAILED"
+                )
+                err_msg = (
+                    outcome.error_message
+                    if (not outcome.ok or outcome.payload is None)
+                    else outcome.payload.get("error") or "Docling subset extraction failed."
+                )
+                status_lbl = "timeout" if outcome.timed_out else ("cancelled" if outcome.cancelled else "failed")
+                err = {"code": err_code or "DOCLING_EXTRACTION_FAILED", "message": err_msg}
+                for pnum in digital_nums:
+                    cls_pg = cls_pages[pnum - 1]
+                    page_results_by_num[pnum] = {
+                        "page_number": pnum,
+                        "status": status_lbl,
+                        "error": err,
+                        "duration_seconds": d_dur,
+                    }
+                    page_contents_by_num[pnum] = make_page_content_record(
+                        cls_pg, extraction_method="digital_text", engine="docling", status=status_lbl, error=err
+                    )
+                extra_warnings.append(f"Digital pages {digital_nums} {status_lbl} ({err['code']}).")
+            else:
+                raw_doc_dict = (
+                    outcome.payload.get("document")
+                    if "document" in outcome.payload
+                    else outcome.payload
+                )
+                remapped_doc = remap_docling_page_numbers(raw_doc_dict, page_map)
+                dig_contents = extract_docling_page_contents(
+                    remapped_doc,
+                    cls_pages,
+                    target_page_numbers=set(digital_nums),
+                )
+                for pnum, rec in dig_contents.items():
+                    page_contents_by_num[pnum] = rec
+                    txt_chars = sum(len(b.get("text") or "") for b in rec.get("text_blocks") or [])
+                    tbl_cells = sum(int(t.get("cell_count") or 0) for t in rec.get("tables") or [])
+                    page_results_by_num[pnum] = {
+                        "page_number": pnum,
+                        "status": "ok",
+                        "error": None,
+                        "duration_seconds": d_dur,
+                        "text_element_count": len(rec.get("text_blocks") or []),
+                        "text_char_count": txt_chars,
+                        "table_count": len(rec.get("tables") or []),
+                        "table_cell_count": tbl_cells,
+                        "has_readable_content": bool(txt_chars > 0 or tbl_cells > 0),
+                    }
+                dig_norm = normalize_docling_boq(remapped_doc)
+                dig_mapped = map_to_common_schema(
+                    dig_norm,
+                    document_id=doc_id,
+                    filename=path.name,
+                    page_count=page_count,
+                    engine="docling",
+                    classification=cls_info,
+                    document_type=config.document_type,
+                )
+                merged_items.extend(dig_mapped["items"])
+                merged_qr_checks.extend(dig_mapped["validation"]["quantity_rate_check"])
+                extra_warnings.extend(dig_mapped["validation"]["warnings"])
+                if dig_mapped["items"]:
+                    merged_summary = dig_mapped["summary"]
+                    merged_sum_prov = dig_mapped["validation"]["summary_provenance"]
+                    subtotal_check = dig_mapped["validation"]["subtotal_check"]
+                    gst_check = dig_mapped["validation"]["gst_check"]
+                    grand_total_check = dig_mapped["validation"]["grand_total_check"]
+
+    # --- 2) Scanned / mixed pages -> existing paddleocr_runner.py per page ---
+    if scanned_nums:
+        if paddle_exe is None or not paddle_exe.is_file():
+            err = {"code": "MISSING_PYTHON_ENV", "message": "PaddleOCR executable not found for scanned pages."}
+            for pnum in scanned_nums:
+                cls_pg = cls_pages[pnum - 1]
+                page_results_by_num[pnum] = {"page_number": pnum, "status": "failed", "error": err, "duration_seconds": 0.0, "raw_region_count": 0}
+                page_contents_by_num[pnum] = make_page_content_record(
+                    cls_pg, extraction_method="ocr", engine="paddleocr", status="failed", render_dpi=config.render_dpi, error=err
+                )
+            extra_warnings.append(f"Scanned pages {scanned_nums} failed ({err['code']}).")
+        elif not config.paddle_runner.is_file():
+            err = {"code": "MISSING_RUNNER_SCRIPT", "message": f"Runner not found: {config.paddle_runner}"}
+            for pnum in scanned_nums:
+                cls_pg = cls_pages[pnum - 1]
+                page_results_by_num[pnum] = {"page_number": pnum, "status": "failed", "error": err, "duration_seconds": 0.0, "raw_region_count": 0}
+                page_contents_by_num[pnum] = make_page_content_record(
+                    cls_pg, extraction_method="ocr", engine="paddleocr", status="failed", render_dpi=config.render_dpi, error=err
+                )
+            extra_warnings.append(f"Scanned pages {scanned_nums} failed ({err['code']}).")
+        else:
+            valid_scanned: list[dict[str, Any]] = []
+            page_polys_by_num: dict[int, list[list[list[float]]]] = {}
+            page_inv_matrices: dict[int, list[list[float]] | None] = {}
+            cfg_json = json.dumps(config.deskew.to_dict())
+            doc = pymupdf.open(str(path))
+            try:
+                with tempfile.TemporaryDirectory() as tmp_dir:
+                    tmp_path = Path(tmp_dir)
+                    for idx in scanned_nums:
+                        if cancel_event is not None and cancel_event.is_set():
+                            extra_warnings.append(f"Cancelled before page {idx}.")
+                            break
+                        cls_pg = cls_pages[idx - 1]
+                        p_t0 = time.perf_counter()
+                        img_path = tmp_path / f"page_{idx}.png"
+                        out_json = tmp_path / f"page_{idx}.json"
+                        try:
+                            render_pdf_page_to_png(doc, idx, img_path, dpi=config.render_dpi)
+                        except Exception as exc:
+                            err = {"code": "RENDER_FAILED", "message": f"Page {idx}: {type(exc).__name__}: {exc}"}
+                            cls_pg["deskew"] = None
+                            page_results_by_num[idx] = {
+                                "page_number": idx, "status": "failed", "error": err,
+                                "duration_seconds": round(time.perf_counter() - p_t0, 3), "raw_region_count": 0,
+                            }
+                            page_contents_by_num[idx] = make_page_content_record(
+                                cls_pg, extraction_method="ocr", engine="paddleocr", status="failed",
+                                render_dpi=config.render_dpi, error=err,
+                            )
+                            extra_warnings.append(f"Page {idx} failed to render: {err['message']}")
+                            continue
+
+                        try:
+                            outcome = run_json_subprocess(
+                                [
+                                    str(paddle_exe),
+                                    str(config.paddle_runner),
+                                    "--input-image",
+                                    str(img_path),
+                                    "--output-json",
+                                    str(out_json),
+                                    "--config-json",
+                                    cfg_json,
+                                ],
+                                output_json_path=out_json,
+                                timeout_seconds=config.page_timeout_seconds,
+                                cancel_event=cancel_event,
+                            )
+                        finally:
+                            img_path.unlink(missing_ok=True)
+
+                        if not outcome.ok or outcome.payload is None:
+                            status_lbl = "timeout" if outcome.timed_out else ("cancelled" if outcome.cancelled else "failed")
+                            err = {
+                                "code": outcome.error_code or "SUBPROCESS_FAILED",
+                                "message": outcome.error_message or f"Page {idx} OCR runner failed.",
+                            }
+                            cls_pg["deskew"] = None
+                            page_results_by_num[idx] = {
+                                "page_number": idx, "status": status_lbl, "error": err,
+                                "duration_seconds": round(time.perf_counter() - p_t0, 3), "raw_region_count": 0,
+                            }
+                            page_contents_by_num[idx] = make_page_content_record(
+                                cls_pg, extraction_method="ocr", engine="paddleocr", status=status_lbl,
+                                render_dpi=config.render_dpi, error=err,
+                            )
+                            extra_warnings.append(f"Page {idx} {status_lbl} ({err['code']}).")
+                            continue
+
+                        payload = outcome.payload
+                        deskew_meta = payload.get("deskew")
+                        cls_pg["deskew"] = deskew_meta
+                        if not payload.get("ok"):
+                            err = {
+                                "code": payload.get("error_code") or "OCR_INFERENCE_FAILED",
+                                "message": payload.get("error") or f"Page {idx}: OCR runner reported failure.",
+                            }
+                            page_results_by_num[idx] = {
+                                "page_number": idx, "status": "failed", "error": err,
+                                "duration_seconds": round(time.perf_counter() - p_t0, 3), "raw_region_count": 0,
+                            }
+                            page_contents_by_num[idx] = make_page_content_record(
+                                cls_pg, extraction_method="ocr", engine="paddleocr", status="failed",
+                                deskew=deskew_meta, render_dpi=config.render_dpi, error=err,
+                            )
+                            extra_warnings.append(f"Page {idx} failed ({err['code']}): {err['message']}")
+                            continue
+
+                        res_json = payload.get("result") or {"res": {}}
+                        res_inner = res_json.get("res") or {}
+                        polys = res_inner.get("rec_polys") or res_inner.get("dt_polys")
+                        if isinstance(polys, list) and polys:
+                            page_polys_by_num[idx] = [
+                                [[float(pt[0]), float(pt[1])] for pt in poly] for poly in polys
+                            ]
+                        if isinstance(deskew_meta, dict) and deskew_meta.get("applied"):
+                            page_inv_matrices[idx] = deskew_meta.get("inverse_matrix_2x3")
+                        valid_scanned.append(
+                            {"page_number": idx, "image": f"{path.name}#page={idx}", "result": res_json}
+                        )
+                        page_contents_by_num[idx] = extract_paddleocr_page_content(
+                            cls_pg, res_json, deskew_meta=deskew_meta, render_dpi=config.render_dpi
+                        )
+                        page_results_by_num[idx] = {
+                            "page_number": idx,
+                            "status": "ok",
+                            "error": None,
+                            "duration_seconds": round(time.perf_counter() - p_t0, 3),
+                            "deskew_seconds": payload.get("deskew_seconds"),
+                            "init_seconds": payload.get("init_seconds"),
+                            "ocr_seconds": payload.get("ocr_seconds"),
+                            "rss_mb": payload.get("rss_mb"),
+                            "raw_region_count": payload.get("raw_region_count", 0),
+                            "has_readable_content": bool(page_contents_by_num[idx].get("raw_text")),
+                        }
+            finally:
+                doc.close()
+
+            if valid_scanned:
+                ocr_parsed = parse_boq_document(valid_scanned, source_file=path.name)
+                ocr_mapped = map_to_common_schema(
+                    ocr_parsed,
+                    document_id=doc_id,
+                    filename=path.name,
+                    page_count=page_count,
+                    engine="paddleocr",
+                    classification=cls_info,
+                    document_type=config.document_type,
+                    page_polys_by_num=page_polys_by_num,
+                    page_inv_matrices=page_inv_matrices,
+                )
+                merged_items.extend(ocr_mapped["items"])
+                merged_qr_checks.extend(ocr_mapped["validation"]["quantity_rate_check"])
+                extra_warnings.extend(ocr_mapped["validation"]["warnings"])
+                if not merged_summary.get("items_sum") and ocr_mapped["items"]:
+                    merged_summary = ocr_mapped["summary"]
+                    merged_sum_prov = ocr_mapped["validation"]["summary_provenance"]
+                    subtotal_check = ocr_mapped["validation"]["subtotal_check"]
+                    gst_check = ocr_mapped["validation"]["gst_check"]
+                    grand_total_check = ocr_mapped["validation"]["grand_total_check"]
+
+    ordered_results = [page_results_by_num[p] for p in sorted(page_results_by_num)]
+    ordered_pages = [page_contents_by_num[p] for p in sorted(page_contents_by_num)]
+    ok_pages = [p for p in ordered_results if p["status"] == "ok"]
+    failed_pages = [p for p in ordered_results if p["status"] in ("failed", "timeout", "cancelled")]
+    any_readable = any(bool(pg.get("raw_text")) for pg in ordered_pages if pg.get("status") == "ok")
+
+    if not ok_pages:
+        first_err = failed_pages[0]["error"] if failed_pages else {
+            "code": "NO_PROCESSABLE_PAGES",
+            "message": "No pages could be processed.",
+        }
+        status = "FAILED"
+        doc_error: dict[str, Any] | None = first_err
+    elif failed_pages:
+        status = "PARTIAL_SUCCESS"
+        doc_error = {
+            "code": "PARTIAL_PAGE_FAILURE",
+            "message": f"{len(failed_pages)} of {len(failed_pages) + len(ok_pages)} page(s) failed.",
+            "failed_pages": [p["page_number"] for p in failed_pages],
+        }
+    elif merged_items:
+        status = "SUCCESS"
+        doc_error = None
+    else:
+        status = "EMPTY_EXTRACTION"
+        doc_error = None
+        extra_warnings.append("No BOQ items were extracted.")
+
+    outcome_code = _derive_outcome_code(
+        extraction_status=status,
+        engine="hybrid",
+        item_count=len(merged_items),
+        total_raw_regions=sum(int(p.get("raw_region_count") or 0) for p in ok_pages),
+        error_code=(doc_error or {}).get("code"),
+        has_readable_content=any_readable,
+    )
+    reconciliation = reconcile_multipage_financials(
+        [
+            {
+                "item": it.get("item"),
+                "amount": it.get("amount"),
+                "page_number": ((it.get("provenance") or {}).get("amount") or {}).get("source_page")
+                or ((it.get("provenance") or {}).get("item") or {}).get("source_page"),
+            }
+            for it in merged_items
+        ],
+        {**merged_summary, "provenance": merged_sum_prov},
+    )
+    return {
+        "document": {
+            "document_id": doc_id,
+            "filename": path.name,
+            "page_count": page_count,
+            "document_type": config.document_type,
+            "extraction_engine": "hybrid",
+            "extraction_status": status,
+            "outcome_code": outcome_code,
+            "duration_seconds": round(time.perf_counter() - t0, 3),
+        },
+        "classification": cls_info,
+        "pages": ordered_pages,
+        "items": merged_items,
+        "summary": merged_summary,
+        "validation": {
+            "quantity_rate_check": merged_qr_checks,
+            "subtotal_check": subtotal_check,
+            "gst_check": gst_check,
+            "grand_total_check": grand_total_check,
+            "outcome_code": outcome_code,
+            "summary_provenance": merged_sum_prov,
+            "reconciliation": reconciliation,
+            "page_results": ordered_results,
+            "warnings": extra_warnings,
+        },
+        "error": doc_error,
+    }
 
 
 def extract_document(
@@ -819,7 +1303,7 @@ def extract_document(
 
     route = cls_info["route"]
     page_count = cls_info["page_count"]
-    if route in ("EMPTY_DOCUMENT", "UNSUPPORTED_MIXED_DOCUMENT"):
+    if route == "EMPTY_DOCUMENT":
         return _base_response(
             document_id=doc_id,
             filename=path.name,
@@ -828,6 +1312,21 @@ def extract_document(
             extraction_engine="none",
             extraction_status=route,
             classification=cls_info,
+        )
+
+    if route == "hybrid":
+        docling_exe = resolve_docling_python(cfg.docling_python)
+        paddle_exe = resolve_paddle_python(cfg.paddle_python)
+        return _extract_hybrid(
+            path=path,
+            doc_id=doc_id,
+            page_count=page_count,
+            cls_info=cls_info,
+            docling_exe=docling_exe,
+            paddle_exe=paddle_exe,
+            config=cfg,
+            cancel_event=cancel_event,
+            t0=t0,
         )
 
     exe = resolve_docling_python(cfg.docling_python) if route == "docling" else resolve_paddle_python(cfg.paddle_python)

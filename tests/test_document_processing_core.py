@@ -148,7 +148,7 @@ class TestDocumentProcessingCore(unittest.TestCase):
             res_pgs = extract_document(DIGITAL_SAMPLES[3][1], config=ExtractionConfig(max_pdf_pages=1))
             self.assertEqual(res_pgs["error"]["code"], "TOO_MANY_PAGES")
 
-            # Mixed digital + scanned rejected
+            # Mixed digital + scanned routed via hybrid per-page pipeline (Phase 7B)
             mx = Path(tmp) / "mixed.pdf"
             dm = pymupdf.open()
             s1 = pymupdf.open(str(DIGITAL_SAMPLES[0][1]))
@@ -159,9 +159,12 @@ class TestDocumentProcessingCore(unittest.TestCase):
             s2.close()
             dm.save(str(mx))
             dm.close()
-            res_mx = extract_document(mx)
-            self.assertEqual(res_mx["document"]["extraction_status"], "UNSUPPORTED_MIXED_DOCUMENT")
-            self.assertEqual(res_mx["document"]["outcome_code"], "UNSUPPORTED_MIXED_DOCUMENT")
+            from backend.services.document_processing.pdf_inspector import classify_pdf
+            cls_mx = classify_pdf(mx)
+            self.assertEqual(cls_mx["route"], "hybrid")
+            self.assertEqual(cls_mx["page_count"], 2)
+            self.assertEqual(cls_mx["pages"][0]["classification"], "digital")
+            self.assertEqual(cls_mx["pages"][1]["classification"], "scanned")
 
     def test_partial_page_failure_and_outcome_codes_mocked(self):
         with tempfile.TemporaryDirectory() as tmp:

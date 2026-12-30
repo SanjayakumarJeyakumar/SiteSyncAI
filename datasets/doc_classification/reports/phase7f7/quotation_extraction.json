@@ -1,0 +1,647 @@
+{
+  "document": {
+    "document_id": "1d584937-2cb3-4000-8ef8-588a9cc67991",
+    "filename": "Construction-Quotation-with-Material.pdf",
+    "page_count": 3,
+    "document_type": "BOQ",
+    "extraction_engine": "docling",
+    "extraction_status": "EMPTY_EXTRACTION",
+    "outcome_code": "BOQ_NOT_DETECTED",
+    "duration_seconds": 12.823
+  },
+  "classification": {
+    "page_count": 3,
+    "route": "docling",
+    "pages": [
+      {
+        "page_number": 1,
+        "char_count": 588,
+        "image_coverage": 0.0,
+        "classification": "digital",
+        "page_width_pt": 612.0,
+        "page_height_pt": 792.0,
+        "orientation": "portrait",
+        "rotation_deg": 0,
+        "image_count": 0,
+        "vector_path_count": 13
+      },
+      {
+        "page_number": 2,
+        "char_count": 625,
+        "image_coverage": 0.0,
+        "classification": "digital",
+        "page_width_pt": 612.0,
+        "page_height_pt": 792.0,
+        "orientation": "portrait",
+        "rotation_deg": 0,
+        "image_count": 0,
+        "vector_path_count": 16
+      },
+      {
+        "page_number": 3,
+        "char_count": 71,
+        "image_coverage": 0.0,
+        "classification": "digital",
+        "page_width_pt": 612.0,
+        "page_height_pt": 792.0,
+        "orientation": "portrait",
+        "rotation_deg": 0,
+        "image_count": 0,
+        "vector_path_count": 2
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_method": "digital_text",
+      "engine": "docling",
+      "status": "ok",
+      "raw_text": "Construction Quotation with Material\nCompany Name: XYZ Construction Ltd.\nAddress: 123 Construction Avenue, Buildtown, BT 45678\nPhone: (123) 456-7890\nEmail: contact@xyzconstruction.com\nDate: October 29, 2024\nQuotation #: 2024-1029\nCustomer Information\nName: John Doe\nAddress: 789 Residential Road, Homestead, HS 54321\nPhone: (987) 654-3210\nEmail: johndoe@email.com\nProject Description\nProject Name: Home Renovation\nLocation: 789 Residential Road, Homestead, HS 54321\nStart Date: November 15, 2024\nCompletion Date: February 15, 2025\nQuotation Summary\nCopyright @ SampleTemplates.com\nItem No. | Description | Quantit y | Unit Price | Total Price\n01 | Concrete (1 cubic meter) | 15 | $130 | $1,950",
+      "text_blocks": [
+        {
+          "text": "Construction Quotation with Material",
+          "label": "section_header",
+          "bbox": [
+            117.4555665,
+            725.5281258,
+            496.04443320000007,
+            662.3373342941177
+          ]
+        },
+        {
+          "text": "Company Name: XYZ Construction Ltd.",
+          "label": "text",
+          "bbox": [
+            72.0,
+            626.319843975,
+            287.40820487999997,
+            615.7192170186436
+          ]
+        },
+        {
+          "text": "Address: 123 Construction Avenue, Buildtown, BT 45678",
+          "label": "text",
+          "bbox": [
+            72.0,
+            604.569843975,
+            379.28906040000004,
+            593.9692170186436
+          ]
+        },
+        {
+          "text": "Phone: (123) 456-7890",
+          "label": "text",
+          "bbox": [
+            72.0,
+            582.819843975,
+            198.05859378000002,
+            572.2192170186436
+          ]
+        },
+        {
+          "text": "Email: contact@xyzconstruction.com",
+          "label": "text",
+          "bbox": [
+            72.0,
+            561.069843975,
+            270.91992174000006,
+            550.4692170186436
+          ]
+        },
+        {
+          "text": "Date: October 29, 2024",
+          "label": "text",
+          "bbox": [
+            72.0,
+            539.319843975,
+            198.07031232000003,
+            528.7192170186436
+          ]
+        },
+        {
+          "text": "Quotation #: 2024-1029",
+          "label": "text",
+          "bbox": [
+            72.0,
+            517.569843975,
+            203.37890586,
+            506.9692170186436
+          ]
+        },
+        {
+          "text": "Customer Information",
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            484.06402361145507,
+            186.81623836770993,
+            474.34678201394865
+          ]
+        },
+        {
+          "text": "Name: John Doe",
+          "label": "text",
+          "bbox": [
+            72.0,
+            452.069844195,
+            160.30229205,
+            441.4692172386436
+          ]
+        },
+        {
+          "text": "Address: 789 Residential Road, Homestead, HS 54321",
+          "label": "text",
+          "bbox": [
+            72.0,
+            430.569843975,
+            370.16601540000005,
+            419.9692170186436
+          ]
+        },
+        {
+          "text": "Phone: (987) 654-3210",
+          "label": "text",
+          "bbox": [
+            72.0,
+            408.819843975,
+            198.05859378000002,
+            398.2192170186436
+          ]
+        },
+        {
+          "text": "Email: johndoe@email.com",
+          "label": "text",
+          "bbox": [
+            72.0,
+            387.069843975,
+            220.91601558,
+            376.4692170186436
+          ]
+        },
+        {
+          "text": "Project Description",
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            353.56402361145507,
+            172.79153844270996,
+            343.84678201394865
+          ]
+        },
+        {
+          "text": "Project Name: Home Renovation",
+          "label": "text",
+          "bbox": [
+            72.0,
+            321.569844195,
+            245.30488587000002,
+            310.9692172386436
+          ]
+        },
+        {
+          "text": "Location: 789 Residential Road, Homestead, HS 54321",
+          "label": "text",
+          "bbox": [
+            72.0,
+            300.069843975,
+            372.1464879,
+            289.4692170186436
+          ]
+        },
+        {
+          "text": "Start Date: November 15, 2024",
+          "label": "text",
+          "bbox": [
+            72.0,
+            278.319843975,
+            241.41210732000002,
+            267.7192170186436
+          ]
+        },
+        {
+          "text": "Completion Date: February 15, 2025",
+          "label": "text",
+          "bbox": [
+            72.0,
+            256.569843975,
+            272.73047232,
+            245.96921701864358
+          ]
+        },
+        {
+          "text": "Quotation Summary",
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            223.064023611455,
+            177.0527303790381,
+            213.34678201394865
+          ]
+        },
+        {
+          "text": "Copyright @ SampleTemplates.com",
+          "label": "page_footer",
+          "bbox": [
+            357.378915,
+            36.064023163955085,
+            540.0069479072899,
+            26.346781566448612
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "table_index": 0,
+          "source_ref": "#/tables/0",
+          "headers": [
+            "Item No.",
+            "Description",
+            "Quantit y",
+            "Unit Price",
+            "Total Price"
+          ],
+          "rows": [
+            [
+              "Item No.",
+              "Description",
+              "Quantit y",
+              "Unit Price",
+              "Total Price"
+            ],
+            [
+              "01",
+              "Concrete (1 cubic meter)",
+              "15",
+              "$130",
+              "$1,950"
+            ]
+          ],
+          "row_count": 2,
+          "col_count": 5,
+          "cell_count": 10,
+          "bbox": [
+            71.7869644165039,
+            204.78515625,
+            493.18115234375,
+            91.9404296875
+          ]
+        }
+      ],
+      "page_width_pt": 612.0,
+      "page_height_pt": 792.0,
+      "orientation": "portrait",
+      "rotation_deg": 0,
+      "char_count": 588,
+      "image_coverage": 0.0,
+      "image_count": 0,
+      "vector_path_count": 13,
+      "ocr_confidence": null,
+      "deskew": null,
+      "render_metadata": {
+        "source_page_number": 1,
+        "render_dpi": null,
+        "page_width_pt": 612.0,
+        "page_height_pt": 792.0,
+        "orientation": "portrait",
+        "rotation_deg": 0
+      },
+      "error": null
+    },
+    {
+      "page_number": 2,
+      "extraction_method": "digital_text",
+      "engine": "docling",
+      "status": "ok",
+      "raw_text": "Subtotal: $11,500\nTax (8%): $920\nTotal Estimated Cost: $12,420\nTerms and Conditions\nQuotation valid for 30 days from the date issued.\nPayment terms: 50% deposit required before commencement of work; balance due upon completion.\nAll materials supplied as per quotation specifications.\nChanges to the scope of work may result in adjustments to the final invoice.\nAuthorized Signature:\nName: Alice Smith\nCopyright @ SampleTemplates.com\n02 | Reinforcing Steel Rods (1 ton) | 2 | $600 | $1,200\n03 | Plywood Sheets (4x8 ft) | 50 | $22 | $1,100\n04 | Electrical Wire (100 meters) | 1 | $100 | $100\n05 | Paint (1 gallon) | 20 | $35 | $700\n06 | Ceramic Tiles (1 square meter) | 100 | $30 | $3,000\n07 | Plumbing Pipes (1 meter) | 30 | $15 | $450\n08 | Roofing Material (1 square meter) | 70 | $50 | $3,500",
+      "text_blocks": [
+        {
+          "text": "Subtotal: $11,500",
+          "label": "text",
+          "bbox": [
+            72.0,
+            387.8140231639551,
+            161.80922322903808,
+            378.0967815664486
+          ]
+        },
+        {
+          "text": "Tax (8%): $920",
+          "label": "text",
+          "bbox": [
+            72.0,
+            356.3140231639551,
+            147.55894842903808,
+            346.5967815664486
+          ]
+        },
+        {
+          "text": "Total Estimated Cost: $12,420",
+          "label": "text",
+          "bbox": [
+            72.0,
+            324.8140231639551,
+            226.9624746540381,
+            315.0967815664486
+          ]
+        },
+        {
+          "text": "Terms and Conditions",
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            293.3140231639551,
+            187.22314062903808,
+            283.5967815664486
+          ]
+        },
+        {
+          "text": "Quotation valid for 30 days from the date issued.",
+          "label": "list_item",
+          "bbox": [
+            90.0,
+            261.569844195,
+            366.14648424,
+            250.96921723864352
+          ]
+        },
+        {
+          "text": "Payment terms: 50% deposit required before commencement of work; balance due upon completion.",
+          "label": "list_item",
+          "bbox": [
+            90.0,
+            240.06984397500003,
+            525.5390660399999,
+            207.71921701864358
+          ]
+        },
+        {
+          "text": "All materials supplied as per quotation specifications.",
+          "label": "list_item",
+          "bbox": [
+            90.0,
+            196.56984397500003,
+            389.48437290000004,
+            185.96921701864358
+          ]
+        },
+        {
+          "text": "Changes to the scope of work may result in adjustments to the final invoice.",
+          "label": "list_item",
+          "bbox": [
+            90.0,
+            174.81984397500003,
+            508.8749998799999,
+            164.21921701864358
+          ]
+        },
+        {
+          "text": "Authorized Signature:",
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            141.06984397500003,
+            197.3320314,
+            130.46921701864358
+          ]
+        },
+        {
+          "text": "Name: Alice Smith",
+          "label": "text",
+          "bbox": [
+            72.0,
+            119.31984397500003,
+            172.03125033,
+            108.71921701864358
+          ]
+        },
+        {
+          "text": "Copyright @ SampleTemplates.com",
+          "label": "page_footer",
+          "bbox": [
+            357.378915,
+            36.064023163955085,
+            540.0069479072899,
+            26.346781566448612
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "table_index": 1,
+          "source_ref": "#/tables/1",
+          "headers": [
+            "02",
+            "Reinforcing Steel Rods (1 ton)",
+            "2",
+            "$600",
+            "$1,200"
+          ],
+          "rows": [
+            [
+              "02",
+              "Reinforcing Steel Rods (1 ton)",
+              "2",
+              "$600",
+              "$1,200"
+            ],
+            [
+              "03",
+              "Plywood Sheets (4x8 ft)",
+              "50",
+              "$22",
+              "$1,100"
+            ],
+            [
+              "04",
+              "Electrical Wire (100 meters)",
+              "1",
+              "$100",
+              "$100"
+            ],
+            [
+              "05",
+              "Paint (1 gallon)",
+              "20",
+              "$35",
+              "$700"
+            ],
+            [
+              "06",
+              "Ceramic Tiles (1 square meter)",
+              "100",
+              "$30",
+              "$3,000"
+            ],
+            [
+              "07",
+              "Plumbing Pipes (1 meter)",
+              "30",
+              "$15",
+              "$450"
+            ],
+            [
+              "08",
+              "Roofing Material (1 square meter)",
+              "70",
+              "$50",
+              "$3,500"
+            ]
+          ],
+          "row_count": 7,
+          "col_count": 5,
+          "cell_count": 35,
+          "bbox": [
+            71.32868957519531,
+            738.9009819030762,
+            492.9232177734375,
+            401.46014404296875
+          ]
+        }
+      ],
+      "page_width_pt": 612.0,
+      "page_height_pt": 792.0,
+      "orientation": "portrait",
+      "rotation_deg": 0,
+      "char_count": 625,
+      "image_coverage": 0.0,
+      "image_count": 0,
+      "vector_path_count": 16,
+      "ocr_confidence": null,
+      "deskew": null,
+      "render_metadata": {
+        "source_page_number": 2,
+        "render_dpi": null,
+        "page_width_pt": 612.0,
+        "page_height_pt": 792.0,
+        "orientation": "portrait",
+        "rotation_deg": 0
+      },
+      "error": null
+    },
+    {
+      "page_number": 3,
+      "extraction_method": "digital_text",
+      "engine": "docling",
+      "status": "ok",
+      "raw_text": "Position: Project Manager\nDate: October 29, 2024\nCopyright @ SampleTemplates.com",
+      "text_blocks": [
+        {
+          "text": "Position: Project Manager",
+          "label": "text",
+          "bbox": [
+            72.0,
+            735.069843975,
+            214.70507784000003,
+            724.4692170186436
+          ]
+        },
+        {
+          "text": "Date: October 29, 2024",
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            713.319843975,
+            198.07031232000003,
+            702.7192170186436
+          ]
+        },
+        {
+          "text": "Copyright @ SampleTemplates.com",
+          "label": "page_footer",
+          "bbox": [
+            357.378915,
+            36.064023163955085,
+            540.0069479072899,
+            26.346781566448612
+          ]
+        }
+      ],
+      "tables": [],
+      "page_width_pt": 612.0,
+      "page_height_pt": 792.0,
+      "orientation": "portrait",
+      "rotation_deg": 0,
+      "char_count": 71,
+      "image_coverage": 0.0,
+      "image_count": 0,
+      "vector_path_count": 2,
+      "ocr_confidence": null,
+      "deskew": null,
+      "render_metadata": {
+        "source_page_number": 3,
+        "render_dpi": null,
+        "page_width_pt": 612.0,
+        "page_height_pt": 792.0,
+        "orientation": "portrait",
+        "rotation_deg": 0
+      },
+      "error": null
+    }
+  ],
+  "items": [],
+  "summary": {
+    "items_sum": null,
+    "subtotal": null,
+    "gst_rate_pct": null,
+    "gst_amount": null,
+    "grand_total": null
+  },
+  "validation": {
+    "quantity_rate_check": [],
+    "subtotal_check": null,
+    "gst_check": null,
+    "grand_total_check": null,
+    "outcome_code": "BOQ_NOT_DETECTED",
+    "summary_provenance": {},
+    "reconciliation": {
+      "page_item_counts": {},
+      "page_items_sums": {},
+      "document_item_count": 0,
+      "document_items_sum": null,
+      "duplicate_item_codes": [],
+      "summary_pages_detected": [],
+      "duplicate_summary_detected": false,
+      "summary_scope_status": "not_found",
+      "warnings": []
+    },
+    "page_results": [
+      {
+        "page_number": 1,
+        "status": "ok",
+        "error": null,
+        "text_element_count": 19,
+        "text_char_count": 562,
+        "table_count": 1,
+        "table_cell_count": 10,
+        "has_readable_content": true
+      },
+      {
+        "page_number": 2,
+        "status": "ok",
+        "error": null,
+        "text_element_count": 11,
+        "text_char_count": 422,
+        "table_count": 1,
+        "table_cell_count": 35,
+        "has_readable_content": true
+      },
+      {
+        "page_number": 3,
+        "status": "ok",
+        "error": null,
+        "text_element_count": 3,
+        "text_char_count": 78,
+        "table_count": 0,
+        "table_cell_count": 0,
+        "has_readable_content": true
+      }
+    ],
+    "warnings": [
+      "Table '#/tables/1' on page 2 has no recognized BOQ header; not merged.",
+      "Skipped non-item row 1 in #/tables/0 (page 1): item='01'.",
+      "No BOQ items were extracted."
+    ]
+  },
+  "error": null
+}

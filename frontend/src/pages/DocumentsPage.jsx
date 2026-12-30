@@ -17,6 +17,8 @@ import {
 } from '../lib/documentsApi.js'
 import { BoqReviewWorkspace } from '../components/BoqReviewWorkspace.jsx'
 import { DocumentUploadModal } from '../components/DocumentUploadModal.jsx'
+import { DocumentViewer } from '../components/DocumentViewer.jsx'
+import { PageClassificationsPanel } from '../components/PageClassificationsPanel.jsx'
 import { IconArrowLeft, IconFile, IconUpload } from '../components/Icons.jsx'
 import {
   Button,
@@ -41,6 +43,7 @@ function DocumentDetailView({
   const [versions, setVersions] = useState([])
   const [job, setJob] = useState(null)
   const [selectedVersionId, setSelectedVersionId] = useState('')
+  const [selectedPage, setSelectedPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [pollError, setPollError] = useState('')
@@ -217,6 +220,34 @@ function DocumentDetailView({
         </button>
         <button
           type="button"
+          className={`tab-btn ${subTab === 'pdf' ? 'active' : ''}`}
+          onClick={() => setSubTab('pdf')}
+        >
+          Original PDF
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${subTab === 'content' ? 'active' : ''}`}
+          onClick={() => setSubTab('content')}
+        >
+          Extracted Content
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${subTab === 'tables' ? 'active' : ''}`}
+          onClick={() => setSubTab('tables')}
+        >
+          Tables
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${subTab === 'classifications' ? 'active' : ''}`}
+          onClick={() => setSubTab('classifications')}
+        >
+          Classifications
+        </button>
+        <button
+          type="button"
           className={`tab-btn ${subTab === 'boq' ? 'active' : ''}`}
           onClick={() => setSubTab('boq')}
         >
@@ -338,6 +369,82 @@ function DocumentDetailView({
               </table>
             </div>
           </section>
+        </div>
+      )}
+
+      {(subTab === 'pdf' || subTab === 'content' || subTab === 'tables') && (
+        <div>
+          {versions.length > 1 && (
+            <div className="docs-toolbar">
+              <label htmlFor="viewer-version-select" style={{ fontSize: 12, color: 'var(--muted)' }}>
+                Version:
+              </label>
+              <select
+                id="viewer-version-select"
+                value={activeVer?.id || ''}
+                onChange={(e) => {
+                  setSelectedVersionId(e.target.value)
+                  setSelectedPage(1)
+                }}
+              >
+                {versions.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    v{v.version_number} — {v.outcome_code || v.processing_status}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <DocumentViewer
+            documentId={doc.id}
+            versionId={activeVer?.id || undefined}
+            mode={subTab}
+            selectedPage={selectedPage}
+            onPageChange={setSelectedPage}
+            outcomeCode={activeVer?.outcome_code || currentVer?.outcome_code}
+            processingStatus={activeVer?.processing_status || currentVer?.processing_status}
+            jobStatus={job && activeVer?.id === currentVer?.id ? job.status : undefined}
+            errorCode={job && activeVer?.id === currentVer?.id ? job.error_code : undefined}
+            attempts={job && activeVer?.id === currentVer?.id ? job.attempts : undefined}
+            maxAttempts={job && activeVer?.id === currentVer?.id ? job.max_attempts : undefined}
+            title={doc.title}
+          />
+        </div>
+      )}
+
+      {subTab === 'classifications' && (
+        <div>
+          {versions.length > 1 && (
+            <div className="docs-toolbar">
+              <label htmlFor="cls-version-select" style={{ fontSize: 12, color: 'var(--muted)' }}>
+                Version:
+              </label>
+              <select
+                id="cls-version-select"
+                value={activeVer?.id || ''}
+                onChange={(e) => {
+                  setSelectedVersionId(e.target.value)
+                  setSelectedPage(1)
+                }}
+              >
+                {versions.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    v{v.version_number} — {v.outcome_code || v.processing_status}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <PageClassificationsPanel
+            key={`${doc.id}-${activeVer?.id || 'current'}-cls`}
+            documentId={doc.id}
+            versionId={activeVer?.id || undefined}
+            onNavigateToPage={(pg) => {
+              setSelectedPage(pg)
+              setSubTab('pdf')
+            }}
+            onNotice={onNotice}
+          />
         </div>
       )}
 

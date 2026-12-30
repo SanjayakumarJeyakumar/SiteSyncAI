@@ -1,0 +1,123 @@
+{
+  "classifier_version": "rules-v1.1.0",
+  "accept_vlm_on_rule_unknown": false,
+  "ollama_service_available": true,
+  "ollama_model_available": true,
+  "gpu_before": {
+    "mem_used_mib": 0,
+    "mem_total_mib": 8188,
+    "gpu_util_pct": 0,
+    "temp_c": 43.8
+  },
+  "documents": {
+    "quotation": {
+      "filename": "Construction-Quotation-with-Material.pdf",
+      "file_size_bytes": 78513,
+      "sha256": "aba6ac21d7c2654f51197480b78862de9efeb35931d7eb18cc80c3decca15ccd",
+      "route": "docling",
+      "extraction_engine": "docling",
+      "extraction_status": "EMPTY_EXTRACTION",
+      "outcome_code": "BOQ_NOT_DETECTED",
+      "total_pages": 3,
+      "successful_extraction_pages": 3,
+      "empty_extraction_pages": 0,
+      "extraction_seconds": 12.82,
+      "rules_seconds": 0.013,
+      "hybrid_seconds": 12.44,
+      "rule_category_distribution": {
+        "QUOTATION": 1,
+        "NEEDS_REVIEW": 1,
+        "UNKNOWN": 1
+      },
+      "hybrid_category_distribution": {
+        "QUOTATION": 1,
+        "NEEDS_REVIEW": 1,
+        "UNKNOWN": 1
+      },
+      "boq_subtype_distribution": {},
+      "rule_unknown_count": 1,
+      "rule_needs_review_count": 1,
+      "hybrid_unknown_count": 1,
+      "hybrid_needs_review_count": 1,
+      "rule_auto_coverage": 0.3333,
+      "hybrid_auto_coverage": 0.3333,
+      "vlm_escalation_count": 2,
+      "vlm_failure_count": 0,
+      "vlm_statuses": {
+        "success": 2
+      },
+      "rules_vlm_disagreements": 1,
+      "outputs": {
+        "extraction": "datasets\\doc_classification\\reports\\phase7f7\\quotation_extraction.json",
+        "rules": "datasets\\doc_classification\\reports\\phase7f7\\quotation_rules.json",
+        "hybrid": "datasets\\doc_classification\\reports\\phase7f7\\quotation_hybrid.json"
+      }
+    },
+    "tezpur_bid": {
+      "filename": "11052020_TEZPUR _civil_Technical Bid.pdf",
+      "file_size_bytes": 1540154,
+      "sha256": "02c1fc9ce778824999d7857ffbc010ea1921bc3638df9c8098f59b8fb5a70eb5",
+      "route": "docling",
+      "extraction_engine": "docling",
+      "extraction_status": "EMPTY_EXTRACTION",
+      "outcome_code": "BOQ_NOT_DETECTED",
+      "total_pages": 61,
+      "successful_extraction_pages": 61,
+      "empty_extraction_pages": 0,
+      "extraction_seconds": 60.66,
+      "rules_seconds": 0.354,
+      "hybrid_seconds": 173.97,
+      "rule_category_distribution": {
+        "UNKNOWN": 52,
+        "INVOICE": 2,
+        "BOQ": 1,
+        "PAYMENT_CERTIFICATE": 5,
+        "MEP": 1
+      },
+      "hybrid_category_distribution": {
+        "UNKNOWN": 31,
+        "INVOICE": 2,
+        "BOQ": 1,
+        "PAYMENT_CERTIFICATE": 5,
+        "NEEDS_REVIEW": 21,
+        "MEP": 1
+      },
+      "boq_subtype_distribution": {
+        "BOQ_PREAMBLE": 1,
+        "BOQ_REFERENCE": 7
+      },
+      "rule_unknown_count": 52,
+      "rule_needs_review_count": 0,
+      "hybrid_unknown_count": 31,
+      "hybrid_needs_review_count": 21,
+      "rule_auto_coverage": 0.1475,
+      "hybrid_auto_coverage": 0.1475,
+      "vlm_escalation_count": 52,
+      "vlm_failure_count": 0,
+      "vlm_statuses": {
+        "success": 52
+      },
+      "rules_vlm_disagreements": 21,
+      "outputs": {
+        "extraction": "datasets\\doc_classification\\reports\\phase7f7\\tezpur_bid_extraction.json",
+        "rules": "datasets\\doc_classification\\reports\\phase7f7\\tezpur_bid_rules.json",
+        "hybrid": "datasets\\doc_classification\\reports\\phase7f7\\tezpur_bid_hybrid.json"
+      }
+    }
+  },
+  "gpu_after": {
+    "mem_used_mib": 4489,
+    "mem_total_mib": 8188,
+    "gpu_util_pct": 25,
+    "temp_c": 88.1
+  },
+  "adapter_metrics": {
+    "request_count": 54,
+    "timeout_count": 0,
+    "error_count": 0,
+    "total_duration_seconds": 182.7038,
+    "last_service_available": true,
+    "last_model_available": true,
+    "model_name": "qwen3-vl:4b-instruct-q4_K_M"
+  }
+}
